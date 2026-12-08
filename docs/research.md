@@ -12,6 +12,10 @@ The sources below motivate conservative editing rules. They do not certify nachi
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — structural editorial guidance, not an academic detector.
 - [Википедия: Признаки сгенерированности текста](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста) — Russian-language structural guidance.
 - [smixs/humanizer-ru](https://github.com/smixs/humanizer-ru) and [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) — related projects and case discussions.
+- [UTS #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) — confusables and mixed-script detection; basis for the deterministic homoglyph and invisible-character rules.
+- [A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226) — Kirchenbauer et al., 2023; green/red-list token watermark.
+- [Scalable watermarking for identifying large language model outputs](https://www.nature.com/articles/s41586-024-08025-4) — SynthID-Text, Nature 2024; generation-time text watermark deployed in Gemini.
+- [Robustness Assessment and Enhancement of Text Watermarking](https://arxiv.org/abs/2508.20228) — meaning-preserving attacks that weaken SynthID-Text; basis for treating statistical marks as best-effort.
 
 ## Russian-language studies
 
@@ -31,7 +35,11 @@ The sources below motivate conservative editing rules. They do not certify nachi
 - The sources motivate editing heuristics; they do not validate nachisto across every genre, model, or host.
 - Removing a pattern is an editorial decision, not a detector score or a guarantee of “human” writing.
 
-The project's goal is readable prose with preserved meaning. It is not an AI-detector bypass tool.
+The project's goal is readable prose with preserved meaning and removed text watermarks; it does not guarantee any specific detector's verdict.
+
+## Text watermarks and detectors
+
+[A dated survey](text-watermarks.md) (2026-12-08) separates removable character-level marks from statistical watermarks and classifier detectors. It records provider coverage, detection access, measured removal effects, and legal limits. It does not certify removal of any provider watermark.
 
 ## Agent Skill design references
 

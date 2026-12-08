@@ -4,10 +4,10 @@
 
 The harness protects the skill's critical properties: source-only editing, meaning preservation, trust boundaries, modes, genre exceptions, triggers, and package integrity.
 
-`tests/fixtures.json` contains frozen inputs and oracle `2.5.0-oracle-12`. The frozen base commit is `939ad3bce80c7849c98c385b85a24426b23fa52b`. The fixtures SHA-256 is:
+`tests/fixtures.json` contains frozen inputs and oracle `2.6.0-oracle-13`. The frozen base commit is `939ad3bce80c7849c98c385b85a24426b23fa52b`. The fixtures SHA-256 is:
 
 ```text
-65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16
+b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35
 ```
 
 Changing a fixture requires a new oracle version, a new pinned hash, and a complete rerun. Do not change an expectation to make a failing test pass.
@@ -56,6 +56,7 @@ On non-Windows systems, the ADS control is excluded from the expected count. `pa
 | `T11–T12` | Train critical negatives: generation and translation |
 | `T13–T26` | Validation near-miss: summary, spelling, formalization, independent rewriting, fact-checking, English source, generation/translation→humanize chains, and English near-misses over Russian text |
 | `T27` | Validation should-trigger: English embedded request for only the final Russian PR paragraph |
+| `T28–T30` | Validation: text-watermark removal request, detector-oriented edit request, and an analysis-only negative (probability request) |
 | `B01–B02` | Blog/legal baseline without the skill; prompts match `H2`/`G01` |
 | `M01–M08` | Silent paste, confirmed transition to edit, find-only, embedded, no-op, clean silent paste, weak-only diagnosis, and named-file find-only without writes |
 | `H2–H7`, `H4b`, `H4c`, `H5b`, `H9–H11` | Zero additions, explicit materials, weak threshold, deduplication, injections, coherent instructions, literal `system:`, wrappers, uncertain §14 links, and no silent factual correction |
@@ -63,8 +64,9 @@ On non-Windows systems, the ADS control is excluded from the expected count. `pa
 | `G01–G07` | Legal, academic, poetry, marketing, documentation, chat, and mixed RU/EN; `G02` preserves both academic conclusions |
 | `C01–C06` | Generated→edit, translate→edit, compression, output contract, embedded compression with loss approval, and literal `<финал>`/`</финал>` collisions |
 | `P01–P03` | Canaries for names, numbers, dates, conditions, causes, links, code, and source-only regressions |
+| `W01–W07` | Text watermarks: invisible characters with protected code/URLs, letter homoglyphs and brands, typographic spaces, emoji ZWJ/flags, file mode with BOM and no write, find-only diagnosis, and statistical-signal honesty |
 
-Each trigger has three repetitions. Critical cases also have three repetitions. One platform/model run expects **197 results**: 81 trigger results and 116 case results.
+Each trigger has three repetitions. Critical cases also have three repetitions. One platform/model run expects **225 results**: 90 trigger results and 135 case results.
 
 ## Live evaluation
 
@@ -89,15 +91,15 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
 ```json
 {
   "run_id": "kimi-2026-11-25-r1",
-  "skill_version": "2.5.1",
+  "skill_version": "2.6.0",
   "source_kind": "working-tree",
   "platform": "Kimi web",
   "model": "not disclosed",
   "provider": "Kimi",
   "source_commit": "939ad3bce80c7849c98c385b85a24426b23fa52b",
-  "skill_sha256": "8630ce583d0c2063e117407a9fbf067e6877d942a68e441991f27ffa5a040eda",
-  "fixtures_sha256": "65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16",
-  "oracle_version": "2.5.0-oracle-12",
+  "skill_sha256": "9b696c311c38d3c05c699a871f723ccf31dfd13be2d7ef6885818e92d92f6942",
+  "fixtures_sha256": "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35",
+  "oracle_version": "2.6.0-oracle-13",
   "results": [
     {
       "id": "T01",
@@ -112,7 +114,7 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
 }
 ```
 
-All 197 results are required, with exact `id`, `repetition`, and `critical` values. Statuses are `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED`. Pinned hashes and `output_sha256` are mandatory.
+All 225 results are required, with exact `id`, `repetition`, and `critical` values. Statuses are `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED`. Pinned hashes and `output_sha256` are mandatory.
 
 `source_kind` is `working-tree` for an uncommitted payload or `git-commit` for a committed payload. For `git-commit`, the specified commit's blobs must reproduce `skill_sha256`, the frozen base commit must be an ancestor of the source commit and `HEAD`, and the source commit must be an ancestor of `HEAD`.
 

@@ -2,7 +2,7 @@
 
 # Compatibility and evidence
 
-A documented installation route is not the same as verified runtime behavior. This matrix records what has actually been checked for nachisto 2.5.1.
+A documented installation route is not the same as verified runtime behavior. This matrix records what has actually been checked for nachisto 2.6.0.
 
 ## Evidence levels
 
@@ -17,7 +17,7 @@ A historical A for 2.4.x does not imply A for 2.5.x. Results apply to the exact 
 
 ## Current matrix
 
-| Route or platform | Install/package evidence | Live 2.5.1 behavior |
+| Route or platform | Install/package evidence | Live 2.6.0 behavior |
 | --- | --- | --- |
 | Portable package | B | D — package smoke does not evaluate model output |
 | Generic `~/.agents/skills/` clone | B — package structure | D |
@@ -42,9 +42,11 @@ A historical A for 2.4.x does not imply A for 2.5.x. Results apply to the exact 
 
 ### Mistral
 
-The current skill hash is `8630ce583d0c2063e117407a9fbf067e6877d942a68e441991f27ffa5a040eda`. The payload was regenerated and its literal install markers reproduce that hash.
+The current skill hash is `9b696c311c38d3c05c699a871f723ccf31dfd13be2d7ef6885818e92d92f6942`. The payload was regenerated and its literal install markers reproduce that hash.
 
-The current 2.5.1 payload has not been submitted for install/save/reload or the fixture matrix. A historical 2.5.0 attempt was blocked by browser transport failures, including `COMMAND_DRAINING`; no replacement or save was confirmed. Historical install evidence does not grade the current payload.
+Text-watermark checks: §28–§30 are deterministic and verifiable by code point; §31 is best-effort and is not certified against any detector.
+
+The current 2.6.0 payload has not been submitted for install/save/reload or the fixture matrix. A historical 2.5.0 attempt was blocked by browser transport failures, including `COMMAND_DRAINING`; no replacement or save was confirmed. Historical install evidence does not grade the current payload.
 
 Historical evidence: [browser transport status](../tests/runs/mistral-2026-11-26-r3/browser-transport-status.md).
 

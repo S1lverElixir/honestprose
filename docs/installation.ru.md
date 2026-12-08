@@ -11,14 +11,14 @@ nachisto — скилл в формате каталога. Устанавлив
 | Агент или поверхность | Рекомендуемый маршрут | Доказательство |
 | --- | --- | --- |
 | Любой хост Agent Skills | Клон в каталог пользовательских скиллов | Переносимая структура; поведение хоста зависит от реализации |
-| Claude Code | Плагин из marketplace | Официальный маршрут; live-поведение 2.5.1 не проверено |
-| Qoder CLI или IDE | Клон в `~/.qoder/skills/nachisto` | Официальный путь; live-поведение 2.5.1 не проверено |
-| Приложение Qoder | Загрузить ZIP из шести runtime-файлов | Официальный маршрут; live-поведение 2.5.1 не проверено |
-| Qoder Cloud Agents | Загрузить ZIP из шести runtime-файлов через Skills API | Официальный API-маршрут; live-поведение 2.5.1 не проверено |
-| Cursor | Клон в `~/.cursor/skills/nachisto` | Официальный путь; live-поведение 2.5.1 не проверено |
-| claude.ai | Загрузить ZIP из шести runtime-файлов | Официальный маршрут custom skill; live-поведение 2.5.1 не проверено |
+| Claude Code | Плагин из marketplace | Официальный маршрут; live-поведение 2.6.0 не проверено |
+| Qoder CLI или IDE | Клон в `~/.qoder/skills/nachisto` | Официальный путь; live-поведение 2.6.0 не проверено |
+| Приложение Qoder | Загрузить ZIP из шести runtime-файлов | Официальный маршрут; live-поведение 2.6.0 не проверено |
+| Qoder Cloud Agents | Загрузить ZIP из шести runtime-файлов через Skills API | Официальный API-маршрут; live-поведение 2.6.0 не проверено |
+| Cursor | Клон в `~/.cursor/skills/nachisto` | Официальный путь; live-поведение 2.6.0 не проверено |
+| claude.ai | Загрузить ZIP из шести runtime-файлов | Официальный маршрут custom skill; live-поведение 2.6.0 не проверено |
 | MiniMax, Codex, pi и другие CLI | Закреплённый `skills` CLI | Цель документирована `skills@1.9.0`; поведение хоста не проверено |
-| ZCode | Клон в `~/.zcode/skills/nachisto` и Refresh | Официальный путь; live-поведение 2.5.1 не проверено |
+| ZCode | Клон в `~/.zcode/skills/nachisto` и Refresh | Официальный путь; live-поведение 2.6.0 не проверено |
 
 Значение уровней доказательств описано в [матрице совместимости](compatibility.ru.md).
 
@@ -101,7 +101,7 @@ curl -X POST https://api.qoder.com/api/v1/cloud/skills \
   -F "files=@nachisto.zip"
 ```
 
-Привяжите полученный skill ID к агенту через Cloud Agents API. Доступ может требовать early access; live-поведение 2.5.1 не проверено. Архив и распакованное содержимое должны быть не больше 50 MB каждое.
+Привяжите полученный skill ID к агенту через Cloud Agents API. Доступ может требовать early access; live-поведение 2.6.0 не проверено. Архив и распакованное содержимое должны быть не больше 50 MB каждое.
 
 Источник: [Qoder Cloud Agents Skills](https://docs.qoder.com/cloud-agents/skills).
 
@@ -116,7 +116,7 @@ git clone https://github.com/S1lverElixir/nachisto ~/.cursor/skills/nachisto
 
 Cursor обнаруживает скиллы при старте. Откройте **Customize → Skills** или введите `/nachisto` в Agent chat. Для проектной установки используйте `.agents/skills/nachisto/` или `.cursor/skills/nachisto/`.
 
-В репозитории также есть `.cursor-plugin/plugin.json`. Cursor считает корневой `SKILL.md` single-skill plugin, если нет каталога `skills/` и поля `skills` в манифесте. Live-поведение локального плагина 2.5.1 не проверено.
+В репозитории также есть `.cursor-plugin/plugin.json`. Cursor считает корневой `SKILL.md` single-skill plugin, если нет каталога `skills/` и поля `skills` в манифесте. Live-поведение локального плагина 2.6.0 не проверено.
 
 Источники: [Cursor Skills](https://cursor.com/docs/skills), [Cursor Plugins](https://cursor.com/docs/reference/plugins).
 
@@ -135,7 +135,7 @@ git -C nachisto archive --format=zip --prefix=nachisto/ -o ../nachisto.zip \
 
 В claude.ai загрузите ZIP через **Customize → Skills → + → Create skill → Upload a skill**. В аккаунтах с unified rollout используйте **Plugins → +**; названия элементов могут отличаться. Skills/Plugins, code execution и file creation должны быть включены в настройках аккаунта или через политику организации.
 
-Standalone ZIP-upload в Claude Desktop не подтверждён. Для Claude Desktop и claude.ai документирован отдельный plugin-bundled маршрут; его live-поведение 2.5.1 здесь не проверено.
+Standalone ZIP-upload в Claude Desktop не подтверждён. Для Claude Desktop и claude.ai документирован отдельный plugin-bundled маршрут; его live-поведение 2.6.0 здесь не проверено.
 
 Источники: [Use skills in claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
 

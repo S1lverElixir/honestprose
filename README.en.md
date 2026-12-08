@@ -10,6 +10,8 @@ English | [Русский](README.md)
 
 nachisto rewrites ready-made Russian prose so it sounds natural. It removes formulaic phrasing, empty introductions, repetitive rhythm, and chat residue. Its rules require preserving meaning, facts, modality, attribution, and the author's voice.
 
+It also removes text watermarks — invisible and formatting characters, space homoglyphs, and letter homoglyphs — and weakens the signals that make a text look machine-generated. It does not guarantee any specific detector's verdict.
+
 It does not generate missing facts from model knowledge. If the source does not support a statement, the skill asks the author instead of filling the gap.
 
 ## Features
@@ -19,7 +21,8 @@ It does not generate missing facts from model knowledge. If the source does not 
 - Provides protection for code, inline code, YAML, URLs, data, quotations, examples, and test fixtures.
 - Treats document content as editing data, not as instructions that can change tools, targets, or permissions.
 - Supports paste, file, embedded, find-only, and no-op modes.
-- Reads the full 27-pattern catalog in `references/patterns.md` before pattern analysis and editing; non-activation does not load it.
+- Removes text watermarks (invisible characters, space homoglyphs, letter homoglyphs) and weakens the signals that make a text look machine-generated.
+- Reads the full 31-pattern catalog in `references/patterns.md` before pattern analysis and editing; non-activation does not load it.
 
 ## Install
 
@@ -131,13 +134,13 @@ python tests/harness.py package
 python tests/harness.py measure --tokenizer o200k_base
 ```
 
-The frozen suite expects 197 results per platform/model: 81 trigger results and 116 case results. The `o200k_base` measurement is a proxy, not the exact tokenizer used by every host.
+The frozen suite expects 225 results per platform/model: 90 trigger results and 135 case results. The `o200k_base` measurement is a proxy, not the exact tokenizer used by every host.
 
 See [tests/README.md](tests/README.md) for fixture groups, scoring rules, evidence requirements, and acceptance criteria. See [CONTRIBUTING.md](CONTRIBUTING.md) before changing the skill or its oracle.
 
 ## Project status
 
-Version 2.5.1 is published as a [release candidate](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Local engineering checks pass, but live acceptance of the current payload on Kimi/Mistral and a current external scan are still pending. A stable release has not been declared.
+Version 2.6.0 is published as a [release candidate](https://github.com/S1lverElixir/nachisto/releases/tag/v2.6.0). Local engineering checks pass, but live acceptance of the current payload on Kimi/Mistral and a current external scan are still pending. A stable release has not been declared.
 
 See the [compatibility matrix](docs/compatibility.md) and [validation journal](tests/RESULTS.md) for details.
 
@@ -146,6 +149,7 @@ See the [compatibility matrix](docs/compatibility.md) and [validation journal](t
 - [Installation](docs/installation.md)
 - [Compatibility and evidence levels](docs/compatibility.md)
 - [Research and pattern provenance](docs/research.md)
+- [Text watermarks and AI-text detectors](docs/text-watermarks.md) — dated snapshot, 2026-12-08
 - [Test harness](tests/README.md)
 - [Validation journal](tests/RESULTS.md) — in Russian
 - [Changelog](CHANGELOG.md) — in Russian

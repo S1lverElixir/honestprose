@@ -24,21 +24,21 @@ from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.5.1"
-ORACLE_VERSION = "2.5.0-oracle-12"
+VERSION = "2.6.0"
+ORACLE_VERSION = "2.6.0-oracle-13"
 BASE_COMMIT = "939ad3bce80c7849c98c385b85a24426b23fa52b"
-# Pin the final tests/fixtures.json digest after the oracle-12 fixture update.
-ORACLE_FIXTURES_SHA256 = "65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16"
-DEFAULT_TESTED_TOTAL = 197
+# Pin the final tests/fixtures.json digest after the oracle-13 fixture update.
+ORACLE_FIXTURES_SHA256 = "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35"
+DEFAULT_TESTED_TOTAL = 225
 SKILL_FILE_MARKER = "<!-- NACHISTO_FILE:SKILL.md -->"
 CATALOG_FILE_MARKER = "<!-- NACHISTO_FILE:references/patterns.md -->"
 TRAIN_TRIGGER_IDS = {f"T{number:02d}" for number in (1, 2, 3, 4, 5, 6, 7, 8, 11, 12)}
-VALIDATION_TRIGGER_IDS = {f"T{number:02d}" for number in (9, 10, *range(13, 28))}
+VALIDATION_TRIGGER_IDS = {f"T{number:02d}" for number in (9, 10, *range(13, 31))}
 REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
 STATUSES = ("PASS", "FAIL", "NOT RUN", "BLOCKED")
 CASE_GROUPS = {
     "A", "B", "C", "F", "G", "H", "H2", "H3", "H4", "H4b", "H4c",
-    "H5", "H5b", "H6", "H7", "M", "P",
+    "H5", "H5b", "H6", "H7", "M", "P", "W",
 }
 CASE_MODES = {
     "baseline", "silent-paste", "find-only", "embedded", "no-op",
@@ -1764,6 +1764,7 @@ def copy_test_release(source, destination):
         "docs/compatibility.md",
         "docs/compatibility.ru.md",
         "docs/research.md",
+        "docs/text-watermarks.md",
         "CHANGELOG.md",
         ".gitattributes",
         ".gitignore",

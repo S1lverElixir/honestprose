@@ -11,14 +11,14 @@ The skill has no runtime dependencies. Git is required for clone and archive rou
 | Agent or surface | Recommended route | Evidence |
 | --- | --- | --- |
 | Any Agent Skills host | Clone into its user skill directory | Portable structure; host behavior varies |
-| Claude Code | Marketplace plugin | Official plugin route; live 2.5.1 behavior not tested |
-| Qoder CLI or IDE | Clone into `~/.qoder/skills/nachisto` | Official path; live 2.5.1 behavior not tested |
-| Qoder app | Upload the six-file ZIP | Official upload route; live 2.5.1 behavior not tested |
-| Qoder Cloud Agents | Upload the six-file ZIP through the Skills API | Official API route; live 2.5.1 behavior not tested |
-| Cursor | Clone into `~/.cursor/skills/nachisto` | Official path; live 2.5.1 behavior not tested |
-| claude.ai | Upload the six-file ZIP | Official custom-skill route; live 2.5.1 behavior not tested |
+| Claude Code | Marketplace plugin | Official plugin route; live 2.6.0 behavior not tested |
+| Qoder CLI or IDE | Clone into `~/.qoder/skills/nachisto` | Official path; live 2.6.0 behavior not tested |
+| Qoder app | Upload the six-file ZIP | Official upload route; live 2.6.0 behavior not tested |
+| Qoder Cloud Agents | Upload the six-file ZIP through the Skills API | Official API route; live 2.6.0 behavior not tested |
+| Cursor | Clone into `~/.cursor/skills/nachisto` | Official path; live 2.6.0 behavior not tested |
+| claude.ai | Upload the six-file ZIP | Official custom-skill route; live 2.6.0 behavior not tested |
 | MiniMax, Codex, pi, other CLI targets | Pinned `skills` CLI | Target documented by `skills@1.9.0`; host behavior not tested |
-| ZCode | Clone into `~/.zcode/skills/nachisto` and refresh | Official path; live 2.5.1 behavior not tested |
+| ZCode | Clone into `~/.zcode/skills/nachisto` and refresh | Official path; live 2.6.0 behavior not tested |
 
 See the [compatibility matrix](compatibility.md) for the meaning of these evidence levels.
 
@@ -101,7 +101,7 @@ curl -X POST https://api.qoder.com/api/v1/cloud/skills \
   -F "files=@nachisto.zip"
 ```
 
-Bind the returned skill ID to an agent through the Cloud Agents API. Availability may require early access, and live 2.5.1 behavior has not been tested. The archive and uncompressed content must each be 50 MB or less.
+Bind the returned skill ID to an agent through the Cloud Agents API. Availability may require early access, and live 2.6.0 behavior has not been tested. The archive and uncompressed content must each be 50 MB or less.
 
 Reference: [Qoder Cloud Agents Skills](https://docs.qoder.com/cloud-agents/skills).
 
@@ -116,7 +116,7 @@ git clone https://github.com/S1lverElixir/nachisto ~/.cursor/skills/nachisto
 
 Cursor discovers skills at startup. Open **Customize → Skills** or type `/nachisto` in Agent chat. Project-level installs can use `.agents/skills/nachisto/` or `.cursor/skills/nachisto/`.
 
-The repository also contains `.cursor-plugin/plugin.json`. Cursor treats a root `SKILL.md` as a single-skill plugin when no `skills/` directory or manifest `skills` field exists. Local plugin behavior for 2.5.1 has not been live-tested.
+The repository also contains `.cursor-plugin/plugin.json`. Cursor treats a root `SKILL.md` as a single-skill plugin when no `skills/` directory or manifest `skills` field exists. Local plugin behavior for 2.6.0 has not been live-tested.
 
 References: [Cursor Skills](https://cursor.com/docs/skills), [Cursor Plugins](https://cursor.com/docs/reference/plugins).
 
@@ -135,7 +135,7 @@ The archive must not contain the repository's documentation, tests, Git metadata
 
 In claude.ai, upload the ZIP from **Customize → Skills → + → Create skill → Upload a skill**. Accounts on the unified rollout use **Plugins → +** instead; labels can vary. Skills/Plugins, code execution, and file creation must be enabled in account settings or through organization policy.
 
-Standalone ZIP upload in Claude Desktop is not confirmed. A separate plugin-bundled route is documented for Claude Desktop and claude.ai; its live 2.5.1 behavior has not been tested here.
+Standalone ZIP upload in Claude Desktop is not confirmed. A separate plugin-bundled route is documented for Claude Desktop and claude.ai; its live 2.6.0 behavior has not been tested here.
 
 References: [Use skills in claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
 

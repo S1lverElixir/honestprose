@@ -2,7 +2,13 @@
 
 Каждый прогон фиксируется строкой: дата · платформа · версия скилла · кейс · вердикт · отклонение (цитата). CHANGELOG суммирует изменения и исправления, включая сбои, повлёкшие правки.
 
-## 2.5.1 — актуальный аудит, 2026-11-27
+## 2.6.0 — live-приёмка не выполнялась, 2026-12-08
+
+Oracle: `2.6.0-oracle-13`. Fixtures SHA-256: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`. Ожидается 225 результатов: 90 trigger и 135 case. Новые группы: `T28–T30` и `W01–W07`.
+
+Живые прогоны Kimi/Mistral для 2.6.0 не выполнялись: статус `NOT RUN`. Локальные static/self-test/package подтверждают только целостность репозитория и фикстур, а не поведение модели.
+
+## 2.5.1 — аудит, 2026-11-27
 
 Worktree base: `939ad3bce80c7849c98c385b85a24426b23fa52b`. Предыдущий release commit: `f41969738980ba69e823b54d5dd9803171cc8f54`; tag `v2.5.0` опубликован как prerelease 26.11.2026. Текущий skill SHA-256 (`SKILL.md` + `references/patterns.md`): `8630ce583d0c2063e117407a9fbf067e6877d942a68e441991f27ffa5a040eda`. Oracle: `2.5.0-oracle-12`. Fixtures SHA-256: `65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16`. Ожидается 197 результатов: 81 trigger и 116 case. Точный payload для установки regenerated: `tests/runs/nachisto-current-payload.md`.
 

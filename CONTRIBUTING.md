@@ -32,7 +32,7 @@ On pushes to `main` and pull requests, CI runs `self-test`, `static`, `package`,
 
 ```text
 SKILL.md                       Core runtime rules and workflow
-references/patterns.md         Full 27-pattern catalog
+references/patterns.md         Full 31-pattern catalog
 .claude-plugin/                Claude plugin and marketplace manifests
 .cursor-plugin/                Cursor plugin manifest
 tests/fixtures.json            Frozen inputs and semantic oracle

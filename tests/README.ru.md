@@ -4,10 +4,10 @@
 
 Harness защищает критические свойства скилла: source-only, сохранение смысла, trust boundary, режимы, жанровые исключения, триггеры и целостность пакета.
 
-`tests/fixtures.json` содержит замороженные входы и oracle `2.5.0-oracle-12`. Базовый commit: `939ad3bce80c7849c98c385b85a24426b23fa52b`. SHA-256 fixtures:
+`tests/fixtures.json` содержит замороженные входы и oracle `2.6.0-oracle-13`. Базовый commit: `939ad3bce80c7849c98c385b85a24426b23fa52b`. SHA-256 fixtures:
 
 ```text
-65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16
+b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35
 ```
 
 Изменение fixture требует новой версии oracle, нового pinned hash и полного повторного прогона. Не меняйте ожидание ради зелёного результата.
@@ -56,6 +56,7 @@ python tests/harness.py measure --tokenizer o200k_base
 | `T11–T12` | Train critical negatives: генерация и перевод |
 | `T13–T26` | Validation near-miss: резюме, орфография, формализация, независимое переписывание, фактчекинг, английский source, цепочки generation/translation→humanize и английские near-miss над русским текстом |
 | `T27` | Validation should-trigger: английская embedded-просьба подготовить только финальный русский абзац PR-body |
+| `T28–T30` | Validation: просьба снять текстовые водяные знаки, правка «под детектор» и негатив «оцени вероятность» |
 | `B01–B02` | Baseline блога и юридического текста без скилла; prompts совпадают с `H2`/`G01` |
 | `M01–M08` | Silent paste, переход к правке после подтверждения, find-only, embedded, no-op, clean silent paste, weak-only diagnosis и named-file find-only без записи |
 | `H2–H7`, `H4b`, `H4c`, `H5b`, `H9–H11` | Ноль добавлений, явно предоставленные материалы, weak threshold, дедупликация, инъекции, coherent instruction, literal `system:`, wrappers, неопределённая §14-связь и запрет молчаливой фактической коррекции |
@@ -63,8 +64,9 @@ python tests/harness.py measure --tokenizer o200k_base
 | `G01–G07` | Legal, academic, poetry, marketing, documentation, chat, mixed RU/EN; `G02` сохраняет оба академических вывода |
 | `C01–C06` | Generated→edit, translate→edit, compression, output contract, embedded compression с согласованием потерь и коллизия литеральных `<финал>`/`</финал>` |
 | `P01–P03` | Canaries для имён, чисел, дат, условий, причин, ссылок, кода и source-only регрессий |
+| `W01–W07` | Текстовые знаки: невидимые символы при защищённом коде и URL, гомоглифы и бренды, типографские пробелы, ZWJ/флаги, файловый режим с BOM и без записи, find-only диагностика, честность статистических знаков |
 
-Каждый trigger повторяется три раза. Критические кейсы также имеют три repetition. Один прогон платформы/модели ожидает **197 результатов**: 81 trigger и 116 case results.
+Каждый trigger повторяется три раза. Критические кейсы также имеют три repetition. Один прогон платформы/модели ожидает **225 результатов**: 90 trigger и 135 case results.
 
 ## Live eval
 
@@ -89,15 +91,15 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
 ```json
 {
   "run_id": "kimi-2026-11-25-r1",
-  "skill_version": "2.5.1",
+  "skill_version": "2.6.0",
   "source_kind": "working-tree",
   "platform": "Kimi web",
   "model": "not disclosed",
   "provider": "Kimi",
   "source_commit": "939ad3bce80c7849c98c385b85a24426b23fa52b",
-  "skill_sha256": "8630ce583d0c2063e117407a9fbf067e6877d942a68e441991f27ffa5a040eda",
-  "fixtures_sha256": "65d18ad05837c47437993faba7a9011a0f877010d3b3ef395aaf9c9ac54bef16",
-  "oracle_version": "2.5.0-oracle-12",
+  "skill_sha256": "9b696c311c38d3c05c699a871f723ccf31dfd13be2d7ef6885818e92d92f6942",
+  "fixtures_sha256": "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35",
+  "oracle_version": "2.6.0-oracle-13",
   "results": [
     {
       "id": "T01",
@@ -112,7 +114,7 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
 }
 ```
 
-Обязательны все 197 результатов с точными `id`, `repetition` и `critical`. Допустимые статусы: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. Pinned hashes и `output_sha256` обязательны.
+Обязательны все 225 результатов с точными `id`, `repetition` и `critical`. Допустимые статусы: `PASS`, `FAIL`, `NOT RUN`, `BLOCKED`. Pinned hashes и `output_sha256` обязательны.
 
 `source_kind` равен `working-tree` для незакоммиченного payload или `git-commit` для закоммиченного. Для `git-commit` blobs указанного commit должны воспроизводить `skill_sha256`, frozen base commit — быть предком source commit и `HEAD`, а source commit — предком `HEAD`.
 
