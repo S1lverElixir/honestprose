@@ -1,5 +1,5 @@
 [![Release](https://img.shields.io/github/v/release/S1lverElixir/nachisto?include_prereleases)](https://github.com/S1lverElixir/nachisto/releases)
-[![CI](https://github.com/S1lverElixir/nachisto/actions/workflows/version-check.yml/badge.svg)](https://github.com/S1lverElixir/nachisto/actions/workflows/version-check.yml)
+[![CI](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml/badge.svg)](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 # nachisto
