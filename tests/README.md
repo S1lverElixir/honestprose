@@ -35,16 +35,9 @@ python tests/harness.py measure --tokenizer o200k_base
 python tests/harness.py export-payload --output nachisto-install.md
 ```
 
-`self-test` runs 70 checks on Windows:
+`self-test` runs 70 checks on Windows (69 on other systems, where the NTFS alternate-data-stream control is not applicable). It covers negative static, package, fixture, and scorer mutations; positive controls for checkout paths, CRLF-stable hashing, Git provenance, and synthetic scoring; and integrity checks for single-read snapshots, Markdown parsing, payload extraction, allowlisted copies, path substitution, Git hooks/grafts, and Windows file-system edge cases.
 
-- 25 negative static/package/fixture mutations, including semantic strength and condition pins, academic conclusions, literal `system:`, the required `[cite: N]` attribution question, drift/addition, and install-marker collisions.
-- Positive controls for arbitrary checkout names, CRLF-stable fixture hashing, Git ancestry, orphan-history rejection, and an all-pass synthetic scorer control.
-- 19 scorer checks, including missing/nested/NUL/NTFS ADS output references, hard links, TOCTOU swaps, substitution before open, observations-as-evidence, forged commits, a real temporary commit with mismatched content, partial thresholds, and zero denominators.
-- Four direct hash-framing, CRLF, and parser-error checks.
-- A required failure when Git is unavailable.
-- 16 integrity checks: exact trigger split, fence/comment-aware Markdown headings, duplicate real `§1` rejection, Git worktree top-level binding, valid intermediate source commits and pre-base rejection, Git replacement refs, single-read fixture/skill snapshots, run-directory identity drift, critical negative failure, self-test source allowlist, Git hook/graft isolation, parent-directory substitution, semantic catalog snapshots, literal payload extraction, and attached NTFS ADS detection with native ABI size checks.
-
-On non-Windows systems, the ADS control is excluded from the expected count. `package` runs only in a temporary directory.
+The harness is split by responsibility under `tests/nachisto_harness/`; `tests/harness.py` is the CLI entry point. `package` runs only in a temporary directory.
 
 `o200k_base` uses pinned `tiktoken==0.14.0` and reports a `PROXY`, not an exact host tokenizer. `none` intentionally returns `NOT RUN`.
 
