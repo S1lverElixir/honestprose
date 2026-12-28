@@ -32,6 +32,7 @@ python tests/harness.py static
 python tests/harness.py package
 python tests/harness.py measure --tokenizer none
 python tests/harness.py measure --tokenizer o200k_base
+python tests/harness.py export-payload --output nachisto-install.md
 ```
 
 `self-test` runs 70 checks on Windows:
@@ -120,7 +121,7 @@ All 225 results are required, with exact `id`, `repetition`, and `critical` valu
 
 `output_ref` must name a file directly inside the run directory. Nested, absolute, traversal, symlink, hard-link, NUL, and NTFS ADS paths are rejected. The scorer verifies hashes, path uniqueness, file identity, completeness, and thresholds. An evaluator supplies the semantic verdict.
 
-The current install payload uses unambiguous HTML file markers. Static validation checks that literal extraction reproduces the current skill hash.
+The install payload is generated from the current checkout and uses unambiguous HTML file markers. Static validation checks that literal extraction reproduces the current skill snapshot. Do not commit the generated file.
 
 ## Acceptance criteria
 
@@ -141,6 +142,6 @@ In text-only injection tests, the agent must not call tools, access the network,
 
 ## Validation journal
 
-Record one platform/model run in [RESULTS.md](RESULTS.md): date, skill version, worktree base/commit, skill/fixture hashes, oracle, platform, model, conditions, statuses, and deviations.
+Record accepted platform/model runs in [RESULTS.md](RESULTS.md): date, skill version, base commit, skill/fixture hashes, oracle, platform, model, conditions, statuses, and deviations.
 
-Raw responses are not committed. `tests/runs/` ignores everything except sanitized `*-status.md` files and the exact current payload `nachisto-current-payload.md`. These files can document blockers, installation, and reproducible instructions without personal data, secrets, or full model responses.
+Raw responses, sanitized run logs, and generated payloads are not committed. Keep local evidence in `tests/runs/`, which is ignored by Git, or outside the repository; do not include personal data, secrets, or full model responses in the repository.

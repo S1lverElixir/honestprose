@@ -126,7 +126,10 @@ python tests/harness.py self-test
 python tests/harness.py static
 python tests/harness.py package
 python tests/harness.py measure --tokenizer o200k_base
+python tests/harness.py export-payload --output nachisto-install.md
 ```
+
+`export-payload` writes the self-contained install payload for hosts that accept two marked files; do not commit the generated file.
 
 The frozen suite expects 225 results per platform/model: 90 trigger results and 135 case results. The `o200k_base` measurement is a proxy, not the exact tokenizer used by every host.
 
