@@ -1764,7 +1764,7 @@ def copy_test_release(source, destination):
         ".gitignore",
         ".github/ISSUE_TEMPLATE/config.yml",
         ".github/ISSUE_TEMPLATE/stamp-report.yml",
-        ".github/workflows/version-check.yml",
+        ".github/workflows/ci.yml",
         "tests/fixtures.json",
         "tests/harness.py",
         "tests/requirements.txt",
