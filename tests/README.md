@@ -91,7 +91,7 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
   "model": "not disclosed",
   "provider": "Kimi",
   "source_commit": "939ad3bce80c7849c98c385b85a24426b23fa52b",
-  "skill_sha256": "9b696c311c38d3c05c699a871f723ccf31dfd13be2d7ef6885818e92d92f6942",
+  "skill_sha256": "ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061",
   "fixtures_sha256": "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35",
   "oracle_version": "2.6.0-oracle-13",
   "results": [
