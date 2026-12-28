@@ -40,7 +40,8 @@ references/patterns.md         Full 31-pattern catalog
 .claude-plugin/                Claude plugin and marketplace manifests
 .cursor-plugin/                Cursor plugin manifest
 tests/fixtures.json            Frozen inputs and semantic oracle
-tests/harness.py               Harness entry point
+tests/harness.py               Harness CLI entry point
+tests/nachisto_harness/        Validation, packaging, scoring, and self-test modules
 tests/README.md                Test contract and acceptance criteria
 tests/RESULTS.md               Validation journal
 docs/                          Installation, compatibility, and research
