@@ -2,7 +2,7 @@
 
 Snapshot: 2026-12-08. Scope: text only. Image, audio, video, and file-metadata marking are covered only where they are confused with text marking.
 
-This is a research record, not a claim of capability. It separates what can be removed deterministically, what can only be weakened, and what cannot be verified at all today.
+Status: dated research note, not a product guarantee. It separates what can be removed deterministically, what can only be weakened, and what cannot be verified at all today.
 
 ## Summary for this skill
 

@@ -1756,13 +1756,10 @@ def copy_test_release(source, destination):
     relative_files = {
         *PACKAGE_FILES,
         "README.md",
-        "README.en.md",
         "CONTRIBUTING.md",
         "SECURITY.md",
         "docs/installation.md",
-        "docs/installation.ru.md",
         "docs/compatibility.md",
-        "docs/compatibility.ru.md",
         "docs/research.md",
         "docs/text-watermarks.md",
         "CHANGELOG.md",
@@ -1775,7 +1772,6 @@ def copy_test_release(source, destination):
         "tests/harness.py",
         "tests/requirements.txt",
         "tests/README.md",
-        "tests/README.ru.md",
         "tests/RESULTS.md",
         "tests/runs/nachisto-current-payload.md",
     }

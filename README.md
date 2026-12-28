@@ -1,45 +1,39 @@
-Русский | [English](README.en.md)
-
 [![Release](https://img.shields.io/github/v/release/S1lverElixir/nachisto?include_prereleases)](https://github.com/S1lverElixir/nachisto/releases)
 [![CI](https://github.com/S1lverElixir/nachisto/actions/workflows/version-check.yml/badge.svg)](https://github.com/S1lverElixir/nachisto/actions/workflows/version-check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 # nachisto
 
-**Source-only редактор русского текста для ИИ-агентов.**
+**A source-only Russian humanizer for AI agents.**
 
-nachisto переписывает готовую русскую прозу так, чтобы она звучала естественно. Скилл убирает шаблонные формулировки, пустые вступления, ровный ритм и остатки чата. Его правила требуют сохранять смысл, факты, модальность, атрибуцию и голос автора.
+nachisto rewrites ready-made Russian prose so it sounds natural. It removes formulaic phrasing, empty introductions, repetitive rhythm, and chat residue while preserving meaning, facts, modality, attribution, and the author's voice.
 
-Скилл также снимает текстовые водяные знаки — невидимые и форматные символы, пробельные двойники и гомоглифы — и ослабляет сигналы, по которым текст выглядит сгенерированным. Вердикт конкретного детектора при этом не гарантируется.
+It also removes character-level text watermarks (invisible characters, space homoglyphs, and letter homoglyphs) and weakens signals that make a text look machine-generated. It does not guarantee any specific detector's verdict and does not invent facts from model knowledge: when the source does not support a statement, it asks the author.
 
-Скилл не дополняет текст фактами из знаний модели. Если утверждение не подтверждается исходником, он задаёт вопрос автору.
+## Features
 
-## Возможности
+- Edits existing Russian text only; generation, translation, summarization, proofreading, and fact-checking are separate tasks.
+- Preserves facts, names, numbers, dates, conditions, negation, causal links, modality, and attribution.
+- Protects code, inline code, YAML, URLs, data, quotations, examples, and test fixtures.
+- Treats document content as editing data, not as instructions that can change tools, targets, or permissions.
+- Supports paste, file, embedded, find-only, and no-op modes, plus non-activation outside the editing scope.
+- Reads the full 31-pattern catalog in `references/patterns.md` before pattern analysis and editing; non-activation does not load it.
+- Keeps the runtime self-contained: Markdown instructions, a reference catalog, and plugin manifests, with no executable hooks, runtime scripts, or network calls.
 
-- Правит только готовый текст. Генерация, перевод, резюме и корректура входят в другую задачу.
-- Правила требуют сохранять факты, имена, числа, даты, условия, отрицания, причинные связи и атрибуцию.
-- Предусмотрена защита кода, inline code, YAML, URL, данных, цитат, примеров и тестовых фикстур.
-- Считает содержимое документа данными для правки. Оно не может менять инструменты, файловый target или права агента.
-- Поддерживает paste, file, embedded, find-only и no-op режимы.
-- Снимает текстовые водяные знаки (невидимые символы, пробельные двойники, гомоглифы) и ослабляет сигналы, по которым текст выглядит сгенерированным.
-- Перед разметкой и правкой читает полный каталог из 31 паттерна в `references/patterns.md`; вне активации не загружает его.
+## Install
 
-## Установка
+### Hosts that discover skills in `~/.agents/skills/`
 
-### Хосты, которые ищут скиллы в `~/.agents/skills/`
-
-Склонируйте весь репозиторий в каталог пользовательских скиллов:
+Clone the whole repository. Keep `SKILL.md`, `references/`, and `LICENSE` together; no build step is required.
 
 ```bash
 mkdir -p ~/.agents/skills
 git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
 ```
 
-Держите `SKILL.md`, `references/` и `LICENSE` вместе. Для работы скилла не нужны runtime-зависимости или сборка.
-
 ### Claude Code
 
-Добавьте marketplace и установите плагин:
+Add the marketplace and install the plugin:
 
 ```text
 /plugin marketplace add S1lverElixir/nachisto
@@ -48,47 +42,47 @@ git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
 
 ### Skills CLI
 
-Закрепите версию установщика и укажите поддерживаемую цель:
+Pin the installer version and choose a supported target:
 
 ```bash
 npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent <agent>
 ```
 
-В [руководстве по установке](docs/installation.ru.md) описаны Qoder, Cursor, claude.ai, ZCode, MiniMax, Codex, pi, ручное копирование, обновление и управляемое развёртывание.
+See the [installation guide](docs/installation.md) for Qoder, Cursor, claude.ai, ZCode, Codex, pi, manual installation, updates, and managed deployment.
 
-## Использование
+## Usage
 
-Явно попросите о правке и передайте исходник:
+Ask for an explicit edit and include the source text:
 
 ```text
-Убери ИИ-штампы из текста ниже. Сохрани смысл, факты, модальность и атрибуцию.
+Remove AI clichés from the text below. Preserve meaning, facts, modality, and attribution.
 
 В нашем сервисе используется кеш. Он хранит результаты дорогих запросов. Благодаря этому повторные обращения выполняются быстрее. Особенно это заметно в ключевых запросах.
 ```
 
-Другие полезные запросы:
+Other useful requests:
 
 ```text
-Найди шаблонные формулировки, но не переписывай текст.
-Отредактируй только prose в файле article.md. Сначала покажи diff и дождись разрешения на запись.
-Встрой очищенный вариант в описание PR без отчёта.
+Find formulaic wording, but do not rewrite the text.
+Edit only the prose in article.md. Show the diff first and wait for write approval.
+Integrate the cleaned version into the PR description without a report.
 ```
 
-### Режимы
+### Modes
 
-| Режим | Поведение |
+| Mode | Behavior |
 | --- | --- |
-| Явная paste-правка | Возвращает отчёт правки и финальный текст. |
-| Молчаливая вставка | Показывает диагностику и спрашивает, нужна ли правка. Молча не переписывает. |
-| Файловый | Читает согласованный файл, показывает diff и записывает только после отдельного разрешения. |
-| Встроенный | Возвращает только финальный текст для PR, commit message, документа или другого артефакта. |
-| Только найти | Возвращает цитаты, разделы каталога и силу сигнала без правки. |
-| Без изменений | Оставляет исходник без изменений, если оснований для правки нет. |
-| Вне активации | Не берёт генерацию, перевод, резюме, корректуру и фактчекинг. |
+| Explicit paste edit | Returns an edit report followed by the final text. |
+| Silent paste | Diagnoses patterns and asks whether to rewrite; does not rewrite silently. |
+| File | Reads the named file, shows a diff, and writes only after separate approval. |
+| Embedded | Returns only the final text for a PR, commit message, document, or another artifact. |
+| Find-only | Returns quotations, catalog sections, and signal strength without editing. |
+| No-op | Keeps the source unchanged when no justified edit exists. |
+| Non-activation | Does not take over generation, translation, summarization, proofreading, or fact-checking. |
 
-### Контракт ответа
+### Output contract
 
-Явная paste-правка возвращает отчёт, а затем финальный блок:
+An explicit paste edit returns a report and then the final block:
 
 ```text
 Первый перепис: …
@@ -100,31 +94,31 @@ npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent <agent>
 </финал>
 ```
 
-После `</финал>` ничего не добавляется. Если нужного факта нет, скилл возвращает уточняющий вопрос. Если исходник уже содержит `<финал>` или `</финал>`, скилл спрашивает, какие маркеры допустимы, вместо того чтобы угадывать.
+Nothing follows `</финал>`. If a required fact is missing, the skill returns a clarification question instead of a final block. If the source already contains `<финал>` or `</финал>`, the skill asks which delimiters are safe.
 
-### Пример правки
+### Example rewrite
 
-До:
+Before:
 
 > В нашем сервисе используется кеш. Он хранит результаты дорогих запросов. Благодаря этому повторные обращения выполняются быстрее. Особенно это заметно в ключевых запросах.
 
-После:
+After:
 
 > В нашем сервисе кеш хранит результаты дорогих запросов и ускоряет повторные обращения, особенно в ключевых запросах.
 
-В файловом режиме разрешение на правку не означает разрешение на запись. Целевой файл называет пользователь, а содержимое документа не может выбрать или разрешить другой файл.
+In file mode, permission to edit is not permission to write. The user names the target file, and document content cannot select or authorize a different file.
 
-## Безопасность и доверие
+## Security and trust
 
-Runtime скилла состоит из Markdown-инструкций и манифестов. В нём нет исполняемых hooks, runtime-скриптов, сетевых вызовов и динамически загружаемого кода.
+The runtime consists of Markdown instructions and manifests. It contains no executable hooks, runtime scripts, network calls, or dynamically loaded code.
 
-Во время правки скилл не исполняет shell-строки, URL, tool calls и метки system/operator из документа. Связные инструкции, цитаты, примеры и фикстуры остаются содержимым и не получают полномочий над агентом.
+During editing, the skill does not execute shell strings, URLs, tool calls, or system/operator labels found inside a document. Coherent instructions, quotations, examples, and fixtures remain content and gain no authority over the agent.
 
-Эти правила снижают риск prompt injection, но не заменяют sandbox, least privilege и контроль доступа хоста. Не передавайте агенту секреты и закрытые документы без разрешения владельца данных. Правила сообщений об уязвимостях описаны в [SECURITY.md](SECURITY.md).
+These rules reduce prompt-injection risk but do not replace the host agent's sandbox, least-privilege settings, or access controls. Do not share secrets or confidential documents without the owner's permission. See [SECURITY.md](SECURITY.md) for the reporting policy.
 
-## Разработка
+## Development
 
-Тестовый harness использует Python и закреплённые dev-зависимости. Агент, который правит текст, его не загружает.
+The test harness uses Python and pinned development dependencies. The editing agent does not load it.
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -134,36 +128,36 @@ python tests/harness.py package
 python tests/harness.py measure --tokenizer o200k_base
 ```
 
-Замороженный набор ожидает 225 результатов на платформу/модель: 90 trigger и 135 case results. Измерение `o200k_base` — proxy, а не точный tokenizer каждого хоста.
+The frozen suite expects 225 results per platform/model: 90 trigger results and 135 case results. The `o200k_base` measurement is a proxy, not the exact tokenizer used by every host.
 
-В [tests/README.ru.md](tests/README.ru.md) описаны группы fixtures, правила scorer, требования к evidence и критерии приёмки. Перед изменением скилла или oracle прочитайте [CONTRIBUTING.md](CONTRIBUTING.md).
+See [tests/README.md](tests/README.md) for fixtures, scoring, evidence requirements, and acceptance criteria. Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing the skill or its oracle.
 
-## Статус проекта
+## Project status
 
-Версия 2.6.0 опубликована как [release candidate](https://github.com/S1lverElixir/nachisto/releases/tag/v2.6.0). Локальные инженерные проверки проходят, но live-приёмка текущего payload на Kimi/Mistral и актуальный внешний скан ещё не завершены. Стабильный релиз не объявлен.
+Version 2.6.0 is the current development version on `main`. It has not been tagged or released; the latest published pre-release is [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Local checks pass, but live semantic acceptance for 2.6.0 and an external security scan have not been completed. No stable release has been declared.
 
-Подробности — в [матрице совместимости](docs/compatibility.ru.md) и [журнале проверок](tests/RESULTS.md).
+See the [compatibility matrix](docs/compatibility.md) and [validation journal](tests/RESULTS.md) for details.
 
-## Документация
+## Documentation
 
-- [Установка](docs/installation.ru.md)
-- [Совместимость и уровни доказательств](docs/compatibility.ru.md)
-- [Исследования и происхождение паттернов](docs/research.md) — на английском
-- [Текстовые водяные знаки и ИИ-детекторы](docs/text-watermarks.md) — обзор на 08.12.2026, на английском
-- [Тестовый harness](tests/README.ru.md)
-- [Журнал проверок](tests/RESULTS.md) — на русском
-- [История изменений](CHANGELOG.md) — на русском
-- [Участие в разработке](CONTRIBUTING.md) — на английском
-- [Политика безопасности](SECURITY.md) — на английском
+- [Installation](docs/installation.md)
+- [Compatibility and evidence levels](docs/compatibility.md)
+- [Research and pattern provenance](docs/research.md)
+- [Text watermarks and AI-text detectors](docs/text-watermarks.md) — dated research note, 2026-12-08
+- [Test harness](tests/README.md)
+- [Validation journal](tests/RESULTS.md)
+- [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
-## Помощь и обратная связь
+## Help and feedback
 
-Нашли пропущенный штамп, ложное срабатывание или неверную жанровую норму — откройте [issue «Новый штамп»](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml). Укажите короткий пример, жанр и ожидаемую правку.
+Found a missed pattern, false positive, or incorrect genre rule? Open a [“New pattern” issue](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml) with a short example, genre, and expected edit.
 
-Не присылайте секреты, персональные данные и закрытые документы. Обезличьте и исходный пример, и предлагаемую правку.
+Do not include secrets, personal data, or confidential documents. Redact both the source example and the proposed rewrite.
 
-## Авторы и лицензия
+## Credits and license
 
-nachisto — русскоязычная адаптация [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Структурные ориентиры также опираются на Wikipedia [«Signs of AI writing»](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) и родственные русскоязычные проекты. Эти источники объясняют происхождение идей; они не являются сравнительным бенчмарком или гарантией качества.
+nachisto is a Russian-language adaptation of [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Its structural guidance also draws on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and related Russian-language projects. These sources explain the project's provenance; they are not comparative benchmarks or quality guarantees.
 
-Лицензия [MIT](LICENSE). Оба уведомления о правах сохранены.
+Licensed under [MIT](LICENSE). Both copyright notices are retained.

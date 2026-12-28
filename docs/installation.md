@@ -1,4 +1,4 @@
-[Installation](installation.md) | [Русский](installation.ru.md)
+[Installation](installation.md) | [Back to README](../README.md)
 
 # Installation
 
