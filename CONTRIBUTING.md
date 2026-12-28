@@ -1,10 +1,14 @@
-[Contributing](CONTRIBUTING.md) | [Русский README](README.md)
+[Contributing](CONTRIBUTING.md) | [Back to README](README.md)
 
 # Contributing
 
 Contributions are welcome. The most useful contributions are reproducible examples, corrections to pattern guidance, and improvements to the frozen test oracle.
 
-For a missed pattern or false positive, use the [“Новый штамп” issue template](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml). Do not include secrets, personal data, or confidential documents in an issue.
+For a missed pattern or false positive, use the [“New pattern” issue template](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml). Do not include secrets, personal data, or confidential documents in an issue.
+
+## Language
+
+Write commits, pull request titles and descriptions, code comments, documentation, and issue text in English. Russian is limited to runtime skill content, pattern examples, and test fixtures that require it.
 
 ## Development setup
 
@@ -26,7 +30,7 @@ python tests/harness.py measure --tokenizer o200k_base
 git diff --check
 ```
 
-On pushes to `main` and pull requests, CI runs `self-test`, `static`, `package`, and `measure --tokenizer none`. The local gate above additionally runs `py_compile`, the `o200k_base` measurement, and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
+On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with supported Python versions. The local gate above also runs `py_compile`, the `o200k_base` measurement, and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
 
 ## Repository layout
 
@@ -36,7 +40,7 @@ references/patterns.md         Full 31-pattern catalog
 .claude-plugin/                Claude plugin and marketplace manifests
 .cursor-plugin/                Cursor plugin manifest
 tests/fixtures.json            Frozen inputs and semantic oracle
-tests/harness.py               Static, package, measure, score, and self-test commands
+tests/harness.py               Harness entry point
 tests/README.md                Test contract and acceptance criteria
 tests/RESULTS.md               Validation journal
 docs/                          Installation, compatibility, and research
@@ -86,9 +90,9 @@ Critical cases require three repetitions. Acceptance criteria are defined in [te
 
 Do not record `PASS` from a static check as a behavioral result. Trigger activation needs host evidence; security side effects need an action log. Semantic verdicts require review of the saved output.
 
-Dynamic file-write tests require an OS-enforced sandbox with no network and writes restricted to scratch. If that environment is unavailable, leave F01/F02 `BLOCKED`.
+Do not commit raw model responses, sanitized run logs, or generated install payloads. Keep run evidence outside Git and summarize accepted results in the validation journal. Generate the install payload from the checkout when needed.
 
-Raw model responses are ignored by Git. Commit only sanitized `*-status.md` evidence and the exact current payload allowed by `.gitignore`.
+Dynamic file-write tests require an OS-enforced sandbox with no network and writes restricted to scratch. If that environment is unavailable, leave F01/F02 `BLOCKED`.
 
 ## Pull request checklist
 

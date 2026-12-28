@@ -1,4 +1,4 @@
-[Tests](README.md) | [Русский](README.ru.md)
+[Tests](README.md) | [Back to README](../README.md)
 
 # Test harness
 

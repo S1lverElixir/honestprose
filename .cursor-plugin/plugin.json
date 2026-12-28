@@ -1,6 +1,6 @@
 {
   "name": "nachisto",
-  "description": "Russian humanizer Agent Skill: removes AI-writing clichés and text watermarks (invisible characters, space and letter homoglyphs) from ready-made Russian prose and weakens machine-generated signals, preserving meaning, facts, and voice / убирает ИИ-штампы и текстовые водяные знаки из русского текста, сохраняя смысл, факты и голос автора",
+  "description": "Russian humanizer Agent Skill: removes AI-writing clichés and text watermarks (invisible characters, space and letter homoglyphs) from ready-made Russian prose and weakens machine-generated signals, preserving meaning, facts, and voice",
   "version": "2.6.0",
   "author": {
     "name": "S1lverElixir"

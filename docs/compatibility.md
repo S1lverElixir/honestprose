@@ -1,8 +1,8 @@
-[Compatibility](compatibility.md) | [Русский](compatibility.ru.md)
+[Compatibility](compatibility.md) | [Back to README](../README.md)
 
 # Compatibility and evidence
 
-A documented installation route is not the same as verified runtime behavior. This matrix records what has actually been checked for nachisto 2.6.0.
+A documented installation route is not the same as verified runtime behavior. This matrix records what has been checked for nachisto 2.6.0.
 
 ## Evidence levels
 
@@ -13,7 +13,7 @@ A documented installation route is not the same as verified runtime behavior. Th
 | C | Official documentation plus static route or structure checks; live behavior not verified. |
 | D | Not verified. |
 
-A historical A for 2.4.x does not imply A for 2.5.x. Results apply to the exact payload hash and environment recorded in the validation journal.
+A historical A for an older version does not imply A for the current version. Results apply only to the exact payload hash and environment recorded in the validation journal.
 
 ## Current matrix
 
@@ -22,7 +22,7 @@ A historical A for 2.4.x does not imply A for 2.5.x. Results apply to the exact 
 | Portable package | B | D — package smoke does not evaluate model output |
 | Generic `~/.agents/skills/` clone | B — package structure | D |
 | Claude Code marketplace | C — official docs and static manifests | D |
-| claude.ai custom skill ZIP | C — official docs, ZIP layout, description limit | D — excluded from this live-test cycle by user choice |
+| claude.ai custom skill ZIP | C — official docs, ZIP layout, description limit | D |
 | Claude Desktop custom skill upload | D — standalone upload not confirmed | D |
 | Claude Desktop plugin-bundled skill | C — official plugin docs | D |
 | Cursor standalone skill | C — official docs and user path | D |
@@ -33,43 +33,28 @@ A historical A for 2.4.x does not imply A for 2.5.x. Results apply to the exact 
 | MiniMax Code through Skills CLI | C — target listed by `skills@1.9.0` | D |
 | ZCode | C — official path and refresh action | D |
 | Codex and pi through Skills CLI | C — targets listed by `skills@1.9.0` | D |
-| Mistral web skill editor and Vibe | D / NOT RUN for current payload | D / NOT RUN |
-| Kimi web | D / NOT RUN — authentication not verified | D / NOT RUN |
+| Mistral web skill editor and Vibe | D | D — not run for 2.6.0 |
+| Kimi web | D | D — authentication not verified |
 | Other agents | D — target- and host-dependent | D |
 | Claude Team/Enterprise GitHub sync | D — public repository is unsuitable | D |
 
 ## Current blockers
 
-### Mistral
+Live acceptance for 2.6.0 is not complete:
 
-The current skill hash is `9b696c311c38d3c05c699a871f723ccf31dfd13be2d7ef6885818e92d92f6942`. The payload was regenerated and its literal install markers reproduce that hash.
-
-Text-watermark checks: §28–§30 are deterministic and verifiable by code point; §31 is best-effort and is not certified against any detector.
-
-The current 2.6.0 payload has not been submitted for install/save/reload or the fixture matrix. A historical 2.5.0 attempt was blocked by browser transport failures, including `COMMAND_DRAINING`; no replacement or save was confirmed. Historical install evidence does not grade the current payload.
-
-Historical evidence: [browser transport status](../tests/runs/mistral-2026-11-26-r3/browser-transport-status.md).
-
-### Kimi
-
-Authentication and capacity for the current payload were not verified. The current payload was not submitted, so there is no current install or behavioral verdict.
-
-Historical observation: [Kimi status](../tests/runs/kimi-2026-11-26-r1/current-status.md) records payload `fae10717…`, not `8630ce…`. It does not test the current hash.
-
-### Dynamic file mode
-
-F01/F02 require an OS-enforced sandbox with no network and writes restricted to scratch. That environment is not available, so the tests remain **BLOCKED**. The working repository and user files are not used as a test range.
-
-### External scans and directory indexes
-
-The public Snyk page still shows the audit from 2026-11-23 and an older skill snapshot. The current SHA has not been rescanned. The skills.sh index was stale during the audit; publication of the release candidate does not by itself prove that the index or scan has refreshed.
+- **Mistral web:** the 2.6.0 payload has not been installed, saved, reloaded, or run through the fixture matrix. Earlier browser-transport failures do not grade the current version.
+- **Kimi web:** authentication and capacity were not verified, so the current payload was not submitted.
+- **Dynamic file mode:** F01/F02 require an OS-enforced sandbox with no network and writes restricted to scratch. That environment is unavailable, so those tests remain **BLOCKED**. The working repository and user files are not used as a test range.
+- **External scans and directory indexes:** the current revision has not been rescanned by Snyk or re-indexed by skills.sh. Publication of a pre-release does not prove that an external index or scan has refreshed.
 
 ## What this matrix does not claim
 
 - It does not claim that every listed platform has been tested live.
 - It does not convert a documented CLI target into host compatibility.
-- It does not treat historical payloads as evidence for the current hash.
+- It does not treat historical payloads as evidence for the current revision.
 - It does not treat offline evidence integrity as semantic review.
 - It does not authorize a stable release while live acceptance remains incomplete.
 
-The release acceptance gate remains **CLOSED**. See [tests/RESULTS.md](../tests/RESULTS.md) for the run journal and [tests/README.md](../tests/README.md) for acceptance criteria.
+## Release status
+
+Version 2.6.0 is in `main` but has not been tagged or released. The latest published pre-release is [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). See [tests/RESULTS.md](../tests/RESULTS.md) for the current validation journal and [tests/README.md](../tests/README.md) for acceptance criteria.

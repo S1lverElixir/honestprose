@@ -1,4 +1,4 @@
-[Research](research.md) | [Русский README](../README.md)
+[Research](research.md) | [Back to README](../README.md)
 
 # Research and provenance
 
@@ -10,7 +10,7 @@ The sources below motivate conservative editing rules. They do not certify nachi
 
 - [blader/humanizer v4.0.0](https://github.com/blader/humanizer) — basis of the Russian adaptation.
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — structural editorial guidance, not an academic detector.
-- [Википедия: Признаки сгенерированности текста](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста) — Russian-language structural guidance.
+- [Russian Wikipedia: Signs of AI-generated text](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста) — Russian-language structural guidance.
 - [smixs/humanizer-ru](https://github.com/smixs/humanizer-ru) and [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) — related projects and case discussions.
 - [UTS #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) — confusables and mixed-script detection; basis for the deterministic homoglyph and invisible-character rules.
 - [A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226) — Kirchenbauer et al., 2023; green/red-list token watermark.
@@ -21,9 +21,9 @@ The sources below motivate conservative editing rules. They do not certify nachi
 
 | Source | Scope | How it is used |
 | --- | --- | --- |
-| [Short Russian-language AI texts: semantic, referential, and pragmatic defects](https://doi.org/10.37493/2409-1030.2024.4.23) — Гусаренко, Гусаренко, 2024 | Short GigaChat, ChatGPT Marty, and Yandex Alice texts | Context for semantic, referential, and pragmatic defects despite formal adequacy |
-| [Linguistic and socio-communicative features of generated text](https://cyberleninka.ru/article/n/harakteristiki-sgenerirovannogo-teksta-yazykovoy-i-sotsialno-kommunikativnyy-analiz) — Осетрова, Седова, 2025 | Twelve ChatGPT4 school essays | Hypotheses for a narrow genre sample, not universal rules |
-| [Perceived AI-likeness in 28 Russian texts](https://rrlinguistics.ru/en/journal/annotation/4311/) — Литвинова, Дехнич, 2026 | 28 Russian texts: 14 human and 14 generated | Perceived AI-likeness depends on perception and does not exactly track origin |
+| [Short Russian-language AI texts: semantic, referential, and pragmatic defects](https://doi.org/10.37493/2409-1030.2024.4.23) — Gusarenko and Gusarenko, 2024 | Short GigaChat, ChatGPT Marty, and Yandex Alice texts | Context for semantic, referential, and pragmatic defects despite formal adequacy |
+| [Linguistic and socio-communicative features of generated text](https://cyberleninka.ru/article/n/harakteristiki-sgenerirovannogo-teksta-yazykovoy-i-sotsialno-kommunikativnyy-analiz) — Osetrova and Sedova, 2025 | Twelve ChatGPT4 school essays | Hypotheses for a narrow genre sample, not universal rules |
+| [Perceived AI-likeness in 28 Russian texts](https://rrlinguistics.ru/en/journal/annotation/4311/) — Litvinova and Dekhnich, 2026 | 28 Russian texts: 14 human and 14 generated | Perceived AI-likeness depends on perception and does not exactly track origin |
 | [ITMO report on a 5,500-text Russian-language study](https://news.itmo.ru/ru/science/it/news/14495/) — 2025 | Report on 5,500 Russian-language materials | Reported 94% human/AI and about 80% with a third “paraphrased AI” category; a result of one system and corpus |
 | [Linguistic Characteristics of AI-Generated Text: A Survey, 2025](https://arxiv.org/abs/2510.05136) | Field survey | Background for conservative pattern design, not a quality certificate |
 
@@ -49,14 +49,3 @@ The runtime layout follows current Agent Skills guidance:
 - [Claude Code Skills](https://code.claude.com/docs/en/skills) — `SKILL.md` structure, frontmatter, discovery, and supporting files.
 - [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices) — concise core instructions, on-demand references, defaults, and validation loops.
 - [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) — representative tasks, assertions, grading, and iteration.
-
-## Documentation conventions
-
-The repository documentation follows these public guides:
-
-- [GitHub: About the repository README file](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) — explain what the project does, why it is useful, how to start, and where to get help; keep longer material outside the root README.
-- [GitHub: Best practices for repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories) — README, license, security policy, protected branches, and repository hygiene.
-- [Google developer documentation style guide: Highlights](https://developers.google.com/style/highlights) — direct language, active voice, second person, sentence-case headings, descriptive links, and code formatting.
-- [Make a README](https://www.makeareadme.com/) — practical sections for description, installation, usage, support, contributing, and license.
-
-The root README is the entry point. Detailed installation, compatibility, research, contribution, security, and test material lives in linked documents so the first screen stays focused.

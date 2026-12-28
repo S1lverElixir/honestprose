@@ -1,38 +1,38 @@
-name: Новый штамп
-description: Нашёл ИИ-штамп, который скилл не ловит (или ловит лишний раз)
+name: New pattern
+description: A pattern the skill misses, or a false positive
 labels: ["pattern"]
 body:
   - type: textarea
     id: example
     attributes:
-      label: Пример текста со штампом
-      description: "Короткий фрагмент, 1–3 предложения, лучше из реального ИИ-текста. Не присылайте персональные данные, секреты и закрытые документы. Обезличьте пример: удалите имена, адреса, телефоны, токены, ключи, ссылки на внутренние ресурсы и другую конфиденциальную информацию."
+      label: Example text with the pattern
+      description: "A short fragment, 1–3 sentences, preferably from real AI-generated text. Do not include personal data, secrets, or confidential documents. Redact the example: remove names, addresses, phone numbers, tokens, keys, links to internal resources, and other confidential information."
     validations:
       required: true
   - type: dropdown
     id: genre
     attributes:
-      label: Жанр текста
+      label: Text genre
       options:
-        - блог/личная проза
-        - документация/help
-        - юридический/нормативный
-        - академический
-        - художественный
-        - маркетинг
-        - переписка/чат
+        - blog/personal prose
+        - documentation/help
+        - legal/regulatory
+        - academic
+        - fiction
+        - marketing
+        - conversation/chat
         - mixed RU/EN
-        - таблицы
-        - другой
+        - tables
+        - other
     validations:
       required: true
   - type: textarea
     id: expectation
     attributes:
-      label: Чего не хватает в правке
-      description: "Как, по-твоему, должен выглядеть перепис этого фрагмента. Не присылайте персональные данные, секреты, закрытые документы и ссылки на внутренние ресурсы; обезличьте и предлагаемую правку."
+      label: What the edit should change
+      description: "How the rewrite of this fragment should read. Do not include personal data, secrets, confidential documents, or links to internal resources; redact the proposed rewrite as well."
   - type: input
     id: source
     attributes:
-      label: Источник
-      description: "Какая модель генерировала текст, ссылка — если есть. Не присылайте персональные данные, секреты, закрытые документы и ссылки на внутренние ресурсы."
+      label: Source
+      description: "Which model generated the text, or a link if available. Do not include personal data, secrets, confidential documents, or links to internal resources."

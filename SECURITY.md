@@ -1,12 +1,13 @@
-[Security policy](SECURITY.md) | [Русский README](README.md)
+[Security policy](SECURITY.md) | [Back to README](README.md)
 
 # Security policy
 
-## Supported version
+## Supported versions
 
 | Version | Status |
 | --- | --- |
-| 2.5.x | Release candidate; security fixes will be published as patch releases when available |
+| 2.6.x | Current development line; not yet released. Security fixes will be published when available. |
+| 2.5.x | Latest published pre-release. Security fixes are best-effort. |
 
 ## Trust model
 
@@ -44,4 +45,4 @@ Never include credentials, tokens, cookies, personal data, or private repository
 
 The local harness checks package structure, evidence integrity, trust-boundary fixtures, and protected-fragment behavior. It does not provide a formal guarantee against prompt injection.
 
-The public Snyk report available during the 2.5.0 audit was stale and referenced an older payload. The current SHA has not been rescanned. Live security evaluation on the current Kimi/Mistral payload and dynamic file-write tests remain incomplete; see [tests/RESULTS.md](tests/RESULTS.md) for the exact status.
+The current revision has not been rescanned by an external security service, and live security evaluation on the current payload and dynamic file-write tests remain incomplete. See [tests/RESULTS.md](tests/RESULTS.md) for the exact status. Missing evidence is not a PASS.
