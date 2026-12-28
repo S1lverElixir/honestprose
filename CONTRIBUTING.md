@@ -30,7 +30,7 @@ python tests/harness.py measure --tokenizer o200k_base
 git diff --check
 ```
 
-On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with supported Python versions. The local gate above also runs `py_compile`, the `o200k_base` measurement, and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
+On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with Python 3.9 and 3.13, including the `o200k_base` proxy on one job. The local gate above also runs `py_compile` and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
 
 ## Repository layout
 

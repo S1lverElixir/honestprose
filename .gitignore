@@ -1,6 +1,7 @@
 .DS_Store
 Thumbs.db
 tests/runs/
+nachisto-install.md
 __pycache__/
 *.pyc
 .qoder/

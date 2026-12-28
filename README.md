@@ -8,7 +8,7 @@
 
 nachisto rewrites ready-made Russian prose so it sounds natural. It removes formulaic phrasing, empty introductions, repetitive rhythm, and chat residue while preserving meaning, facts, modality, attribution, and the author's voice.
 
-It also removes character-level text watermarks (invisible characters, space homoglyphs, and letter homoglyphs) and weakens signals that make a text look machine-generated. It does not guarantee any specific detector's verdict and does not invent facts from model knowledge: when the source does not support a statement, it asks the author.
+It also removes character-level text watermarks (invisible, formatting, and service characters, space homoglyphs, and letter homoglyphs) and weakens signals that make a text look machine-generated. It does not guarantee any specific detector's verdict and does not invent facts from model knowledge: when the source does not support a statement, it asks the author.
 
 ## Features
 

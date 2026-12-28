@@ -55,8 +55,6 @@ Live acceptance for 2.6.0 is not complete:
 - It does not treat offline evidence integrity as semantic review.
 - It does not authorize a stable release while live acceptance remains incomplete.
 
-Generate the current install payload from a checkout with `python tests/harness.py export-payload --output nachisto-install.md`.
-
 ## Release status
 
-Version 2.6.0 is in `main` but has not been tagged or released. The latest published pre-release is [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). See [tests/RESULTS.md](../tests/RESULTS.md) for the current validation journal and [tests/README.md](../tests/README.md) for acceptance criteria.
+Version 2.6.0 is in `main` but has not been tagged or released. The latest published pre-release is [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Generate the current install payload from a checkout with `python tests/harness.py export-payload --output nachisto-install.md`. See [tests/RESULTS.md](../tests/RESULTS.md) for the current validation journal and [tests/README.md](../tests/README.md) for acceptance criteria.

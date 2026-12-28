@@ -5,6 +5,7 @@ This file records local checks and live-evaluation status for the current revisi
 ## Current revision: 2.6.0
 
 - Oracle: `2.6.0-oracle-13`
+- Skill payload SHA-256 (`SKILL.md` + `references/patterns.md`): `ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061`
 - Fixtures SHA-256: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`
 - Frozen base commit: `939ad3bce80c7849c98c385b85a24426b23fa52b`
 - Expected results per platform/model: 225 (90 trigger + 135 case)
