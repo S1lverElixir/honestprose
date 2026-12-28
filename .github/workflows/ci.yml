@@ -47,6 +47,16 @@ jobs:
         run: python tests/harness.py package
       - name: Measure context without external tokenizer
         run: python tests/harness.py measure --tokenizer none
+      - name: Measure context with o200k_base proxy
+        if: runner.os == 'Linux' && matrix.python-version == '3.13'
+        run: python tests/harness.py measure --tokenizer o200k_base
       - name: Check whitespace
         if: runner.os == 'Linux'
-        run: git diff --check
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            git diff --check "$BASE_SHA...HEAD"
+          else
+            git diff --check HEAD^ HEAD
+          fi
