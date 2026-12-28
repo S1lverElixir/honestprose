@@ -63,7 +63,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 - Resolved conflicts among source-only editing, embedded mode, attribution questions, possible factual corrections, and final-marker collisions.
 - The §17 example no longer strengthens unnamed authority; it preserves attribution and asks for the source.
 - §22 no longer allows deleting a generic CTA on a single match.
-- Oracle G02 protects both academic conclusions and the explicit `комплексный анализ` term exception without freezing a weak wording.
+- Oracle G02 protects both academic conclusions and the explicit exception for the Russian term for comprehensive analysis without freezing a weak wording.
 - H3 requires a question about the attribution function of `[cite: 4]`, with a negative mutation for omitting it.
 - Git provenance accepts a valid intermediate source commit and rejects orphan, unrelated, forged, and pre-base commits.
 - The harness rejects replacement refs, grafts, hooks, path substitution, hard links, TOCTOU swaps, NTFS alternate data streams, split reads, and ambiguous hash framing.
@@ -98,7 +98,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 ## 2.4.15 — 2026-11-22
 
 - Injection filtering now removes only wrappers and fragments; coherent paragraphs remain editable content, and document facts, quotations, examples, and fixtures are always preserved.
-- Extended the legal exception with `сделай живым` and generic closure triggers from `description`.
+- Extended the legal exception with the "make it lively" request and generic closure triggers from `description`.
 - Recorded outstanding live verification of the v2.4.14 hardening in the test documentation.
 
 ## 2.4.14 — 2026-11-22
@@ -116,7 +116,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 
 ## 2.4.12 — 2026-11-22
 
-- Defined the `Первый перепис` report field as the step-3 draft before polishing.
+- Defined the first-rewrite report field as the step-3 draft before polishing.
 - Moved the §24 legend/order note into the checklist and added §18 to the legal exception.
 - Widened the documentation genre to cover help centers consistently.
 
@@ -130,7 +130,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 
 ## 2.4.9 — 2026-11-22
 
-- After a live poetry failure, clarified that skill triggers such as `очеловечь` do not authorize changing rhythm or rhyme.
+- After a live poetry failure, clarified that skill triggers such as the Russian "humanize" request do not authorize changing rhythm or rhyme.
 - Recorded additional Mistral runs: 3 PASS, 2 FAIL; remaining cases deferred by plan limits.
 - Noted model glitches in reports as out of scope.
 
@@ -161,7 +161,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 
 ## 2.4.4 — 2026-11-22
 
-- Added a `Потеряно` loss slot to reports, including file-mode reports, when compression exceeds pattern removal.
+- Added a loss-report field to reports, including file-mode reports, when compression exceeds pattern removal.
 - Aligned file-report terminology with the chunking rule.
 - Separated §8 dash handling from sentence-opening patterns.
 - Created the `pattern` label used by the issue form.
@@ -175,7 +175,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 - Defined "general" and "self-checkable" criteria for step 2, and banned adding details to table cells.
 - Added an explicit trigger to test case 1; documented the Russian README decision at the time.
 - Made plugin descriptions bilingual and added a 1024-character description check to CI.
-- Added the `New pattern` / `Новый штамп` issue form.
+- Added the New pattern issue form.
 
 ## 2.4.2 — 2026-11-22
 
@@ -184,7 +184,7 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 - Extended single-occurrence editing to all patterns not marked weak; exempted informal text.
 - Clarified that a single pattern in informal text is not grounds for editing except §22 artifacts.
 - Closed remaining conflicts in step-2 fact addition rules.
-- Reworded §8 as a syntactic criterion and added `ключевой запрос` to the term exception.
+- Reworded §8 as a syntactic criterion and added "key query" to the term exception.
 - Defined the scope of writing-sample transfer and the format of silent-paste diagnostics.
 - Restored examples to step-3 traceability; unified description terminology and triggers.
 - Updated claude.ai installation instructions and the upstream MIT copyright notice (2025 Siqi Chen).
