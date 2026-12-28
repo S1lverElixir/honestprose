@@ -19,6 +19,7 @@ This file records local checks and live-evaluation status for the current revisi
 | `python tests/harness.py static` | PASS | Frontmatter, SemVer, manifests, links, license, fixture schema, and pinned oracle hash. |
 | `python tests/harness.py package` | PASS | ZIP has the `nachisto/` root and exactly six runtime/manifest files; extracted checks pass. |
 | `python tests/harness.py measure --tokenizer o200k_base` | PROXY | `tiktoken 0.14.0` proxy, not an exact host tokenizer. |
+| `python tests/harness.py export-payload` | PASS | Literal extraction reproduces the current skill snapshot. |
 | `git diff --check` | PASS | No whitespace errors. |
 
 A synthetic scorer control verifies evidence hashing and thresholds; it does not perform semantic review and does not represent a model result.

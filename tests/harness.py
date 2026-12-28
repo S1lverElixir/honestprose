@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "2.6.0"
 ORACLE_VERSION = "2.6.0-oracle-13"
 BASE_COMMIT = "939ad3bce80c7849c98c385b85a24426b23fa52b"
-# Pin the final tests/fixtures.json digest after the oracle-13 fixture update.
+# Pinned digest of tests/fixtures.json for the current oracle.
 ORACLE_FIXTURES_SHA256 = "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35"
 DEFAULT_TESTED_TOTAL = 225
 SKILL_FILE_MARKER = "<!-- NACHISTO_FILE:SKILL.md -->"
@@ -954,7 +954,7 @@ def validate(root, repo_checks=True, pin_oracle=True):
             if not ORACLE_FIXTURES_SHA256:
                 errors.append(issue(
                     "oracle-sha256",
-                    f"ORACLE_FIXTURES_SHA256 is empty; insert {fixture_digest} after the final oracle-12 fixture update",
+                    f"ORACLE_FIXTURES_SHA256 is empty; insert {fixture_digest} after updating the oracle fixtures",
                 ))
             elif not re.fullmatch(r"[0-9a-f]{64}", ORACLE_FIXTURES_SHA256):
                 errors.append(issue("oracle-sha256", "ORACLE_FIXTURES_SHA256 must be 64 lowercase hexadecimal characters"))
@@ -1237,13 +1237,10 @@ def payload_errors(root, skill_items):
         catalog = skill_items[1][1].decode("utf-8")
         if SKILL_FILE_MARKER in skill or SKILL_FILE_MARKER in catalog or CATALOG_FILE_MARKER in skill or CATALOG_FILE_MARKER in catalog:
             return [issue("current-payload", "skill content must not contain installation markers")]
-        expected = install_payload(root, skill_items).encode("utf-8")
-        actual = read_secure_relative(root, "tests/runs/nachisto-current-payload.md", "installation payload")
-        extracted = extract_install_payload(actual)
+        exported = install_payload(root, skill_items).encode("utf-8")
+        extracted = extract_install_payload(exported)
     except (HarnessError, UnicodeDecodeError) as exc:
         return [issue("current-payload", str(exc))]
-    if actual != expected:
-        return [issue("current-payload", "tests/runs/nachisto-current-payload.md does not reproduce the current skill snapshot")]
     if extracted != tuple(skill_items):
         return [issue("current-payload", "literal installation payload extraction does not reproduce the current skill snapshot")]
     return []
@@ -1773,15 +1770,7 @@ def copy_test_release(source, destination):
         "tests/requirements.txt",
         "tests/README.md",
         "tests/RESULTS.md",
-        "tests/runs/nachisto-current-payload.md",
     }
-    runs = source / "tests/runs"
-    if runs.is_dir() and not getattr(runs.lstat(), "st_file_attributes", 0) & REPARSE_POINT:
-        relative_files.update(
-            path.relative_to(source).as_posix()
-            for path in runs.rglob("*-status.md")
-            if path.is_file()
-        )
     for relative in sorted(relative_files):
         payload = read_secure_relative(source, relative, "self-test source")
         target = destination / Path(*PurePosixPath(relative).parts)
@@ -2352,9 +2341,7 @@ def integrity_self_tests(root, work):
         "semantic oracle uses the supplied catalog snapshot, not a second read",
     ))
 
-    payload_root = work / "payload-extraction"
-    copy_test_release(root, payload_root)
-    payload = read_text(payload_root / "tests/runs/nachisto-current-payload.md")
+    payload = install_payload(root)
     skill_marker = "<!-- NACHISTO_FILE:SKILL.md -->\n"
     catalog_marker = "<!-- NACHISTO_FILE:references/patterns.md -->\n"
     extracted_skill, extracted_catalog = payload.split(skill_marker, 1)[1].split(catalog_marker, 1)
@@ -2398,7 +2385,6 @@ def self_test(root):
         baseline = work / "baseline" / "nachisto"
         copy_test_release(root, baseline)
         normalize_test_release(baseline)
-        write_text(baseline / "tests/runs/nachisto-current-payload.md", install_payload(baseline))
         try:
             baseline_errors = validate(baseline)
         except HarnessError as exc:
@@ -2660,6 +2646,8 @@ def build_parser():
     measure_parser.add_argument("--tokenizer", choices=("none", "o200k_base"), default="none")
     score_parser = commands.add_parser("score", help="score provider-neutral observations JSON")
     score_parser.add_argument("observations", type=Path)
+    payload_parser = commands.add_parser("export-payload", help="write the install payload for the current skill")
+    payload_parser.add_argument("--output", type=Path, help="write UTF-8 payload to this file instead of stdout")
     return parser
 
 
@@ -2683,6 +2671,14 @@ def main(argv=None):
             report = score(args.observations, root=args.root)
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0 if report["status"] == "PASS" else 1
+        if args.command == "export-payload":
+            payload = install_payload(args.root).encode("utf-8")
+            if args.output is None:
+                sys.stdout.buffer.write(payload)
+            else:
+                args.output.write_bytes(payload)
+                print(f"Wrote {args.output} ({len(payload)} bytes)")
+            return 0
     except HarnessError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

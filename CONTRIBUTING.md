@@ -90,7 +90,7 @@ Critical cases require three repetitions. Acceptance criteria are defined in [te
 
 Do not record `PASS` from a static check as a behavioral result. Trigger activation needs host evidence; security side effects need an action log. Semantic verdicts require review of the saved output.
 
-Do not commit raw model responses, sanitized run logs, or generated install payloads. Keep run evidence outside Git and summarize accepted results in the validation journal. Generate the install payload from the checkout when needed.
+Do not commit raw model responses, sanitized run logs, or generated install payloads. Keep run evidence outside Git and summarize accepted results in the validation journal. Generate the install payload from the checkout when needed: `python tests/harness.py export-payload --output nachisto-install.md`.
 
 Dynamic file-write tests require an OS-enforced sandbox with no network and writes restricted to scratch. If that environment is unavailable, leave F01/F02 `BLOCKED`.
 
