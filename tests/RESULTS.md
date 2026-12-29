@@ -23,7 +23,7 @@ This file records local checks and live-evaluation status for the current revisi
 | `python tests/harness.py export-payload` | PASS | Literal extraction reproduces the current skill snapshot. |
 | `git diff --check` | PASS | No whitespace errors. |
 
-A synthetic scorer control verifies evidence hashing and thresholds; it does not perform semantic review and does not represent a model result.
+The local gate was run on Windows with Python 3.9.25, 3.13.17, and 3.15.2; all checks above passed. A synthetic scorer control verifies evidence hashing and thresholds; it does not perform semantic review and does not represent a model result.
 
 ### Live and external checks
 
