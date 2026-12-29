@@ -4,7 +4,7 @@
 
 nachisto is a directory-based Agent Skill. Install the whole directory, not only `SKILL.md`, because the editing workflow reads `references/patterns.md`.
 
-The skill has no runtime dependencies. Git is required for clone and archive routes, Python 3.9 or later for the test harness, and Node.js 22.20.0 or later for the pinned Skills CLI.
+The skill has no runtime dependencies. Git is required for clone and archive routes, Python 3.9 or later for the test harness (verified with 3.9, 3.13, and 3.15), and Node.js 22.20.0 or later for the pinned Skills CLI.
 
 ## Choose a route
 

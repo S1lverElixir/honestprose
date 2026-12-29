@@ -14,7 +14,7 @@ Write commits, pull request titles and descriptions, code comments, documentatio
 
 Requirements:
 
-- Python 3.9 or later with pip.
+- Python 3.9 or later with pip. CI tests Python 3.9 and 3.15; the local gate was also verified on 3.13.
 - Git.
 - Optional: Node.js 22.20.0 or later if you want to run the documented Skills CLI installer.
 
@@ -30,7 +30,7 @@ python tests/harness.py measure --tokenizer o200k_base
 git diff --check
 ```
 
-On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with Python 3.9 and 3.13, including the `o200k_base` proxy on one job. The local gate above also runs `py_compile` and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
+On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with Python 3.9 and 3.15, including the `o200k_base` proxy on one job. The local gate above also runs `py_compile` and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
 
 ## Repository layout
 
