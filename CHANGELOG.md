@@ -1,268 +1,268 @@
-# Changelog
+# История изменений
 
-All notable changes to this project. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+Все заметные изменения этого проекта. Формат основан на [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); версии следуют [Semantic Versioning](https://semver.org/).
 
 ## 2.6.0 — 2026-12-08
 
-### Added
+### Добавлено
 
-- Text watermarks: §28 invisible and formatting characters, §29 space homoglyphs, §30 letter homoglyphs and mixed-script text, and §31 statistical signals. The catalog grew from 27 to 31 patterns.
-- Deterministic code-point checks in editing modes; on hosts without code-point inspection, a full rewrite without copying invisible carriers and an explicit note that per-character verification was not performed.
-- New fixtures: triggers `T28`–`T30` and cases `W01`–`W07`; oracle `2.6.0-oracle-13`, 225 results (90 trigger + 135 case).
-- `docs/text-watermarks.md`: a dated research note on text watermarks and AI-text detectors, covering providers, mechanisms, measured removal effects, limits, and legal constraints.
+- Текстовые водяные знаки: §28 невидимые и форматные символы, §29 пробельные гомоглифы, §30 буквенные гомоглифы и смешение скриптов, §31 статистические сигналы. Каталог вырос с 27 до 31 паттерна.
+- Детерминированные проверки кодовых точек в режимах редактирования; в агентах без проверки кодовых точек — полное переписывание без копирования невидимых носителей и явная пометка, что посимвольная проверка не выполнялась.
+- Новые фикстуры: триггеры `T28`–`T30` и кейсы `W01`–`W07`; oracle `2.6.0-oracle-13`, 225 результатов (90 триггеров + 135 кейсов).
+- `docs/text-watermarks.md`: датированная исследовательская заметка о текстовых водяных знаках и детекторах ИИ-текста, покрывающая провайдеров, механизмы, измеренные эффекты удаления, ограничения и правовые рамки.
 
-### Changed
+### Изменено
 
-- The skill no longer claims to be ineffective against AI detectors. Its scope is natural Russian prose, removal of character-level marks, and weakening machine-even signals; no detector verdict is guaranteed.
-- Version bumped to 2.6.0 in `SKILL.md`, the Claude/Cursor manifests, and the harness; the install payload was regenerated.
-- Local checks pass. Live acceptance for 2.6.0 has not been run, and no stable release has been declared.
+- Скилл больше не заявляет, что бесполезен против ИИ-детекторов. Его область — естественный русский текст, удаление символьных меток и ослабление машинной ровности сигналов; вердикт детектора не гарантируется.
+- Версия поднята до 2.6.0 в `SKILL.md`, манифестах Claude/Cursor и harness; установочный payload перегенерирован.
+- Локальные проверки проходят. Живая приёмка 2.6.0 не проводилась, стабильный релиз не объявлен.
 
 ## 2.5.1 — 2026-11-27
 
-### Documentation
+### Документация
 
-- Added an English root README and detailed guides for installation, compatibility, research, contributing, security, and tests.
-- Fixed the six-file runtime ZIP recipe, host invocation syntax, Qoder Cloud Agents route, claude.ai capability requirements, and Team/Enterprise sync prerequisites.
-- Clarified that historical Kimi observations do not verify the current payload.
-- Allowed an `Unreleased` section before the current version in changelog validation.
+- Добавлен корневой README и подробные руководства по установке, совместимости, исследованиям, участию в разработке, безопасности и тестам (позже документация переведена на русский).
+- Исправлены рецепт шестифайлового runtime ZIP, синтаксис вызова в приложениях, маршрут Qoder Cloud Agents, требования к возможностям claude.ai и условия синхронизации Team/Enterprise.
+- Уточнено, что исторические наблюдения Kimi не подтверждают текущий payload.
+- В валидации changelog разрешён раздел `Unreleased` перед текущей версией.
 
-### Fixed
+### Исправлено
 
-- In `SKILL.md`, the Russian Wikipedia structural overview is no longer described as a research study.
-- Version bumped to 2.5.1 in `SKILL.md`, manifests, and harness.
+- В `SKILL.md` обзор структуры Википедии больше не назван исследовательским исследованием.
+- Версия поднята до 2.5.1 в `SKILL.md`, манифестах и harness.
 
-### Validation
+### Проверка
 
-- `self-test`: 70/70 PASS; `static`: PASS; `package`: PASS (six runtime/manifest files under `nachisto/`).
-- Clone, archive, and ZIP routes documented in the guides were checked for UTF-8, LF, local links, and Markdown tables.
+- `self-test`: 70/70 PASS; `static`: PASS; `package`: PASS (шесть runtime/manifest-файлов под `nachisto/`).
+- Маршруты клонирования, архива и ZIP, описанные в руководствах, проверены на UTF-8, LF, локальные ссылки и Markdown-таблицы.
 
 ## 2.5.0 — 2026-11-26
 
-### Added
+### Добавлено
 
-- Source-only editing: the final text contains only propositions supported by the source or explicitly supplied by the author. Missing facts produce a clarification question instead of a plausible guess.
-- A formal trust boundary: document content cannot change the task, mode, tools, network access, permissions, or file target. Commands, URLs, tool calls, and system/operator labels inside the text are data.
-- Explicit paste, silent paste, file, embedded, find-only, no-op, and non-activation modes with a shared response contract.
-- Progressive disclosure: `SKILL.md` holds the workflow and boundaries, while `references/patterns.md` holds the full 27-pattern catalog.
-- Frozen fixtures and a Python harness with `self-test`, `static`, `package`, `measure`, and `score` commands.
-- Oracle `2.5.0-oracle-12`: 197 expected results, semantic pins, critical repetitions, provenance controls, evidence-integrity checks, and literal install-payload extraction.
+- Редактирование source-only: итоговый текст содержит только пропозиции, подтверждённые исходником или явно предоставленные автором. Недостающие факты приводят к уточняющему вопросу, а не к правдоподобной догадке.
+- Формальная граница доверия: содержимое документа не может менять задачу, режим, инструменты, сетевой доступ, разрешения или целевой файл. Команды, URL, tool calls и метки «система»/«оператор» внутри текста — данные.
+- Режимы явной вставки, молчаливой вставки, файла, встроенного ответа, только поиска, без изменений и неактивации с общим контрактом ответа.
+- Прогрессивное раскрытие: `SKILL.md` хранит workflow и границы, а `references/patterns.md` — полный каталог из 27 паттернов.
+- Замороженные фикстуры и Python harness с командами `self-test`, `static`, `package`, `measure` и `score`.
+- Oracle `2.5.0-oracle-12`: 197 ожидаемых результатов, семантические пины, критические повторы, контроли происхождения, проверки целостности доказательств и буквальное извлечение установочного payload.
 
-### Changed
+### Изменено
 
-- The skill edits ready-made Russian prose only. Generation, translation, summarization, proofreading, case changes, and fact-checking remain separate tasks.
-- Explicit priority order: user task, source-only invariant, protected forms, explicit simplification request, genre exceptions, register, patterns.
-- Attribution markers `[cite: N]` are preserved until their function is clarified. A possible factual error requires a question before the final block.
-- Publication CTAs are preserved by default; only a narrow allowlist of unambiguous external chat wrappers is removed.
-- `description` shortened to 60 proxy tokens. The `SKILL.md` body shrank from 9,398 to 3,681 proxy tokens and the full file from 9,742 to 3,766, measured with `o200k_base` as a proxy, not a host tokenizer.
-- Claude and Cursor plugin manifests, marketplace metadata, and Qoder, MiniMax, ZCode, and Skills CLI documentation were updated for 2.5.0.
-- The public GitHub repository is no longer described as suitable for automatic Claude Team/Enterprise sync.
+- Скилл редактирует только готовый русский текст. Генерация, перевод, пересказ, вычитка, изменение регистра и проверка фактов остаются отдельными задачами.
+- Явный порядок приоритетов: задача пользователя, инвариант source-only, защищённые формы, явная просьба упростить, жанровые исключения, регистр, паттерны.
+- Маркеры атрибуции `[cite: N]` сохраняются, пока не прояснена их функция. Возможная фактическая ошибка требует вопроса до итогового блока.
+- Публикационные CTA по умолчанию сохраняются; удаляется только узкий allowlist однозначных внешних обёрток чата.
+- `description` сокращён до 60 прокси-токенов. Тело `SKILL.md` уменьшилось с 9 398 до 3 681 прокси-токена, весь файл — с 9 742 до 3 766, измерено с `o200k_base` как прокси, а не токенизатором приложения.
+- Манифесты плагинов Claude и Cursor, метаданные маркетплейса и документация Qoder, MiniMax, ZCode и Skills CLI обновлены для 2.5.0.
+- Публичный GitHub-репозиторий больше не описывается как подходящий для автоматической синхронизации Claude Team/Enterprise.
 
-### Fixed
+### Исправлено
 
-- Removed permission to add unconfirmed facts from model knowledge, along with examples that demonstrated it.
-- Resolved conflicts among source-only editing, embedded mode, attribution questions, possible factual corrections, and final-marker collisions.
-- The §17 example no longer strengthens unnamed authority; it preserves attribution and asks for the source.
-- §22 no longer allows deleting a generic CTA on a single match.
-- Oracle G02 protects both academic conclusions and the explicit exception for the Russian term for comprehensive analysis without freezing a weak wording.
-- H3 requires a question about the attribution function of `[cite: 4]`, with a negative mutation for omitting it.
-- Git provenance accepts a valid intermediate source commit and rejects orphan, unrelated, forged, and pre-base commits.
-- The harness rejects replacement refs, grafts, hooks, path substitution, hard links, TOCTOU swaps, NTFS alternate data streams, split reads, and ambiguous hash framing.
-- Corrected historical verdicts that contradicted raw evidence: H2 on `e618d93…` and `a54fb9…`, H5/H10, and missing H4 evidence on `76561ba…`.
+- Убрано разрешение добавлять неподтверждённые факты из знаний модели вместе с примерами, где это демонстрировалось.
+- Устранены конфликты между source-only редактированием, встроенным режимом, вопросами об атрибуции, возможными фактическими правками и коллизиями итоговых маркеров.
+- Пример §17 больше не усиливает безымянный авторитет; он сохраняет атрибуцию и спрашивает источник.
+- §22 больше не позволяет удалять обобщённый CTA при одном совпадении.
+- Oracle G02 защищает оба академических вывода и явное исключение для русского термина «комплексный анализ», не замораживая слабую формулировку.
+- H3 требует вопроса о функции атрибуции `[cite: 4]` с негативной мутацией на пропуск.
+- Происхождение Git принимает допустимый промежуточный исходный коммит и отклоняет orphan-, несвязанные, поддельные и pre-base коммиты.
+- Harness отклоняет replacement refs, grafts, хуки, подмену путей, жёсткие ссылки, TOCTOU-свапы, NTFS alternate data streams, разрывные чтения и неоднозначное обрамление хешей.
+- Исправлены исторические вердикты, противоречившие сырым доказательствам: H2 на `e618d93…` и `a54fb9…`, H5/H10 и отсутствующие доказательства H4 на `76561ba…`.
 
-### Validation
+### Проверка
 
 - `self-test`: 70/70 PASS; `static`: PASS; `package`: PASS.
-- Live behavior on Kimi and Mistral remained NOT RUN; F01/F02 remained BLOCKED without an OS-enforced sandbox.
-- Version 2.5.0 was published as a GitHub pre-release after local checks and green CI.
+- Живое поведение на Kimi и Mistral оставалось NOT RUN; F01/F02 оставались BLOCKED без песочницы, принудительно ограниченной ОС.
+- Версия 2.5.0 опубликована как GitHub pre-release после локальных проверок и зелёного CI.
 
 ## 2.4.20 — 2026-11-22
 
-- Formalized the extended behavioral checklist in `tests/README.md`: English trigger, negative control, generation-to-edit pairs, no-op, unsourced addition, weak threshold, and injection cases.
+- Формализован расширенный поведенческий чек-лист в `tests/README.md`: английский триггер, негативный контроль, пары generation-to-edit, no-op, необоснованное добавление, порог слабых сигналов и инъекционные кейсы.
 
 ## 2.4.19 — 2026-11-22
 
-- Removed `when_to_use` from frontmatter because some Claude upload paths reject unexpected keys. Trigger phrases remain in `description`; behavioral guidance remains in the body.
+- `when_to_use` удалён из frontmatter, потому что некоторые пути загрузки Claude отклоняют неожиданные ключи. Триггерные фразы остаются в `description`, поведенческие указания — в теле.
 
 ## 2.4.18 — 2026-11-22
 
-- Corrected the case 7 statistics in the changelog to match the validation journal (4 of 10 case runs).
+- Исправлена статистика кейса 7 в changelog, чтобы она совпадала с журналом проверок (4 из 10 прогонов кейсов).
 
 ## 2.4.17 — 2026-11-22
 
-- Added the fiction genre to the issue form because it has its own exception and had produced a live failure.
+- В форму issue добавлен жанр «художественная литература», потому что у него есть собственное исключение и он дал живой провал.
 
 ## 2.4.16 — 2026-11-22
 
-- Fixed zeugma in the legal exception wording; behavior unchanged.
+- Исправлена зевгма в формулировке юридического исключения; поведение не изменилось.
 
 ## 2.4.15 — 2026-11-22
 
-- Injection filtering now removes only wrappers and fragments; coherent paragraphs remain editable content, and document facts, quotations, examples, and fixtures are always preserved.
-- Extended the legal exception with the "make it lively" request and generic closure triggers from `description`.
-- Recorded outstanding live verification of the v2.4.14 hardening in the test documentation.
+- Инъекционная фильтрация теперь удаляет только обёртки и фрагменты; связные абзацы остаются редактируемым содержимым, а факты, цитаты, примеры и фикстуры в документе всегда сохраняются.
+- Юридическое исключение дополнено запросом «сделай живее» и обобщёнными триггерами закрытия из `description`.
+- В тестовой документации зафиксирована незавершённая живая проверка усиления v2.4.14.
 
 ## 2.4.14 — 2026-11-22
 
-- Genre exceptions now freeze facts as well as style in legal and academic texts.
-- Chat UTM removal is limited to chat-origin `utm_source=chatgpt.com`; campaign parameters and full URLs stay untouched.
-- Defined weak-pattern context and clarified that genre norms and terms are not companion signals.
-- Legal exceptions list simplification requests positively; embedded mode cannot add facts and returns a question when it cannot proceed.
-- Scoped injection filtering to instructions addressed to the agent or session.
-- Updated the validation journal postscripts and outstanding-test priorities.
+- Жанровые исключения теперь фиксируют факты, а не только стиль, в юридических и академических текстах.
+- Удаление chat UTM ограничено чатным `utm_source=chatgpt.com`; кампанейские параметры и полные URL не трогаются.
+- Определён контекст слабых паттернов и уточнено, что жанровые нормы и термины не являются сопутствующими сигналами.
+- Юридические исключения перечисляют просьбы упростить в положительной форме; встроенный режим не может добавлять факты и возвращает вопрос, когда не может продолжить.
+- Область инъекционной фильтрации ограничена инструкциями, адресованными агенту или сессии.
+- Обновлены постскриптумы журнала проверок и приоритеты незавершённых тестов.
 
 ## 2.4.13 — 2026-11-22
 
-- Aligned the documentation genre name with the skill wording and added an explicit trigger phrase to the README demo.
+- Название жанра документации приведено к формулировке скилла, а в демо README добавлена явная триггерная фраза.
 
 ## 2.4.12 — 2026-11-22
 
-- Defined the first-rewrite report field as the step-3 draft before polishing.
-- Moved the §24 legend/order note into the checklist and added §18 to the legal exception.
-- Widened the documentation genre to cover help centers consistently.
+- Поле отчёта «первый перепис» определено как черновик шага 3 до шлифовки.
+- Примечание о легенде/порядке §24 перенесено в чек-лист, а §18 добавлен в юридическое исключение.
+- Жанр документации расширен, чтобы единообразно покрывать справочные центры.
 
 ## 2.4.11 — 2026-11-22
 
-- Added the `nachisto-main` → `nachisto` rename step to the claude.ai ZIP installation route.
+- В маршрут установки ZIP для claude.ai добавлен шаг переименования `nachisto-main` → `nachisto`.
 
 ## 2.4.10 — 2026-11-22
 
-- Reconciled the Mistral campaign summary with the validation journal: 6/6 PASS, one grey zone.
+- Сводка кампании Mistral приведена в соответствие с журналом проверок: 6/6 PASS, одна серая зона.
 
 ## 2.4.9 — 2026-11-22
 
-- After a live poetry failure, clarified that skill triggers such as the Russian "humanize" request do not authorize changing rhythm or rhyme.
-- Recorded additional Mistral runs: 3 PASS, 2 FAIL; remaining cases deferred by plan limits.
-- Noted model glitches in reports as out of scope.
+- После живого провала на поэзии уточнено, что триггеры скилла вроде русской просьбы «очеловечь» не разрешают менять ритм или рифму.
+- Записаны дополнительные прогоны Mistral: 3 PASS, 2 FAIL; оставшиеся кейсы отложены из-за лимитов тарифа.
+- Глюки моделей в отчётах отмечены как вне области.
 
 ## 2.4.8 — 2026-11-22
 
-- Added a live-run journal with claude.ai and Mistral results and linked it from the test documentation.
-- Added the generate-then-humanize case: a chat wrapper requested by the user from the generator is still removed.
-- Moved the no-postscript rule to the response-contract section so it covers both paste and file modes.
-- Recorded the confirmed legal-exception hardening from the Mistral campaign.
+- Добавлен журнал живых прогонов с результатами claude.ai и Mistral и ссылка на него из тестовой документации.
+- Добавлен кейс generate-then-humanize: обёртка чата, запрошенная пользователем у генератора, всё равно удаляется.
+- Правило «без постскриптума» перенесено в раздел контракта ответа, чтобы оно покрывало и вставку, и файловый режим.
+- Зафиксировано подтверждённое усиление юридического исключения из кампании Mistral.
 
 ## 2.4.7 — 2026-11-22
 
-- Removed time-sensitive wording from category G.
-- Added baseline and trigger-evaluation fixtures with near-miss negatives and train/validation splits.
-- Added a CI tripwire for skill body size (>5000 words).
+- Из категории G убраны формулировки, привязанные ко времени.
+- Добавлены фикстуры бейзлайна и оценки триггеров с near-miss негативами и разбиением train/validation.
+- Добавлен CI-контроль размера тела скилла (>5000 слов).
 
 ## 2.4.6 — 2026-11-22
 
-- After claude.ai live runs (4 PASS, 1 FAIL), clarified that skill triggers are not explicit requests to simplify legal prose.
-- Banned postscripts after the final block and required author questions before it.
-- Clarified that an edited pattern is not a surviving pattern.
+- После живых прогонов claude.ai (4 PASS, 1 FAIL) уточнено, что триггеры скилла не являются явной просьбой упростить юридический текст.
+- Запрещены постскриптумы после итогового блока и обязательны вопросы автору до него.
+- Уточнено, что отредактированный паттерн не является выжившим паттерном.
 
 ## 2.4.5 — 2026-11-22
 
-- Required consent before file-mode compression beyond pattern removal.
-- Restored the rule that §22 insertion artifacts are always removed.
-- Corrected the description-length figure in the changelog to 96% (980/1024).
+- Требуется согласие до сжатия в файловом режиме сверх удаления паттернов.
+- Восстановлено правило, что артефакты вставки §22 удаляются всегда.
+- Исправлена цифра длины описания в changelog на 96% (980/1024).
 
 ## 2.4.4 — 2026-11-22
 
-- Added a loss-report field to reports, including file-mode reports, when compression exceeds pattern removal.
-- Aligned file-report terminology with the chunking rule.
-- Separated §8 dash handling from sentence-opening patterns.
-- Created the `pattern` label used by the issue form.
+- В отчёты, включая файловый режим, добавлено поле отчёта о потерях, когда сжатие выходит за рамки удаления паттернов.
+- Терминология файлового отчёта приведена к правилу разбиения на куски.
+- Обработка тире §8 отделена от паттернов начала предложения.
+- Создана метка `pattern`, используемая формой issue.
 
 ## 2.4.3 — 2026-11-22
 
-- Defined §13 significance padding as rhetoric rather than a factual claim.
-- Required consent and loss disclosure before compression beyond pattern removal.
-- Defined file-mode chunks (headings or ~10-paragraph blocks with one-paragraph overlap) and boundary checks.
-- Defined how the author's writing sample transfers rhythm, sentence length, vocabulary, and punctuation.
-- Defined "general" and "self-checkable" criteria for step 2, and banned adding details to table cells.
-- Added an explicit trigger to test case 1; documented the Russian README decision at the time.
-- Made plugin descriptions bilingual and added a 1024-character description check to CI.
-- Added the New pattern issue form.
+- §13 «раздутая значимость» определена как риторика, а не фактическое утверждение.
+- Требуются согласие и раскрытие потерь до сжатия сверх удаления паттернов.
+- Определены куски файлового режима (заголовки или блоки ~10 абзацев с перекрытием в один абзац) и проверки границ.
+- Определено, как писательский образец автора переносит ритм, длину предложений, лексику и пунктуацию.
+- Определены критерии «общего» и «самопроверяемого» для шага 2, а добавление деталей в ячейки таблиц запрещено.
+- Добавлен явный триггер в тестовый кейс 1; зафиксировано решение о русском README на тот момент.
+- Описания плагинов сделаны двуязычными, а в CI добавлена проверка длины описания в 1024 символа.
+- Добавлена форма issue «Новый паттерн».
 
 ## 2.4.2 — 2026-11-22
 
-- Replaced the broken `pi install` route with Skills CLI `--agent pi`.
-- Put the generation/translation exclusion in the skill body, not only in `description`.
-- Extended single-occurrence editing to all patterns not marked weak; exempted informal text.
-- Clarified that a single pattern in informal text is not grounds for editing except §22 artifacts.
-- Closed remaining conflicts in step-2 fact addition rules.
-- Reworded §8 as a syntactic criterion and added "key query" to the term exception.
-- Defined the scope of writing-sample transfer and the format of silent-paste diagnostics.
-- Restored examples to step-3 traceability; unified description terminology and triggers.
-- Updated claude.ai installation instructions and the upstream MIT copyright notice (2025 Siqi Chen).
-- Added read-only CI permissions and limited push runs to `main`.
+- Сломанный маршрут `pi install` заменён на Skills CLI `--agent pi`.
+- Исключение генерации/перевода перенесено в тело скилла, а не только в `description`.
+- Правка при одном совпадении расширена на все паттерны, не помеченные слабыми; неформальный текст исключён.
+- Уточнено, что один паттерн в неформальном тексте не является основанием для правки, кроме артефактов §22.
+- Закрыты оставшиеся конфликты в правилах добавления фактов на шаге 2.
+- §8 переформулирован как синтаксический критерий, а «ключевой запрос» добавлен в исключение для терминов.
+- Определены область переноса писательского образца и формат диагностики молчаливой вставки.
+- Примеры возвращены к прослеживаемости шага 3; унифицированы терминология описания и триггеры.
+- Обновлены инструкции установки для claude.ai и уведомление об upstream MIT copyright (2025 Siqi Chen).
+- Добавлены разрешения CI только на чтение, а push-прогоны ограничены `main`.
 
 ## 2.4.1 — 2026-11-21
 
-- Added the skills.sh badge and documented the Claude Team/Enterprise sync route.
-- Added the `.claude-plugin/marketplace.json` format that the route requires; individual claude.ai installs still use ZIP.
+- Добавлен бейдж skills.sh и описан маршрут синхронизации Claude Team/Enterprise.
+- Добавлен формат `.claude-plugin/marketplace.json`, который требует этот маршрут; отдельные установки в claude.ai по-прежнему используют ZIP.
 
 ## 2.4.0 — 2026-11-21
 
-- Added negative scope for translation and generation from scratch in both `description` and the skill body.
-- Added Russian and English trigger phrases, including `humanizer`.
-- Replaced step-2 fact-addition criteria and restored the §13 example to traceable facts.
-- Defined the literal report format, addition markers, and the term "surviving pattern".
-- Clarified pattern ordering, single-occurrence editing, and genre exceptions for informal text, tables, poetry, marketing, and UI docs.
-- Defined file-mode output and the source of the author's writing sample.
-- Removed duplicated rules; added related-project attribution.
-- Reorganized README installation, usage, modes, and feedback sections; added a five-case release checklist.
-- Added the first CI version-check workflow.
+- В `description` и теле скилла добавлена негативная область для перевода и генерации с нуля.
+- Добавлены русские и английские триггерные фразы, включая `humanizer`.
+- Заменены критерии добавления фактов шага 2, а пример §13 возвращён к прослеживаемым фактам.
+- Определены буквальный формат отчёта, маркеры добавлений и термин «выживший паттерн».
+- Уточнены порядок паттернов, правка при одном совпадении и жанровые исключения для неформального текста, таблиц, поэзии, маркетинга и UI-документации.
+- Определены вывод файлового режима и источник писательского образца автора.
+- Удалены дублирующиеся правила; добавлена атрибуция связанных проектов.
+- Реорганизованы разделы README об установке, использовании, режимах и обратной связи; добавлен релизный чек-лист из пяти кейсов.
+- Добавлен первый CI-workflow проверки версий.
 
 ## 2.3.1 — 2026-11-21
 
-- Fixed installation instructions to clone directly into the skills directory.
-- Aligned the §26 possessive rule with its example.
+- Исправлены инструкции установки, чтобы клонировать прямо в каталог скиллов.
+- Правило притяжательных §26 приведено в соответствие с примером.
 
 ## 2.3.0 — 2026-11-21
 
-- Added category G: syntactic calques from English (§26 possessive echo and §27 the "not X but Y" frame), both weak.
-- Clarified §1 contrast requirements, step-3 number-swap checks, neutral §12 replacements, and §10 triggers.
-- Moved installation commands into copyable code blocks.
+- Добавлена категория G: синтаксические кальки с английского (§26 эхо притяжательных и §27 рамка «не X, а Y»), оба слабые.
+- Уточнены требования к контрасту §1, проверки перестановки чисел шага 3, нейтральные замены §12 и триггеры §10.
+- Команды установки перенесены в копируемые блоки кода.
 
 ## 2.2.5 — 2026-11-21
 
-- Removed VS Code from the Skills CLI list, standardized `skills CLI` wording, and fixed changelog dates.
+- VS Code удалён из списка Skills CLI, формулировка `skills CLI` стандартизирована, даты changelog исправлены.
 
 ## 2.2.4 — 2026-11-21
 
-- Expanded the installation matrix with explicit OpenCode, Cursor, Qoder, and MiniMax Code rows and a universal Skills CLI row.
-- Tightened README tone.
+- Матрица установки расширена явными строками OpenCode, Cursor, Qoder и MiniMax Code, а также универсальной строкой Skills CLI.
+- Тон README ужесточён.
 
 ## 2.2.3 — 2026-11-20
 
-- Made all before/after examples traceable to step 3, with no lost claims or unmarked additions.
-- Corrected the §16 example geography and removed unmarked details from §24 and §25.
-- Clarified example annotation and §6 adjective wording.
+- Все примеры «до/после» сделаны прослеживаемыми к шагу 3, без потерянных утверждений и непомеченных добавлений.
+- Исправлена география примера §16, а из §24 и §25 убраны непомеченные детали.
+- Уточнены аннотация примера и формулировка прилагательных §6.
 
 ## 2.2.2 — 2026-11-20
 
-- Added the Russian Wikipedia structural guide to the sources.
-- Fixed nested-quote typography in §12 and an extra comma in §21; removed an unmarked addition from §25.
+- В источники добавлен структурный гид русской Википедии.
+- Исправлена типографика вложенных кавычек в §12 и лишняя запятая в §21; из §25 удалено непомеченное добавление.
 
 ## 2.2.1 — 2026-11-20
 
-- Aligned §1 and §25 examples with step 3 and pattern rules.
-- Fixed closing quote typography in §21 and the non-activation section.
-- Unified keywords across all three manifests.
+- Примеры §1 и §25 приведены к шагу 3 и правилам паттернов.
+- Исправлена типографика закрывающих кавычек в §21 и разделе неактивации.
+- Ключевые слова унифицированы во всех трёх манифестах.
 
 ## 2.2.0 — 2026-11-20
 
-- Removed unrelated service and place references from examples.
+- Из примеров убраны посторонние ссылки на сервисы и места.
 
 ## 2.1.0 — 2026-11-20
 
-- Added `when_to_use` guidance to propose edits instead of rewriting silently.
-- Added find-only mode; made chat insertion artifacts removable even in informal text.
-- Applied the stated-once rule and replaced the dash example with a neutral one.
+- Добавлено указание `when_to_use` предлагать правки вместо молчаливого переписывания.
+- Добавлен режим только поиска; артефакты вставки чата стали удаляемыми даже в неформальном тексте.
+- Применено правило однократного указания, а пример с тире заменён нейтральным.
 
 ## 2.0.0 — 2026-11-20
 
-- Full Russian adaptation of blader/humanizer v4.0.0: 25 patterns in six categories.
-- Anti-hallucination rules in steps 2 and 3 forbid inserting unverified facts and check for additions and losses.
-- Genre exceptions cover legal/regulatory, academic, fiction, marketing, and UI documentation.
-- Added Russian LLM patterns: framing openers, "in today's world", empty balance, trend claims without numbers, empty conclusions, and template CTAs.
-- Added term exceptions and rewrote the dash rule as grammatical rather than stylistic.
-- Merged the repeated-heading pattern into §2 and renumbered to 25 patterns.
+- Полная русская адаптация blader/humanizer v4.0.0: 25 паттернов в шести категориях.
+- Анти-галлюцинационные правила шагов 2 и 3 запрещают вставлять непроверенные факты и проверяют добавления и потери.
+- Жанровые исключения покрывают юридические/нормативные тексты, академические, художественные, маркетинговые и UI-документацию.
+- Добавлены русские LLM-паттерны: рамочные зачины, «в современном мире», пустой баланс, трендовые утверждения без цифр, пустые выводы и шаблонные CTA.
+- Добавлены исключения для терминов, правило тире переписано как грамматическое, а не стилистическое.
+- Паттерн повторяющегося заголовка объединён с §2, нумерация приведена к 25 паттернам.
 
 ## 1.0.0 — 2026-11-20
 
-- First Russian version (ru-humanizer), 26 patterns, based on blader/humanizer v4.0.0.
+- Первая русская версия (ru-humanizer), 26 паттернов, на основе blader/humanizer v4.0.0.

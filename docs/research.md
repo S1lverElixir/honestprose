@@ -1,51 +1,51 @@
-[Research](research.md) | [Back to README](../README.md)
+[Назад к README](../README.md)
 
-# Research and provenance
+# Исследования и происхождение
 
-nachisto adapts [blader/humanizer](https://github.com/blader/humanizer) v4.0.0 for Russian. It keeps the upstream A–F category framework and adapts its workflow, then adds Russian-specific rules and category G. Patterns and examples were rewritten for Russian-language model output.
+nachisto адаптирует [blader/humanizer](https://github.com/blader/humanizer) v4.0.0 для русского языка. Он сохраняет upstream-фреймворк категорий A–F и адаптирует его workflow, затем добавляет русскоязычные правила и категорию G. Паттерны и примеры переписаны под вывод моделей на русском.
 
-The sources below motivate conservative editing rules. They do not certify nachisto's quality, prove text provenance, or guarantee equal performance across models and genres.
+Источники ниже обосновывают консервативные правила редактирования. Они не подтверждают качество nachisto, не доказывают происхождение текста и не гарантируют одинаковую работу на разных моделях и в разных жанрах.
 
-## Primary references
+## Основные источники
 
-- [blader/humanizer v4.0.0](https://github.com/blader/humanizer) — basis of the Russian adaptation.
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — structural editorial guidance, not an academic detector.
-- [Russian Wikipedia: Signs of AI-generated text](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста) — Russian-language structural guidance.
-- [smixs/humanizer-ru](https://github.com/smixs/humanizer-ru) and [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) — related projects and case discussions.
-- [UTS #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) — confusables and mixed-script detection; basis for the deterministic homoglyph and invisible-character rules.
-- [A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226) — Kirchenbauer et al., 2023; green/red-list token watermark.
-- [Scalable watermarking for identifying large language model outputs](https://www.nature.com/articles/s41586-024-08025-4) — SynthID-Text, Nature 2024; generation-time text watermark deployed in Gemini.
-- [Robustness Assessment and Enhancement of Text Watermarking](https://arxiv.org/abs/2508.20228) — meaning-preserving attacks that weaken SynthID-Text; basis for treating statistical marks as best-effort.
+- [blader/humanizer v4.0.0](https://github.com/blader/humanizer) — основа русскоязычной адаптации.
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — структурные редакторские ориентиры, не академический детектор.
+- [Русская Википедия: Признаки сгенерированности текста](https://ru.wikipedia.org/wiki/Википедия:Признаки_сгенерированности_текста) — структурные ориентиры для русского языка.
+- [smixs/humanizer-ru](https://github.com/smixs/humanizer-ru) и [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) — связанные проекты и обсуждения случаев.
+- [UTS #39: Unicode Security Mechanisms](https://www.unicode.org/reports/tr39/) — конфузабелы и обнаружение смешения скриптов; основа детерминированных правил для гомоглифов и невидимых символов.
+- [A Watermark for Large Language Models](https://arxiv.org/abs/2301.10226) — Kirchenbauer et al., 2023; токенный водяной знак со списками green/red.
+- [Scalable watermarking for identifying large language model outputs](https://www.nature.com/articles/s41586-024-08025-4) — SynthID-Text, Nature 2024; текстовый водяной знак на этапе генерации, развёрнутый в Gemini.
+- [Robustness Assessment and Enhancement of Text Watermarking](https://arxiv.org/abs/2508.20228) — атаки с сохранением смысла, ослабляющие SynthID-Text; основа трактовки статистических знаков как best-effort.
 
-## Russian-language studies
+## Русскоязычные исследования
 
-| Source | Scope | How it is used |
+| Источник | Область | Как используется |
 | --- | --- | --- |
-| [Short Russian-language AI texts: semantic, referential, and pragmatic defects](https://doi.org/10.37493/2409-1030.2024.4.23) — Gusarenko and Gusarenko, 2024 | Short GigaChat, ChatGPT Marty, and Yandex Alice texts | Context for semantic, referential, and pragmatic defects despite formal adequacy |
-| [Linguistic and socio-communicative features of generated text](https://cyberleninka.ru/article/n/harakteristiki-sgenerirovannogo-teksta-yazykovoy-i-sotsialno-kommunikativnyy-analiz) — Osetrova and Sedova, 2025 | Twelve ChatGPT4 school essays | Hypotheses for a narrow genre sample, not universal rules |
-| [Perceived AI-likeness in 28 Russian texts](https://rrlinguistics.ru/en/journal/annotation/4311/) — Litvinova and Dekhnich, 2026 | 28 Russian texts: 14 human and 14 generated | Perceived AI-likeness depends on perception and does not exactly track origin |
-| [ITMO report on a 5,500-text Russian-language study](https://news.itmo.ru/ru/science/it/news/14495/) — 2025 | Report on 5,500 Russian-language materials | Reported 94% human/AI and about 80% with a third “paraphrased AI” category; a result of one system and corpus |
-| [Linguistic Characteristics of AI-Generated Text: A Survey, 2025](https://arxiv.org/abs/2510.05136) | Field survey | Background for conservative pattern design, not a quality certificate |
+| [Короткие русскоязычные ИИ-тексты: семантические, референциальные и прагматические дефекты](https://doi.org/10.37493/2409-1030.2024.4.23) — Гусаренко и Гусаренко, 2024 | Короткие тексты GigaChat, ChatGPT Marty и Яндекс Алисы | Контекст для семантических, референциальных и прагматических дефектов при формальной адекватности |
+| [Лингвистические и социально-коммуникативные особенности сгенерированного текста](https://cyberleninka.ru/article/n/harakteristiki-sgenerirovannogo-teksta-yazykovoy-i-sotsialno-kommunikativnyy-analiz) — Осетрова и Седова, 2025 | Двенадцать школьных сочинений ChatGPT4 | Гипотезы для узкой жанровой выборки, а не универсальные правила |
+| [Воспринимаемая «ИИ-подобность» в 28 русских текстах](https://rrlinguistics.ru/en/journal/annotation/4311/) — Литвинова и Дехнич, 2026 | 28 русских текстов: 14 человеческих и 14 сгенерированных | Воспринимаемая ИИ-подобность зависит от восприятия и не точно совпадает с происхождением |
+| [Отчёт ИТМО об исследовании 5 500 русскоязычных текстов](https://news.itmo.ru/ru/science/it/news/14495/) — 2025 | Отчёт о 5 500 русскоязычных материалах | Заявлено 94% для «человек/ИИ» и около 80% с третьей категорией «перефразированный ИИ»; результат одной системы и одного корпуса |
+| [Linguistic Characteristics of AI-Generated Text: A Survey, 2025](https://arxiv.org/abs/2510.05136) | Обзор области | Основа для консервативного дизайна паттернов, а не сертификат качества |
 
-## Evidence limits
+## Пределы доказательств
 
-- Many Russian-language studies use small or homogeneous samples.
-- Perceived AI-likeness is a property of reader perception, not proof of provenance.
-- A single marker does not prove that a text was generated by AI.
-- The sources motivate editing heuristics; they do not validate nachisto across every genre, model, or host.
-- Removing a pattern is an editorial decision, not a detector score or a guarantee of “human” writing.
+- Многие русскоязычные исследования используют маленькие или однородные выборки.
+- Воспринимаемая ИИ-подобность — свойство восприятия читателя, а не доказательство происхождения.
+- Один маркер не доказывает, что текст сгенерирован ИИ.
+- Источники обосновывают эвристики редактирования; они не подтверждают nachisto во всех жанрах, моделях и приложениях.
+- Удаление паттерна — редакторское решение, а не оценка детектора и не гарантия «человеческого» письма.
 
-The project's goal is readable prose with preserved meaning and removed text watermarks; it does not guarantee any specific detector's verdict.
+Цель проекта — читаемый текст с сохранённым смыслом и удалёнными текстовыми водяными знаками; проект не гарантирует вердикт конкретного детектора.
 
-## Text watermarks and detectors
+## Текстовые водяные знаки и детекторы
 
-[A dated survey](text-watermarks.md) (2026-12-08) separates removable character-level marks from statistical watermarks and classifier detectors. It records provider coverage, detection access, measured removal effects, and legal limits. It does not certify removal of any provider watermark.
+[Датированный обзор](text-watermarks.md) (2026-12-08) разделяет удаляемые символьные знаки, статистические водяные знаки и классификаторные детекторы. Он фиксирует покрытие провайдеров, доступ к детектированию, измеренные эффекты удаления и правовые ограничения. Он не подтверждает удаление водяного знака какого-либо провайдера.
 
-## Agent Skill design references
+## Ориентиры по дизайну Agent Skills
 
-The runtime layout follows current Agent Skills guidance:
+Структура runtime следует актуальным рекомендациям Agent Skills:
 
-- [Anthropic: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills) — progressive disclosure, real-task iteration, evaluation, and supply-chain review.
-- [Claude Code Skills](https://code.claude.com/docs/en/skills) — `SKILL.md` structure, frontmatter, discovery, and supporting files.
-- [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices) — concise core instructions, on-demand references, defaults, and validation loops.
-- [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) — representative tasks, assertions, grading, and iteration.
+- [Anthropic: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills) — прогрессивное раскрытие, итерации на реальных задачах, оценка и проверка цепочки поставок.
+- [Claude Code Skills](https://code.claude.com/docs/en/skills) — структура `SKILL.md`, frontmatter, обнаружение и вспомогательные файлы.
+- [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices) — краткие основные инструкции, справочники по требованию, значения по умолчанию и циклы валидации.
+- [Agent Skills evaluation guide](https://agentskills.io/skill-creation/evaluating-skills) — репрезентативные задачи, проверки, оценивание и итерации.

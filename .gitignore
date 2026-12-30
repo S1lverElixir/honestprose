@@ -5,3 +5,4 @@ nachisto-install.md
 __pycache__/
 *.pyc
 .qoder/
+audit/

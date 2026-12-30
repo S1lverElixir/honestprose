@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Usage question
+  - name: Вопрос по использованию
     url: https://github.com/S1lverElixir/nachisto/blob/main/README.md
-    about: Installation, modes, and examples are covered in the README
+    about: Установка, режимы и примеры описаны в README

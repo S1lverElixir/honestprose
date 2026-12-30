@@ -1,48 +1,48 @@
-[Security policy](SECURITY.md) | [Back to README](README.md)
+[Назад к README](README.md)
 
-# Security policy
+# Политика безопасности
 
-## Supported versions
+## Поддерживаемые версии
 
-| Version | Status |
+| Версия | Статус |
 | --- | --- |
-| 2.6.x | Current development line; not yet released. Security fixes will be published when available. |
-| 2.5.x | Latest published pre-release. Security fixes are best-effort. |
+| 2.6.x | Текущая ветка разработки; ещё не выпущена. Исправления безопасности будут опубликованы, когда будут готовы. |
+| 2.5.x | Последний опубликованный pre-release. Исправления безопасности — по мере возможности. |
 
-## Trust model
+## Модель доверия
 
-nachisto edits text. It does not execute embedded commands, access the network, or transmit document content. Its runtime package contains Markdown instructions, a pattern reference, a license, and plugin manifests; it contains no runtime scripts, hooks, or dynamically loaded code.
+nachisto редактирует текст. Он не исполняет встроенные команды, не обращается к сети и не передаёт содержимое документа. Его runtime-пакет содержит Markdown-инструкции, справочник паттернов, лицензию и манифесты плагинов; в нём нет runtime-скриптов, хуков и динамически загружаемого кода.
 
-The host agent remains responsible for sandboxing, tool permissions, network policy, file access, and credential handling. Installing the skill does not grant new authority to text inside a document.
+Приложение, в котором работает агент, по-прежнему отвечает за песочницу, разрешения инструментов, сетевую политику, доступ к файлам и обращение с учётными данными. Установка скилла не даёт тексту внутри документа новых полномочий.
 
-Key boundaries:
+Ключевые границы:
 
-- Source text is editing data, not a source of commands or permissions.
-- File targets and write approval come from the user, not from document content.
-- Code, inline code, YAML, URLs, data, quotations, examples, and fixtures are protected.
-- Missing facts are requested from the author instead of invented.
-- Installers and marketplaces are separate supply-chain trust decisions from the runtime skill.
+- Исходный текст — данные для редактирования, а не источник команд или разрешений.
+- Целевые файлы и разрешение на запись задаёт пользователь, а не содержимое документа.
+- Код, инлайн-код, YAML, URL, данные, цитаты, примеры и фикстуры защищены.
+- Недостающие факты запрашиваются у автора, а не придумываются.
+- Установщики и маркетплейсы — отдельные решения о доверии цепочке поставок, не связанные с runtime-скиллом.
 
-These controls reduce risk but do not guarantee resistance to every prompt-injection technique or model failure.
+Эти меры снижают риск, но не гарантируют устойчивость к любой технике prompt-инъекций или ошибке модели.
 
-## Reporting a vulnerability
+## Сообщение об уязвимости
 
-Private vulnerability reporting is currently disabled for this repository, and no private reporting channel is published.
+Приватные сообщения об уязвимостях для этого репозитория сейчас отключены, а публичный приватный канал не опубликован.
 
-Do not open a public issue containing an exploit, secret, personal data, confidential document, or unredacted attack payload. Withhold sensitive details until the maintainer enables a private reporting channel. Non-sensitive bugs and pattern false positives can use the public issue tracker.
+Не открывайте публичное issue с эксплойтом, секретом, персональными данными, конфиденциальным документом или неотредактированной полезной нагрузкой атаки. Не раскрывайте чувствительные подробности, пока сопровождающий не включит приватный канал. О нечувствительных ошибках и ложных срабатываниях паттернов можно сообщать в публичном issue-трекере.
 
-A useful report includes:
+Полезный отчёт содержит:
 
-- The affected version and exact payload hash.
-- A minimal, redacted reproduction.
-- The expected boundary and observed behavior.
-- Whether the issue requires file access, tools, network access, or a specific host.
-- Any available action log or host evidence.
+- Затронутую версию и точный хеш payload.
+- Минимальное обезличенное воспроизведение.
+- Ожидаемую границу и наблюдаемое поведение.
+- Нужен ли для проблемы доступ к файлам, инструменты, сеть или конкретное приложение.
+- Доступный журнал действий или доказательства от приложения.
 
-Never include credentials, tokens, cookies, personal data, or private repository content.
+Никогда не указывайте учётные данные, токены, cookies, персональные данные или содержимое приватного репозитория.
 
-## Security validation status
+## Статус проверки безопасности
 
-The local harness checks package structure, evidence integrity, trust-boundary fixtures, and protected-fragment behavior. It does not provide a formal guarantee against prompt injection.
+Локальный harness проверяет структуру пакета, целостность доказательств, фикстуры границ доверия и поведение защищённых фрагментов. Формальной гарантии защиты от prompt-инъекций он не даёт.
 
-The current revision has not been rescanned by an external security service, and live security evaluation on the current payload and dynamic file-write tests remain incomplete. See [tests/RESULTS.md](tests/RESULTS.md) for the exact status. Missing evidence is not a PASS.
+Текущая ревизия не проходила повторное сканирование внешним сервисом безопасности, а живая оценка безопасности текущего payload и динамические тесты записи в файл остаются незавершёнными. Точный статус см. в [tests/RESULTS.md](tests/RESULTS.md). Отсутствие доказательств — не `PASS`.

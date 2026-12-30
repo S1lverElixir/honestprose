@@ -1,174 +1,176 @@
-# Text watermarks, provenance, and AI-text detectors
+[Назад к README](../README.md)
 
-Snapshot: 2026-12-08. Scope: text only. Image, audio, video, and file-metadata marking are covered only where they are confused with text marking.
+# Текстовые водяные знаки, происхождение и детекторы ИИ-текста
 
-Status: dated research note, not a product guarantee. It separates what can be removed deterministically, what can only be weakened, and what cannot be verified at all today.
+Снимок: 2026-12-08. Область: только текст. Разметка изображений, аудио, видео и метаданных файлов рассматривается только там, где её путают с текстовой разметкой.
 
-## Summary for this skill
+Статус: датированная исследовательская заметка, не гарантия продукта. Она разделяет то, что можно удалить детерминированно, то, что можно только ослабить, и то, что сегодня нельзя проверить вовсе.
 
-- AI text carries two very different kinds of mark. Character-level carriers (invisible characters, tag-block characters, space and letter homoglyphs, private-use characters) are removable by construction. Statistical token watermarks cannot be removed by editing; they can only be diluted.
-- Every major provider that marks text in 2026 uses a statistical method, not hidden characters. Anthropic, Google, and Mistral say so explicitly; OpenAI says textGrain "does not add hidden characters, invisible spaces, or unusual punctuation".
-- No provider offers a public checker for plain text. Detection of free-form text is limited to approved organisations, so "bypass every detector" cannot even be measured against the detectors that matter.
-- Classifier detectors (GPTZero, Copyleaks, Originality, Turnitin, Pangram) do not read watermarks at all. They score style, and that is the layer this skill's pattern work targets.
-- Practical outcome: this skill can clean the character layer and reduce stylistic signals. It cannot certify the removal of a provider watermark, and it should not promise that.
-- Vendor verification tools: degradation is publicly documented by OpenAI, Mistral, and Anthropic (full rewrite); Google's scheme has research attacks (watermark stealing); Turnitin does not AI-score Russian at all; no provider offers a public plain-text checker.
+## Кратко для этого скилла
 
-## 1. What is actually present in AI text
+- В ИИ-тексте есть два очень разных вида меток. Символьные носители (невидимые символы, символы блока тегов, пробельные и буквенные гомоглифы, символы частного использования) удаляются по построению. Статистические токенные водяные знаки нельзя удалить редактированием; их можно только размыть.
+- Каждый крупный провайдер, который в 2026 году размечает текст, использует статистический метод, а не скрытые символы. Anthropic, Google и Mistral говорят об этом прямо; OpenAI пишет, что textGrain «не добавляет скрытых символов, невидимых пробелов или необычной пунктуации».
+- Ни один провайдер не предлагает публичный проверщик для обычного текста. Детектирование свободного текста доступно только одобренным организациям, поэтому «обойти каждый детектор» нельзя даже измерить на тех детекторах, которые имеют значение.
+- Классификаторные детекторы (GPTZero, Copyleaks, Originality, Turnitin, Pangram) вообще не читают водяные знаки. Они оценивают стиль, а это тот слой, на который нацелена работа с паттернами в этом скилле.
+- Практический вывод: скилл может очистить символьный слой и ослабить стилистические сигналы. Он не может подтвердить удаление водяного знака провайдера и не должен это обещать.
+- Инструменты проверки вендоров: деградация публично описана у OpenAI, Mistral и Anthropic (полное переписывание); у Google схема имеет исследовательские атаки (кража водяного знака); Turnitin вообще не оценивает русский текст на ИИ; ни один провайдер не предлагает публичный проверщик обычного текста.
 
-| Layer | Carriers | Where it really comes from | Deterministic removal? |
+## 1. Что на самом деле присутствует в ИИ-тексте
+
+| Слой | Носители | Откуда он на самом деле берётся | Детерминированное удаление? |
 | --- | --- | --- | --- |
-| Character-level | Cf-format characters (U+200B, U+200C, U+200D, U+2060, U+FEFF, U+180E, U+200E/200F, U+202A–202E, U+2066–2069, U+2061–2064, U+034F, U+00AD), variation selectors U+FE00–FE0F and U+E0100–E01EF, tag block U+E0000–U+E007F, private-use U+E000–U+F8FF and planes 15–16, non-ASCII spaces, homoglyphs | Training artefacts, copy-paste from web apps, chat citation markup, third-party "humanizer" tools, occasional model bugs | Yes: deleting or normalising the code points removes the carrier |
-| Statistical token watermark | A secret-key bias in token sampling (green/red lists, tournament or entropy-weighted sampling) | Generation-time, by the provider | No: the mark is the wording itself |
-| File provenance | C2PA Content Credentials, EXIF/XMP, Office `docProps`, PDF `/Producer` and C2PA manifests | Export or download from an AI product | Not by a text editor; needs file-level processing |
-| Visible labels and chat artefacts | "AI generated" notices, chat wrappers (`Отличный вопрос`, `turn0search…`, `utm_source=chatgpt.com`, citation markers) | Product UI, regional law, web copy | Editorially, yes — but a legally required label is not an artefact |
+| Символьный уровень | Символы формата Cf (U+200B, U+200C, U+200D, U+2060, U+FEFF, U+180E, U+200E/200F, U+202A–202E, U+2066–2069, U+2061–2064, U+034F, U+00AD), селекторы вариантов U+FE00–FE0F и U+E0100–E01EF, блок тегов U+E0000–U+E007F, символы частного использования U+E000–U+F8FF и плоскости 15–16, не-ASCII пробелы, гомоглифы | Артефакты обучения, копирование из веб-приложений, разметка цитирования чата, сторонние «хуманайзеры», редкие ошибки моделей | Да: удаление или нормализация кодовых точек убирает носитель |
+| Статистический токенный водяной знак | Смещение при сэмплировании токенов по секретному ключу (green/red-списки, турнирное или энтропийно-взвешенное сэмплирование) | На этапе генерации, провайдером | Нет: метка — это сам подбор слов |
+| Происхождение файла | C2PA Content Credentials, EXIF/XMP, Office `docProps`, PDF `/Producer` и манифесты C2PA | Экспорт или скачивание из ИИ-продукта | Не текстовым редактором; нужна обработка на уровне файла |
+| Видимые метки и артефакты чата | Уведомления «сгенерировано ИИ», обёртки чата (`Отличный вопрос`, `turn0search…`, `utm_source=chatgpt.com`, маркеры цитирования) | UI продукта, региональное законодательство, копирование из веба | Редакторски — да, но юридически обязательная метка — не артефакт |
 
-The character layer is the only layer a text skill can remove reliably. UTS #39 (Unicode Security Mechanisms) defines the confusables and mixed-script checks that make homoglyph cleanup principled rather than cosmetic.
+Символьный слой — единственный слой, который текстовый скилл может надёжно удалить. UTS #39 (Unicode Security Mechanisms) определяет проверки конфузабелов и смешения скриптов, благодаря которым очистка гомоглифов становится осмысленной, а не косметической.
 
-## 2. Providers as of December 2026
+## 2. Провайдеры на декабрь 2026
 
-A third-party tracker that reads provider pages directly lists 17 providers and 61 model rows (checked 2026-11-27, Microsoft 2026-12-07, Amazon 2026-12-02). The table below summarises it and the primary pages behind it.
+Сторонний трекер, читающий страницы провайдеров напрямую, перечисляет 17 провайдеров и 61 строку моделей (проверено 2026-11-27, Microsoft 2026-12-07, Amazon 2026-12-02). Таблица ниже суммирует его и первоисточники за ним.
 
-| Provider | Text mark | Method | Default / coverage | Detection access |
+| Провайдер | Текстовая метка | Метод | По умолчанию / покрытие | Доступ к детектированию |
 | --- | --- | --- | --- | --- |
-| Anthropic (Claude) | Yes | SynthID-Text family; "nothing is added to the text and there are no hidden characters" | On, worldwide, all listed Claude models; older models may not carry it reliably if temperature or top-p/top-k are changed | Private preview for regulators, media, researchers, schools, EU civil society |
-| Google (Gemini) | Yes | SynthID-Text | On in Gemini app and web since 2024-05-14; API text watermarked per Google staff (not in public docs) | Public SynthID Detector covers images, video, audio only |
-| OpenAI | Yes | textGrain, entropy-calibrated statistical mark | ChatGPT and Codex in the EU; API opt-in worldwide | Approved researchers and expert organisations only |
-| xAI (Grok) | Yes | SynthID Text | Docs list opt-in for seven API models with an `x-watermark` response header; press reports of default-on from 2026-11-07 conflict with a 2026-12-05 check that found text off | Detection API by application |
-| Microsoft (Foundry) | Yes | Provider marks | Opt-in per deployment for 24 Azure OpenAI models and 3 MAI models | Free-form text on request for verified expert organisations |
-| Cohere | Yes | Provider mark | Only in EU-hosted Model Vaults; shared API not marked | On request to support |
-| Amazon (Bedrock) | Yes | Anthropic's mark; OpenAI's mark | 18 Claude models on by default; 13 OpenAI GPT models only with `x-openai-watermark: true`; Nova text not stated | Through Anthropic or OpenAI programmes |
-| Mistral AI | Yes, since 2026-12-02 | Statistical watermark for text; C2PA for files | Vibe always on; Studio/API opt-in; text under ~200 tokens too short to detect; code and transcription not marked | Detection API; public page detects text only inside a PDF |
-| Meta | No product statement | TextSeal (research, arXiv 2605.12456) | Nothing shipped for Meta AI or Llama text | Not stated |
-| DeepSeek | Visible label only | No hidden text mark stated | "AI generated" notice; terms bar removing labels | Not stated |
-| Alibaba (Qwen) | No per FAQ | Model Studio answers "No" to implicit text identifiers | Qwen Chat not stated; paid AI DeepSign product adds text marks for customers | Not stated |
-| Moonshot (Kimi) | Visible label + file metadata | No word-choice watermark stated | "AI generated" label; implicit identifiers in file metadata | Not stated |
-| ByteDance (Doubao) | May add labels | Visible and file-metadata labels permitted by terms | Volcano Ark watermark covers images and video only | Not stated |
-| Aleph Alpha, Apple, NVIDIA, IBM | No text statement found | Apple: images only; NVIDIA: optional TensorRT-LLM prototype | — | — |
+| Anthropic (Claude) | Да | Семейство SynthID-Text; «в текст ничего не добавляется, скрытых символов нет» | Включена, по всему миру, для всех перечисленных моделей Claude; старые модели могут не нести её надёжно, если изменены temperature или top-p/top-k | Приватный preview для регуляторов, СМИ, исследователей, школ, гражданского общества ЕС |
+| Google (Gemini) | Да | SynthID-Text | Включена в приложении и веб-версии Gemini с 2024-05-14; по словам сотрудников Google, текст через API тоже размечен (в публичной документации этого нет) | Публичный SynthID Detector покрывает только изображения, видео и аудио |
+| OpenAI | Да | textGrain, энтропийно-калиброванная статистическая метка | ChatGPT и Codex в ЕС; API — по выбору по всему миру | Только одобренные исследователи и экспертные организации |
+| xAI (Grok) | Да | SynthID Text | В документации — опция для семи моделей API с заголовком ответа `x-watermark`; сообщения прессы о включении по умолчанию с 2026-11-07 расходятся с проверкой 2026-12-05, которая обнаружила отключённую разметку текста | API детектирования по заявке |
+| Microsoft (Foundry) | Да | Метки провайдера | Опция для каждого развёртывания: 24 модели Azure OpenAI и 3 модели MAI | Свободный текст — по запросу для проверенных экспертных организаций |
+| Cohere | Да | Метка провайдера | Только в Model Vaults, размещённых в ЕС; общий API не размечен | По запросу в поддержку |
+| Amazon (Bedrock) | Да | Метка Anthropic; метка OpenAI | 18 моделей Claude включены по умолчанию; 13 моделей OpenAI GPT — только с `x-openai-watermark: true`; о тексте Nova ничего не сказано | Через программы Anthropic или OpenAI |
+| Mistral AI | Да, с 2026-12-02 | Статистический водяной знак для текста; C2PA для файлов | В Vibe всегда включён; в Studio/API — по выбору; текст короче ~200 токенов слишком короткий для обнаружения; код и транскрибация не размечены | API детектирования; публичная страница обнаруживает текст только внутри PDF |
+| Meta | Нет заявления о продукте | TextSeal (исследование, arXiv 2605.12456) | Для текста Meta AI или Llama ничего не выпущено | Не указано |
+| DeepSeek | Только видимая метка | Скрытая текстовая метка не заявлена | Уведомление «сгенерировано ИИ»; условия запрещают удаление меток | Не указано |
+| Alibaba (Qwen) | Нет по FAQ | Model Studio отвечает «Нет» на вопрос о неявных текстовых идентификаторах | О Qwen Chat не сказано; платный продукт AI DeepSign добавляет текстовые метки для клиентов | Не указано |
+| Moonshot (Kimi) | Видимая метка + метаданные файла | Водяной знак на уровне выбора слов не заявлен | Метка «сгенерировано ИИ»; неявные идентификаторы в метаданных файла | Не указано |
+| ByteDance (Doubao) | Может добавлять метки | Видимые метки и метки в метаданных файла разрешены условиями | Водяной знак Volcano Ark покрывает только изображения и видео | Не указано |
+| Aleph Alpha, Apple, NVIDIA, IBM | Заявлений о тексте не найдено | Apple: только изображения; NVIDIA: опциональный прототип TensorRT-LLM | — | — |
 
-Regulatory drivers:
+Регуляторные драйверы:
 
-- EU AI Act Article 50(2) applies from 2026-08-02; systems already on the market have until 2026-12-02. The Code of Practice asks signatories to watermark free-form text longer than 200 tokens, except very short text, and allows detection to be restricted to verified expert users because text detection may be misleading or low-confidence.
-- China's labelling rules, in force since 2025-09-01, require visible and implicit labels; DeepSeek and Kimi describe visible labels and file-metadata identifiers rather than word-choice watermarks.
-- Mistral's own compliance page states that California's AI Transparency Act aligns with the EU requirement.
+- Статья 50(2) AI Act ЕС применяется с 2026-08-02; у систем, уже находящихся на рынке, срок — до 2026-12-02. Кодекс практики просит подписантов маркировать свободный текст длиннее 200 токенов, кроме очень короткого, и позволяет ограничить детектирование проверенными экспертными пользователями, потому что детектирование текста может быть обманчивым или неуверенным.
+- Китайские правила маркировки, действующие с 2025-09-01, требуют видимых и неявных меток; DeepSeek и Kimi описывают видимые метки и идентификаторы в метаданных файла, а не водяные знаки на уровне выбора слов.
+- Собственная страница соответствия Mistral утверждает, что калифорнийский AI Transparency Act согласуется с требованиями ЕС.
 
-## 3. Detector landscape
+## 3. Ландшафт детекторов
 
-### 3.1 Keyed watermark detectors
+### 3.1 Детекторы водяных знаков с ключом
 
-These read the provider's statistical mark and require the key.
+Они читают статистическую метку провайдера и требуют ключ.
 
-| Detector | Availability | What it returns |
+| Детектор | Доступность | Что возвращает |
 | --- | --- | --- |
-| Anthropic detection API | Private preview | Likelihood Claude was involved |
-| OpenAI text detector | Approved organisations | Whether a textGrain signal is present |
-| Mistral detection API | API key | Watermark and Content Credentials results |
-| xAI detection API | Application | Whether a response was marked; header on API responses |
-| Microsoft | On request | Provenance signals, including in uploaded documents |
-| Google SynthID Detector | Public | Images, video, audio only; no text |
+| Anthropic detection API | Приватный preview | Вероятность участия Claude |
+| OpenAI text detector | Одобренные организации | Есть ли сигнал textGrain |
+| Mistral detection API | API-ключ | Результаты по водяному знаку и Content Credentials |
+| xAI detection API | По заявке | Был ли ответ размечен; заголовок в ответах API |
+| Microsoft | По запросу | Сигналы происхождения, в том числе в загруженных документах |
+| Google SynthID Detector | Публичный | Только изображения, видео и аудио; текста нет |
 
-### 3.2 Classifier detectors
+### 3.2 Классификаторные детекторы
 
-These ignore watermarks and score the writing itself.
+Они игнорируют водяные знаки и оценивают само письмо.
 
-| Detector | Languages | Vendor claims | Independent caveats |
+| Детектор | Языки | Заявления вендора | Независимые оговорки |
 | --- | --- | --- | --- |
-| GPTZero | English + 20+, including Russian | Near-perfect multilingual accuracy | Perplexity and burstiness are style proxies; false positives on formal human text are documented |
-| Copyleaks | 30, including Russian (`ru`) | Over 99% accuracy; false-positive rate 0.03–0.2% | Independent tests report occasional human-text flags; claims are vendor-run |
-| Originality.ai | 31, including Russian | 5.0/5.0 Max evaluated on 30,000 texts in 30 languages | Multilingual accuracy varies by language and genre |
-| Turnitin | Multiple | Document-level false positives under 1% for texts flagged at 20%+ AI; scores 1–19% are not shown at all; sentence-level error about 4% | The 1–19% band hides low-confidence results rather than solving them |
-| Pangram | Multilingual | Over 99% accuracy; about 1 false positive in 10,000 on its own benchmark (0.0041%) | Benchmarks are self-selected; independent critics dispute the practical interpretation |
-| ZeroGPT | Several | High accuracy claimed | A 2025 study measured about 64% accuracy and a 16.7% false-positive rate |
-| RuATD baselines | Russian | Shared-task systems (BERT-family) | 2022 data, 14 generators; stale for 2026 models |
-| Fedotova 2025 | Russian | Method paper | Single-method evaluation, not a product |
+| GPTZero | Английский + 20+, включая русский | Почти идеальная многоязычная точность | Perplexity и burstiness — прокси стиля; ложные срабатывания на формально написанном человеческом тексте задокументированы |
+| Copyleaks | 30, включая русский (`ru`) | Точность выше 99%; доля ложных срабатываний 0,03–0,2% | Независимые тесты сообщают о редких срабатываниях на человеческом тексте; заявления сделаны самим вендором |
+| Originality.ai | 31, включая русский | 5.0/5.0 Max оценена на 30 000 текстов на 30 языках | Многоязычная точность зависит от языка и жанра |
+| Turnitin | Несколько | Ложные срабатывания на уровне документа меньше 1% для текстов с оценкой 20%+ ИИ; оценки 1–19% вообще не показываются; ошибка на уровне предложения около 4% | Диапазон 1–19% скрывает низкоуверенные результаты, а не решает проблему |
+| Pangram | Многоязычный | Точность выше 99%; около 1 ложного срабатывания на 10 000 на собственном бенчмарке (0,0041%) | Бенчмарки выбраны самим вендором; независимые критики оспаривают практическую интерпретацию |
+| ZeroGPT | Несколько | Заявлена высокая точность | Исследование 2025 года измерило точность около 64% и долю ложных срабатываний 16,7% |
+| Бейзлайны RuATD | Русский | Системы shared task (семейство BERT) | Данные 2022 года, 14 генераторов; устарели для моделей 2026 года |
+| Fedotova 2025 | Русский | Статья о методе | Оценка одного метода, а не продукт |
 
-### 3.3 Russian-language detection
+### 3.3 Детектирование русского языка
 
-- Russian is supported by GPTZero, Copyleaks, and Originality.ai, and by Russian services such as Text.ru's AI detector, Antiplagiat's AI check, and Retext.AI.
-- Academic Russian data is thin: RuATD 2022 is the main shared task; later work is method papers rather than a maintained benchmark.
-- The RAID benchmark, the largest adversarial detector benchmark, does not include Russian. Its non-English domains are Czech and German news plus Python code.
-- No published study measures how Claude, GPT, or Gemini statistical marks behave in Russian specifically. OpenAI's per-language chart covers 24 EU languages and adjusts watermark strength for weak languages; Russian is not in that chart.
+- Русский поддерживают GPTZero, Copyleaks и Originality.ai, а также русскоязычные сервисы вроде ИИ-детектора Text.ru, проверки на ИИ от Antiplagiat и Retext.AI.
+- Академических данных по русскому мало: RuATD 2022 — основная shared task; более поздние работы — статьи о методах, а не поддерживаемый бенчмарк.
+- Бенчмарк RAID, крупнейший состязательный бенчмарк детекторов, не включает русский. Его неанглоязычные домены — чешские и немецкие новости, а также код на Python.
+- Ни одно опубликованное исследование не измеряет, как статистические метки Claude, GPT или Gemini ведут себя именно в русском. Диаграмма OpenAI по языкам покрывает 24 языка ЕС и корректирует силу водяного знака для слабых языков; русского в этой диаграмме нет.
 
-### 3.4 Reliability
+### 3.4 Надёжность
 
-- Detector output is a probability, not provenance. Vendors themselves state that the absence of a mark does not prove human authorship.
-- RAID (over 10 million documents, 11 LLMs, 11 genres, 12 attacks) shows classifier detectors degrade sharply under paraphrase and other semantic-preserving attacks.
-- Peer-reviewed reviews in 2025–2026 report both improved false-positive rates and persistent disagreement between tools; results do not transfer across languages, genres, or model generations.
+- Вывод детектора — вероятность, а не происхождение. Сами вендоры заявляют, что отсутствие метки не доказывает человеческое авторство.
+- RAID (более 10 миллионов документов, 11 LLM, 11 жанров, 12 атак) показывает, что классификаторные детекторы резко деградируют при перефразировании и других атаках с сохранением смысла.
+- Рецензируемые обзоры 2025–2026 годов сообщают и об улучшении доли ложных срабатываний, и о сохраняющихся расхождениях между инструментами; результаты не переносятся между языками, жанрами и поколениями моделей.
 
-### 3.5 Commercial bypass tools and open-source detectors
+### 3.5 Коммерческие обходные инструменты и открытые детекторы
 
-- Commercial "humanizers" (Undetectable.ai, StealthGPT, HIX, Phrasly, QuillBot's paraphraser) are LLM paraphrasers with optional typo or Unicode substitution. Public comparisons show they beat some detectors on some samples and fail on others; the RAID and TSAPA results apply because the mechanism is the same paraphrase attack.
-- Unicode-substitution humanizers are the weakest branch: enterprise scanners strip zero-width characters, and the substitution is visible in a character dump.
-- Open-source research detectors: DetectGPT (2023), Fast-DetectGPT (2023), Binoculars (2024), RuATD BERT baselines. OpenAI's own 2023 AI-text classifier was withdrawn after low accuracy and is not a working tool today.
-- No open-source tool can read a provider watermark without that provider's key; the open-source SynthID-Text implementation lets researchers study the method, not verify deployed Claude, ChatGPT, or Gemini output.
+- Коммерческие «хуманайзеры» (Undetectable.ai, StealthGPT, HIX, Phrasly, перефразер QuillBot) — это LLM-перефразеры с опциональными опечатками или Unicode-подстановками. Публичные сравнения показывают, что они побеждают одни детекторы на одних выборках и проигрывают другим на других; результаты RAID и TSAPA применимы, потому что механизм — та же атака перефразированием.
+- Хуманайзеры на Unicode-подстановках — самая слабая ветка: корпоративные сканеры удаляют символы нулевой ширины, а подстановка видна в дампе символов.
+- Открытые исследовательские детекторы: DetectGPT (2023), Fast-DetectGPT (2023), Binoculars (2024), бейзлайны RuATD BERT. Собственный классификатор ИИ-текста OpenAI 2023 года был отозван после низкой точности и сегодня не работает.
+- Ни один открытый инструмент не может прочитать водяной знак провайдера без ключа этого провайдера; открытая реализация SynthID-Text позволяет исследователям изучать метод, а не проверять развёрнутый вывод Claude, ChatGPT или Gemini.
 
-## 4. Removal and evasion: what is actually measured
+## 4. Удаление и обход: что реально измерено
 
-| Technique | Targets | Measured effect | Source | Limits |
+| Техника | Цели | Измеренный эффект | Источник | Ограничения |
 | --- | --- | --- | --- | --- |
-| Code-point normalisation / filtering | Character layer only | Removes the carrier by construction | UTS #39; Hellmeier 2025 (ten Unicode methods) | Does nothing to statistical marks |
-| Paraphrase (human or model) | Statistical marks and classifiers | OpenAI: at 1% FPR, 400-token passages drop from about 92% detection to 66% when 10% of words are replaced by synonyms, and to 17% at 25% replacement | OpenAI EU provenance page | Needs meaning-preserving rewriting; heavy paraphrase changes voice |
-| Evolutionary paraphrase | Statistical marks | TSAPA (ACL Findings 2026) removes watermark signals in a black-box setting while preserving semantics | ACL 2026 findings | Requires an optimiser and many model calls; not a text-editor operation |
-| Adversarial paraphrase suite | Three leading schemes | Vaporizer (arXiv 2605.07481, 2026) breaks current schemes with semantic-preserving attacks | arXiv 2605.07481 | Attack code, not prose editing |
-| Character perturbation | Statistical marks | Character-level perturbations outperform token- or sentence-level ones for removal (2025) | Character-Level Perturbations paper | Degrades text; RAID-trained classifiers handle some classes |
-| Translation / back-translation | Statistical marks and classifiers | Mistral: translating dilutes the text watermark; Anthropic: Claude translations themselves carry the mark | Mistral docs; Anthropic page | Changes language; outside a Russian editor's scope |
-| Copy-paste, print, screenshot | Nothing | Mistral: copy-paste keeps the watermark; OpenAI: copy-paste adds no hidden material | Mistral docs; OpenAI help | Copy-paste is not removal |
-| Truncation / short text | Statistical marks | Detection is unreliable under ~200 tokens; OpenAI reports ~80% at 200 tokens vs ~95% at 400 tokens | Code of Practice; OpenAI page | Shortening damages the text |
-| Sampling settings (temperature, top-p) | None post-hoc | Reduce watermark strength at generation time only | Mistral docs; Anthropic page | An editor cannot change sampling |
-| Zero-width insertion | Classifiers | Widely marketed as a bypass; enterprise scanners strip zero-width characters, and insertion can itself look like manipulation | Vendor tests; RAID attack set | Not reliable, and it corrupts text |
-| Watermark stealing / spoofing | Statistical marks | With recovered hyperparameters, removal or spoofing becomes feasible | ETH SRI, 2026; watermark-stealing.org | Requires query access and research tooling |
-| Thinking-trace drafting | Statistical marks | If the visible answer is copied from an unmarked draft, detection falls to chance (TPR = FPR) | ETH SRI, 2026 | Applies at generation time, not to finished text |
+| Нормализация/фильтрация кодовых точек | Только символьный слой | Убирает носитель по построению | UTS #39; Hellmeier 2025 (десять Unicode-методов) | Ничего не делает со статистическими метками |
+| Перефразирование (человеком или моделью) | Статистические метки и классификаторы | OpenAI: при 1% FPR отрывки в 400 токенов падают с ~92% детектирования до 66%, если 10% слов заменены синонимами, и до 17% при замене 25% | Страница OpenAI о происхождении в ЕС | Нужно переписывание с сохранением смысла; сильное перефразирование меняет голос |
+| Эволюционное перефразирование | Статистические метки | TSAPA (ACL Findings 2026) убирает сигналы водяного знака в чёрном ящике, сохраняя семантику | ACL 2026 findings | Требует оптимизатора и множества вызовов модели; это не операция текстового редактора |
+| Набор состязательных перефразирований | Три ведущие схемы | Vaporizer (arXiv 2605.07481, 2026) ломает текущие схемы атаками с сохранением смысла | arXiv 2605.07481 | Код атаки, а не редактирование прозы |
+| Символьные возмущения | Статистические метки | Символьные возмущения превосходят токенные и предложенческие для удаления (2025) | Статья Character-Level Perturbations | Ухудшает текст; классификаторы, обученные на RAID, справляются с некоторыми классами |
+| Перевод / обратный перевод | Статистические метки и классификаторы | Mistral: перевод размывает текстовый водяной знак; Anthropic: переводы Claude сами несут метку | Документация Mistral; страница Anthropic | Меняет язык; вне области русского редактора |
+| Копирование, печать, скриншот | Ничего | Mistral: копирование сохраняет водяной знак; OpenAI: копирование не добавляет скрытых материалов | Документация Mistral; справка OpenAI | Копирование — не удаление |
+| Усечение / короткий текст | Статистические метки | Детектирование ненадёжно ниже ~200 токенов; OpenAI сообщает ~80% на 200 токенах против ~95% на 400 | Кодекс практики; страница OpenAI | Сокращение портит текст |
+| Настройки сэмплирования (temperature, top-p) | Ничего после генерации | Уменьшают силу водяного знака только на этапе генерации | Документация Mistral; страница Anthropic | Редактор не может изменить сэмплирование |
+| Вставка символов нулевой ширины | Классификаторы | Широко продаётся как обход; корпоративные сканеры удаляют символы нулевой ширины, а вставка сама может выглядеть как манипуляция | Тесты вендоров; набор атак RAID | Ненадёжно и портит текст |
+| Кража/подделка водяного знака | Статистические метки | При восстановленных гиперпараметрах удаление или подделка становятся выполнимыми | ETH SRI, 2026; watermark-stealing.org | Нужен доступ к запросам и исследовательский инструментарий |
+| Черновик в трассе рассуждений | Статистические метки | Если видимый ответ скопирован из неразмеченного черновика, детектирование падает до случайного (TPR = FPR) | ETH SRI, 2026 | Применимо на этапе генерации, а не к готовому тексту |
 
-What cannot be removed or verified:
+Что нельзя удалить или проверить:
 
-- A statistical watermark on long prose is not removable by light editing, and removal cannot be confirmed without the provider's key. Nemecek et al. (arXiv 2609.09604, 2026) show that on the open-source reimplementation the watermark's effect on prose does not exceed changing the sampling seed, while deployed systems cannot be tested publicly at all.
-- C2PA and file metadata are signed. A text editor does not touch them and should not claim to.
-- Visible labels required by EU or Chinese law are legal statements, not editing artefacts. Removing them may violate Article 50 and provider terms.
+- Статистический водяной знак на длинной прозе не удаляется лёгким редактированием, а его удаление нельзя подтвердить без ключа провайдера. Nemecek et al. (arXiv 2609.09604, 2026) показывают, что в открытой перереализации влияние водяного знака на прозу не превышает смены seed сэмплирования, а развёрнутые системы вообще нельзя публично проверить.
+- C2PA и метаданные файла подписаны. Текстовый редактор их не трогает и не должен на это претендовать.
+- Видимые метки, требуемые законодательством ЕС или Китая, — юридические заявления, а не артефакты редактирования. Их удаление может нарушать статью 50 и условия провайдеров.
 
-## 5. Bypassing vendor verification tools
+## 5. Обход инструментов проверки вендоров
 
-"Bypass" here means defeating the provider's own verification, not a third-party classifier. Evidence is uneven: some vendors publish their own degradation curves, some schemes have been attacked in research, and several tools have no public measurements at all.
+«Обход» здесь означает победу над собственной проверкой провайдера, а не над сторонним классификатором. Доказательства неравномерны: некоторые вендоры публикуют собственные кривые деградации, некоторые схемы атакованы в исследованиях, а для ряда инструментов публичных измерений нет вовсе.
 
-| Vendor verifier | What it checks | Who can run it | Documented ways to defeat it | What is unknown |
+| Проверка вендора | Что проверяет | Кто может запустить | Документированные способы обхода | Что неизвестно |
 | --- | --- | --- | --- | --- |
-| Anthropic detection API | Token watermark | Eligible organisations (regulators, media, researchers, schools) | Anthropic states that light editing probably will not remove it and that a complete rewrite replacing every word will; translated Claude output carries the mark | No public measurement; key and strength unpublished |
-| OpenAI text detector | textGrain | Approved researchers and expert organisations | OpenAI's own figures: 10% synonym replacement cuts detection from ~92% to 66%, 25% to 17% at 1% FPR; third parties claim replacement above ~45% collapses it | No public checker; the technical report does not give a full attack study |
-| Google SynthID (Gemini app and API) | Statistical token watermark | No public text checker; SynthID portal covers media only | ETH recovered the shared key structure, four-token context, and thinking-trace marking; watermark stealing enables removal or spoofing; code is near chance; a copied unmarked draft defeats a marked final answer | Whether stealing works against the production key at scale without insider parameters |
-| Mistral verify and detection API | Statistical text watermark and C2PA files | Public page for files; API for plain text | Vendor: heavy editing, paraphrasing, or translating dilutes the mark; copy-paste, print, and screenshots do not remove it; one AI-generated portion can flag the whole document | No independent study of the text detector |
-| xAI detection API | SynthID Text mark | By application | No public study | Everything beyond the opt-in switch and `x-watermark` header |
-| Microsoft provenance checker | C2PA and provider marks in documents | On request | Microsoft's own docs: screenshots, conversions, and re-saves can drop Content Credentials; the text mark is per-deployment | Free-form text behaviour; no public attack data |
-| Cohere, Amazon | Provider marks | Via provider programmes | No public data | Not measurable |
-| C2PA verifiers (OpenAI verify, contentcredentials.org, Mistral verify) | Signed file metadata | Anyone with the file | Strip metadata, re-export, or screenshot; the credential cannot be forged, but its absence yields no signal | Whether a re-saved document keeps any second signal |
-| Turnitin | Classifier AI score | Institutions | Paraphrase and rewriting reduce the score; vendor hides 1–19% scores; detection covers only nine languages: English, Spanish, Japanese, Arabic, German, Turkish, Dutch, French, Greek | Russian is not AI-scored at all; only similarity and plagiarism checking cover it |
-| Pangram | Classifier | Anyone | An independent adversarial test (588 texts) reportedly made Pangram label AI text as human 86% of the time; Pangram calls itself robust to humanizers | Test details are paywalled and not replicated |
-| Copyleaks, GPTZero, Originality | Classifier | Anyone | Vendor and marketing pages describe paraphrase and "humanizer" bypasses; no controlled independent per-tool study for Russian | Whether reported bypass rates survive detector updates |
+| Anthropic detection API | Токенный водяной знак | Подходящие организации (регуляторы, СМИ, исследователи, школы) | Anthropic заявляет, что лёгкое редактирование, вероятно, его не уберёт, а полное переписывание с заменой каждого слова — уберёт; переведённый вывод Claude несёт метку | Публичных измерений нет; ключ и сила не опубликованы |
+| OpenAI text detector | textGrain | Одобренные исследователи и экспертные организации | Собственные цифры OpenAI: замена 10% слов синонимами снижает детектирование с ~92% до 66%, 25% — до 17% при 1% FPR; третьи стороны утверждают, что замена выше ~45% его обрушивает | Публичного проверщика нет; технический отчёт не даёт полного исследования атак |
+| Google SynthID (приложение и API Gemini) | Статистический токенный водяной знак | Публичного текстового проверщика нет; портал SynthID покрывает только медиа | ETH восстановили структуру общего ключа, четырёхтокенный контекст и разметку трассы рассуждений; кража водяного знака позволяет удаление или подделку; код близок к случайному; скопированный неразмеченный черновик побеждает размеченный итоговый ответ | Работает ли кража против продакшн-ключа в масштабе без инсайдерских параметров |
+| Mistral verify и detection API | Статистический текстовый водяной знак и C2PA-файлы | Публичная страница для файлов; API для обычного текста | Вендор: сильное редактирование, перефразирование или перевод размывают метку; копирование, печать и скриншоты её не удаляют; один сгенерированный ИИ фрагмент может пометить весь документ | Независимых исследований текстового детектора нет |
+| xAI detection API | Метка SynthID Text | По заявке | Публичных исследований нет | Всё, что выходит за рамки опции и заголовка `x-watermark` |
+| Microsoft provenance checker | C2PA и метки провайдеров в документах | По запросу | Собственная документация Microsoft: скриншоты, конвертация и повторное сохранение могут потерять Content Credentials; текстовая метка зависит от развёртывания | Поведение для свободного текста; публичных данных об атаках нет |
+| Cohere, Amazon | Метки провайдеров | Через программы провайдеров | Публичных данных нет | Неизмеримо |
+| C2PA-проверщики (OpenAI verify, contentcredentials.org, Mistral verify) | Подписанные метаданные файла | Любой, у кого есть файл | Удалить метаданные, переэкспортировать или сделать скриншот; credential нельзя подделать, но его отсутствие не даёт сигнала | Сохраняет ли повторно сохранённый документ какой-либо второй сигнал |
+| Turnitin | Классификаторная оценка ИИ | Учреждения | Перефразирование и переписывание снижают оценку; вендор скрывает оценки 1–19%; детектирование покрывает только девять языков: английский, испанский, японский, арабский, немецкий, турецкий, нидерландский, французский, греческий | Русский вообще не оценивается на ИИ; покрыты только проверка сходства и плагиат |
+| Pangram | Классификатор | Кто угодно | Независимый состязательный тест (588 текстов), по сообщениям, заставил Pangram пометить ИИ-текст как человеческий в 86% случаев; Pangram называет себя устойчивым к хуманайзерам | Детали теста платные и не воспроизведены |
+| Copyleaks, GPTZero, Originality | Классификатор | Кто угодно | Страницы вендоров и маркетинга описывают обход перефразированием и «хуманайзерами»; контролируемого независимого исследования по каждому инструменту для русского нет | Сохраняются ли заявленные проценты обхода после обновлений детекторов |
 
-Two findings matter more than any single bypass:
+Два вывода важнее любого отдельного обхода:
 
-- Validity research (arXiv 2611.41706, 2026-11-30) shows textGrain and SynthID do not reliably hold their advertised false-positive rate for the fixed key actually deployed; conformal thresholds depend on exchangeability that breaks under distribution shift. A verifier's output is therefore unreliable in both directions, not simply beatable.
-- No provider exposes a public plain-text checker, so for Anthropic, OpenAI, Google text, xAI, and Cohere the only honest statement is that bypass cannot be measured from outside. What the vendor publishes about its own degradation is the best available evidence.
+- Исследование валидности (arXiv 2611.41706, 2026-11-30) показывает, что textGrain и SynthID не надёжно держат заявленную долю ложных срабатываний при фактически развёрнутом фиксированном ключе; конформные пороги зависят от обмениваемости, которая нарушается при сдвиге распределения. Поэтому вывод проверщика ненадёжен в обе стороны, а не просто «побеждаем».
+- Ни один провайдер не выставляет публичный проверщик обычного текста, поэтому для текста Anthropic, OpenAI, Google, xAI и Cohere единственное честное утверждение — что обход нельзя измерить снаружи. То, что вендор публикует о собственной деградации, — лучшие доступные доказательства.
 
-## 6. Implications for this skill
+## 6. Что это значит для скилла
 
-- §28–§30 remove the character layer. That layer is real but is not what Anthropic, Google, OpenAI, or Mistral deploy for text; it appears through artefacts, copy-paste, and third-party tools.
-- §31 can dilute statistical marks by rewriting within the source-only invariant. Measured expectations: light synonym-level edits lower detection, not eliminate it; a complete word-for-word replacement would, but that violates the skill's meaning and voice rules.
-- The skill must not inject invisible characters, homoglyphs, or deliberate typos to fool classifiers. Enforcement scanners strip them, RAID-trained models treat them as attacks, and the text becomes worse. This is a rail, not a trick.
-- Classifier detectors are the layer the pattern catalogue actually addresses. Results still vary by detector, language, and text length, and no verdict is guaranteed.
-- Claims must stay at "weaken and clean", never "remove every mark" or "pass every detector".
+- §28–§30 удаляют символьный слой. Этот слой реален, но Anthropic, Google, OpenAI и Mistral развёртывают для текста не его; он появляется через артефакты, копирование и сторонние инструменты.
+- §31 может размыть статистические метки, переписывая текст в рамках инварианта source-only. Измеренные ожидания: лёгкие замены на уровне синонимов снижают детектирование, но не устраняют его; полная пословная замена устранила бы, но она нарушает правила скилла о смысле и голосе.
+- Скилл не должен внедрять невидимые символы, гомоглифы или намеренные опечатки, чтобы обмануть классификаторы. Корпоративные сканеры их удаляют, модели, обученные на RAID, считают их атаками, а текст становится хуже. Это ограничение, а не трюк.
+- Классификаторные детекторы — тот слой, с которым реально работает каталог паттернов. Результаты всё равно зависят от детектора, языка и длины текста, и вердикт не гарантируется.
+- Заявления должны оставаться на уровне «ослабить и очистить», никогда — «удалить все метки» или «пройти любой детектор».
 
-## 7. Coverage and gaps
+## 7. Покрытие и пробелы
 
-Covered here: 17 providers and 61 model rows; five mechanism classes; keyed watermark detection for six providers; nine vendor verification tools and C2PA verifiers with per-tool bypass evidence; seven commercial classifier detectors plus two research detector lines; twelve RAID attack classes; the main 2025–2026 papers on removal, robustness, and unverifiability.
+Здесь покрыты: 17 провайдеров и 61 строка моделей; пять классов механизмов; детектирование водяных знаков с ключом для шести провайдеров; девять инструментов проверки вендоров и C2PA-проверщики с доказательствами обхода по каждому инструменту; семь коммерческих классификаторных детекторов плюс две исследовательские линии детекторов; двенадцать классов атак RAID; основные статьи 2025–2026 годов об удалении, устойчивости и непроверяемости.
 
-Known gaps, stated rather than papered over:
+Известные пробелы перечислены без умолчаний:
 
-- No public plain-text checker exists for any provider, so deployed marks cannot be measured from outside.
-- Russian is missing from RAID, RuATD is from 2022, and no published study covers Russian statistical-mark detection for 2026 models.
-- OpenAI's textGrain technical report details (sampling scheme, exact robustness curves) were not fully machine-readable in this pass; only the published summary and page figures are used.
-- xAI's documentation and press reports disagree on whether Grok API text watermarking is default-on; both readings are recorded.
-- Deployment hyperparameters (keys, watermark strength) are unpublished for Anthropic, OpenAI, and Mistral; ETH recovered them for Gemini only.
-- Publishing-platform policies (book stores, blogging platforms, hiring systems) and their own AI-content rules were not surveyed; this document covers detection mechanisms, not platform contracts.
+- Ни у одного провайдера нет публичного проверщика обычного текста, поэтому развёрнутые метки нельзя измерить снаружи.
+- Русский отсутствует в RAID, RuATD датирован 2022 годом, а опубликованного исследования детектирования статистических меток для русскоязычных моделей 2026 года нет.
+- Детали технического отчёта OpenAI о textGrain (схема сэмплирования, точные кривые устойчивости) при подготовке заметки были не полностью машиночитаемы; используются только опубликованное резюме и цифры со страницы.
+- Документация xAI и сообщения прессы расходятся в том, включена ли разметка текста в API Grok по умолчанию; записаны оба прочтения.
+- Гиперпараметры развёртывания (ключи, сила водяного знака) не опубликованы для Anthropic, OpenAI и Mistral; ETH восстановили их только для Gemini.
+- Политики публикующих платформ (книжные магазины, блог-платформы, системы найма) и их собственные правила об ИИ-контенте не исследовались; документ покрывает механизмы детектирования, а не контракты платформ.
 
-## Sources
+## Источники
 
 - [EU Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 - [EU AI Act Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)
