@@ -19,6 +19,12 @@ def strict_json_bytes(payload, path):
     def reject_constant(value):
         raise HarnessError(f"json-constant: {path}: non-standard {value!r}")
 
+    def parse_integer(value):
+        digits = value[1:] if value.startswith("-") else value
+        if len(digits) > 4300:
+            raise ValueError("Exceeds the limit (4300 digits) for integer string conversion")
+        return int(value)
+
     try:
         text = payload.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
@@ -28,6 +34,7 @@ def strict_json_bytes(payload, path):
             text,
             object_pairs_hook=unique_pairs,
             parse_constant=reject_constant,
+            parse_int=parse_integer,
         )
     except (json.JSONDecodeError, ValueError, RecursionError) as exc:
         if isinstance(exc, json.JSONDecodeError):
