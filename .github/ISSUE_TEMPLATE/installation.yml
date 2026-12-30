@@ -1,6 +1,5 @@
 name: Проблема установки или поведения
 description: Скилл не установился, не найден агентом или приложением, либо ведёт себя не так, как описано
-labels: ["installation"]
 body:
   - type: textarea
     id: problem
