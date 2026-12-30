@@ -26,6 +26,7 @@ from .config import (
     ORACLE_FIXTURES_SHA256,
     ORACLE_VERSION,
     PACKAGE_FILES,
+    SKILL_FILE_MARKER,
     VERSION,
 )
 from .errors import HarnessError, has_code
@@ -655,17 +656,25 @@ def integrity_self_tests(root, work):
     ))
 
     payload = install_payload(root)
-    skill_marker = "<!-- NACHISTO_FILE:SKILL.md -->\n"
-    catalog_marker = "<!-- NACHISTO_FILE:references/patterns.md -->\n"
+    skill_marker = SKILL_FILE_MARKER + "\n"
+    catalog_marker = CATALOG_FILE_MARKER + "\n"
     extracted_skill, extracted_catalog = payload.split(skill_marker, 1)[1].split(catalog_marker, 1)
     extracted_hash = skill_payload_hash((
         ("SKILL.md", extracted_skill.encode("utf-8")),
         ("references/patterns.md", extracted_catalog.encode("utf-8")),
     ))
+    marker_rejected = False
+    try:
+        install_payload(root, [
+            ("SKILL.md", ("x\n" + CATALOG_FILE_MARKER + "\n").encode("utf-8")),
+            ("references/patterns.md", b"y\n"),
+        ])
+    except HarnessError as exc:
+        marker_rejected = str(exc) == "current-payload: skill content must not contain installation markers"
     outcomes.append((
         "install payload extraction",
-        extracted_hash == skill_content_hash(root),
-        "literal marker extraction reproduces the advertised skill hash",
+        extracted_hash == skill_content_hash(root) and marker_rejected,
+        "literal marker extraction reproduces the advertised skill hash and marker collisions are rejected",
     ))
 
     if os.name == "nt":
