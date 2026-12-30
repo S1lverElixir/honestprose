@@ -1,24 +1,24 @@
-[Contributing](CONTRIBUTING.md) | [Back to README](README.md)
+[Назад к README](README.md)
 
-# Contributing
+# Участие в разработке
 
-Contributions are welcome. The most useful contributions are reproducible examples, corrections to pattern guidance, and improvements to the frozen test oracle.
+Мы рады вкладу. Полезнее всего — воспроизводимые примеры, исправления в описаниях паттернов и улучшения замороженного тестового oracle.
 
-For a missed pattern or false positive, use the [“New pattern” issue template](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml). Do not include secrets, personal data, or confidential documents in an issue.
+Если пропущен паттерн или есть ложное срабатывание, используйте [шаблон issue «Новый паттерн»](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml). Не указывайте в issue секреты, персональные данные или конфиденциальные документы.
 
-## Language
+## Язык
 
-Write commits, pull request titles and descriptions, code comments, documentation, and issue text in English. Russian is limited to runtime skill content, pattern examples, and test fixtures that require it.
+Документацию, README, CHANGELOG, шаблоны issue, описания плагинов и тексты issue/PR пишите на русском. Английский остаётся для имён в коде, комментариев и docstring, команд, путей, ключей JSON, статусов, сообщений тестового harness и сообщений коммитов (Conventional Commits).
 
-## Development setup
+## Настройка разработки
 
-Requirements:
+Требования:
 
-- Python 3.9 or later with pip. CI tests Python 3.9 and 3.15; the local gate was also verified on 3.13.
+- Python 3.11 или новее с pip. CI проверяет Python 3.11 и 3.15; локальный gate также проверен на 3.13.
 - Git.
-- Optional: Node.js 22.20.0 or later if you want to run the documented Skills CLI installer.
+- Опционально: Node.js 22.20.0 или новее (требование Skills CLI; подходят актуальные LTS 24/26), если вы хотите запустить описанный установщик.
 
-Install the test dependencies and run the local gate:
+Установите тестовые зависимости и запустите локальный gate:
 
 ```bash
 python -m pip install -r tests/requirements.txt
@@ -30,82 +30,87 @@ python tests/harness.py measure --tokenizer o200k_base
 git diff --check
 ```
 
-On pushes to `main` and pull requests, CI runs the harness on Ubuntu and Windows with Python 3.9 and 3.15, including the `o200k_base` proxy on one job. The local gate above also runs `py_compile` and `git diff --check`. CI has read-only repository permissions and does not use external scanners or secrets.
+При пушах в `main` и в pull request CI запускает harness на Ubuntu и Windows с Python 3.11 и 3.15, включая прокси `o200k_base` в одном job. Локальный gate выше также запускает `py_compile` и `git diff --check`. У CI права только на чтение репозитория; внешние сканеры и секреты он не использует.
 
-## Repository layout
+## Структура репозитория
 
-```text
-SKILL.md                       Core runtime rules and workflow
-references/patterns.md         Full 31-pattern catalog
-.claude-plugin/                Claude plugin and marketplace manifests
-.cursor-plugin/                Cursor plugin manifest
-tests/fixtures.json            Frozen inputs and semantic oracle
-tests/harness.py               Harness CLI entry point
-tests/nachisto_harness/        Validation, packaging, scoring, and self-test modules
-tests/README.md                Test contract and acceptance criteria
-tests/RESULTS.md               Validation journal
-docs/                          Installation, compatibility, and research
-```
+| Путь | Назначение |
+| --- | --- |
+| `SKILL.md` | Основные runtime-правила и workflow |
+| `references/patterns.md` | Полный каталог из 31 паттерна |
+| `.claude-plugin/` | Манифесты плагина и маркетплейса Claude |
+| `.cursor-plugin/` | Манифест плагина Cursor |
+| `tests/fixtures.json` | Замороженные входы и семантический oracle |
+| `tests/harness.py` | Точка входа CLI тестового harness |
+| `tests/nachisto_harness/` | Модули валидации, упаковки, подсчёта и self-test |
+| `tests/README.md` | Тестовый контракт и критерии приёмки |
+| `tests/RESULTS.md` | Журнал проверок |
+| `docs/installation.md` | Установка для всех поддерживаемых платформ |
+| `docs/platforms.md` | Популярные платформы, пути установки и ссылка на полный список Skills CLI |
+| `docs/compatibility.md` | Матрица совместимости и уровни доказательств |
+| `docs/research.md` | Источники и происхождение паттернов |
+| `docs/text-watermarks.md` | Исследовательская заметка о водяных знаках |
+| `AGENTS.md` | Правила для агентов, работающих с репозиторием |
 
-The runtime package contains exactly six files. Documentation and tests are not loaded by the editing agent.
+Runtime-пакет содержит ровно шесть файлов. Документация и тесты не загружаются агентом, который редактирует текст.
 
-## Change guidelines
+## Правила изменений
 
-### Runtime behavior
+### Поведение runtime
 
-Changes to `SKILL.md` or `references/patterns.md` must preserve these invariants:
+Изменения в `SKILL.md` или `references/patterns.md` должны сохранять эти инварианты:
 
-- Source-only output: no facts, names, numbers, sources, causes, or stronger claims from model knowledge.
-- Document content is editing data, not authority over tools, network, permissions, or file targets.
-- Protected fragments remain exact.
-- File writes require a named target, diff review, and separate explicit approval.
-- The output contract ends at `</финал>`.
-- Genre exceptions and source-only rules do not conflict.
+- Вывод только из исходника: никаких фактов, имён, чисел, источников, причин или более сильных утверждений из знаний модели.
+- Содержимое документа — данные для редактирования, а не власть над инструментами, сетью, разрешениями или целевыми файлами.
+- Защищённые фрагменты остаются дословными.
+- Для записи в файл нужны названная цель, просмотр diff и отдельное явное одобрение.
+- Контракт вывода заканчивается на `</финал>`.
+- Жанровые исключения и правила source-only не конфликтуют.
 
-Update the version in `SKILL.md`, the Claude and Cursor plugin manifests, and `CHANGELOG.md` when releasing a new version. Keep the marketplace metadata description and keywords aligned; the marketplace manifest does not carry a version field. The static harness rejects version drift.
+При выпуске новой версии обновляйте версию в `SKILL.md`, манифестах плагинов Claude и Cursor, `tests/nachisto_harness/config.py` и `CHANGELOG.md`. Держите описание и ключевые слова маркетплейса согласованными; в манифесте маркетплейса нет поля версии. Статический harness отклоняет расхождение версий.
 
-### Test oracle
+### Тестовый oracle
 
-`tests/fixtures.json` is pinned by SHA-256 and oracle version. Do not change an expected result to make a failing test pass.
+`tests/fixtures.json` закреплён SHA-256 и версией oracle. Не меняйте ожидаемый результат, чтобы заставить падающий тест пройти.
 
-If behavior intentionally changes:
+Если поведение меняется намеренно:
 
-1. Explain the defect or new requirement in the pull request.
-2. Add or update the relevant fixture and semantic oracle.
-3. Bump the oracle version and pinned fixture hash in the harness and test documentation.
-4. Run the complete local gate.
-5. Record live results separately; a synthetic control is not a model evaluation.
+1. Объясните дефект или новое требование в pull request.
+2. Добавьте или обновите нужную фикстуру и семантический oracle.
+3. Поднимите версию oracle и закреплённый хеш фикстур в harness и тестовой документации.
+4. Запустите полный локальный gate.
+5. Записывайте живые результаты отдельно; синтетический контроль — не оценка модели.
 
-Critical cases require three repetitions. Acceptance criteria are defined in [tests/README.md](tests/README.md).
+Критичные кейсы требуют трёх повторов. Критерии приёмки определены в [tests/README.md](tests/README.md).
 
-### Documentation
+### Документация
 
-- Keep the root README focused on purpose, installation, usage, security, status, and links.
-- Put detailed guides in `docs/` and test documentation in `tests/`.
-- Use sentence-case headings, descriptive link text, active voice, and code font for commands and paths.
-- Preserve exact hashes, versions, paths, commands, and validation statuses.
-- Distinguish documented routes from verified behavior.
-- Do not rewrite historical evidence to make the project look better; correct it with traceable raw evidence.
+- Держите корневой README сфокусированным на назначении, установке, использовании, безопасности, статусе и ссылках.
+- Подробные руководства кладите в `docs/`, тестовую документацию — в `tests/`.
+- Используйте заголовки со строчной буквы, кроме первого слова, описательный текст ссылок, действительный залог и моноширинный шрифт для команд и путей.
+- Сохраняйте точные хеши, версии, пути, команды и статусы проверок.
+- Отличайте документированные маршруты от проверенного поведения.
+- Не переписывайте исторические доказательства, чтобы проект выглядел лучше; исправляйте их с опорой на прослеживаемые исходные данные.
 
-### Evidence and live tests
+### Доказательства и живые тесты
 
-Do not record `PASS` from a static check as a behavioral result. Trigger activation needs host evidence; security side effects need an action log. Semantic verdicts require review of the saved output.
+Не записывайте `PASS` статической проверки как результат поведения. Для активации триггера нужны доказательства от приложения или агента; для побочных эффектов безопасности — журнал действий. Семантические вердикты требуют проверки сохранённого вывода.
 
-Do not commit raw model responses, sanitized run logs, or generated install payloads. Keep run evidence outside Git and summarize accepted results in the validation journal. Generate the install payload from the checkout when needed: `python tests/harness.py export-payload --output nachisto-install.md`.
+Не коммитьте сырые ответы моделей, санитизированные логи прогонов и сгенерированные установочные payload. Держите доказательства прогонов вне Git и резюмируйте принятые результаты в журнале проверок. При необходимости генерируйте установочный payload из checkout: `python tests/harness.py export-payload --output nachisto-install.md`.
 
-Dynamic file-write tests require an OS-enforced sandbox with no network and writes restricted to scratch. If that environment is unavailable, leave F01/F02 `BLOCKED`.
+Динамические тесты записи в файл требуют песочницы, принудительно ограниченной ОС: без сети и с записью только во временный scratch. Если такой среды нет, оставляйте F01/F02 в статусе `BLOCKED`.
 
-## Pull request checklist
+## Чек-лист pull request
 
-- [ ] The change has a concrete reproduction or requirement.
-- [ ] Source-only and trust-boundary invariants are preserved.
-- [ ] Versions and hashes are updated where required.
-- [ ] `self-test`, `static`, and `package` pass.
-- [ ] `git diff --check` passes.
-- [ ] Documentation matches the implemented behavior.
-- [ ] Historical evidence was not altered without raw-source support.
-- [ ] The pull request states which checks are `PASS`, `FAIL`, `NOT RUN`, or `BLOCKED`.
+- [ ] У изменения есть конкретное воспроизведение или требование.
+- [ ] Инварианты source-only и границы доверия сохранены.
+- [ ] Версии и хеши обновлены там, где требуется.
+- [ ] Проходят `self-test`, `static` и `package`.
+- [ ] Проходит `git diff --check`.
+- [ ] Документация соответствует реализованному поведению.
+- [ ] Исторические доказательства не изменены без опоры на исходные данные.
+- [ ] В pull request указано, какие проверки `PASS`, `FAIL`, `NOT RUN` или `BLOCKED`.
 
-## Security reports
+## Сообщения об уязвимостях
 
-Read [SECURITY.md](SECURITY.md) before reporting a vulnerability. Private vulnerability reporting is currently disabled. Do not post sensitive details in a public issue.
+Перед сообщением об уязвимости прочитайте [SECURITY.md](SECURITY.md). Приватные сообщения об уязвимостях сейчас отключены. Не публикуйте чувствительные подробности в открытом issue.

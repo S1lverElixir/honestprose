@@ -9,7 +9,7 @@
     {
       "name": "nachisto",
       "source": "./",
-      "description": "Russian humanizer Agent Skill: removes AI-writing clichés and text watermarks (invisible characters, space and letter homoglyphs) from ready-made Russian prose and weakens machine-generated signals, preserving meaning, facts, and voice",
+      "description": "Русский хуманайзер Agent Skill: убирает ИИ-штампы и текстовые водяные знаки (невидимые символы, пробельные и буквенные гомоглифы) из готового русского текста и ослабляет признаки машинной генерации, сохраняя смысл, факты и голос автора",
       "license": "MIT",
       "keywords": [
         "agent-skills",

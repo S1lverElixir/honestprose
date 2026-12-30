@@ -1,60 +1,68 @@
-[Compatibility](compatibility.md) | [Back to README](../README.md)
+[Назад к README](../README.md)
 
-# Compatibility and evidence
+# Совместимость и доказательства
 
-A documented installation route is not the same as verified runtime behavior. This matrix records what has been checked for nachisto 2.6.0.
+Документированный маршрут установки — не то же самое, что проверенное поведение runtime. В этой матрице записано, что проверено для nachisto 2.6.0.
 
-## Evidence levels
+## Уровни доказательств
 
-| Level | Meaning |
+| Уровень | Значение |
 | --- | --- |
-| A | Live installation and behavior verified in a named version and environment. |
-| B | Offline package smoke test passed: layout, contents, and extracted checks. |
-| C | Official documentation plus static route or structure checks; live behavior not verified. |
-| D | Not verified. |
+| A | Установка и поведение проверены вживую в указанной версии и окружении. |
+| B | Офлайн smoke-тест пакета пройден: структура, содержимое и проверки после распаковки. |
+| C | Официальная документация плюс статическая проверка маршрута или структуры; живое поведение не проверено. |
+| D | Не проверено. |
 
-A historical A for an older version does not imply A for the current version. Results apply only to the exact payload hash and environment recorded in the validation journal.
+Исторический A для старой версии не означает A для текущей. Результаты относятся только к точному хешу payload и окружению, записанным в журнале проверок.
 
-## Current matrix
+## Текущая матрица
 
-| Route or platform | Install/package evidence | Live 2.6.0 behavior |
+| Маршрут или платформа | Доказательства установки/пакета | Живое поведение 2.6.0 |
 | --- | --- | --- |
-| Portable package | B | D — package smoke does not evaluate model output |
-| Generic `~/.agents/skills/` clone | B — package structure | D |
-| Claude Code marketplace | C — official docs and static manifests | D |
-| claude.ai custom skill ZIP | C — official docs, ZIP layout, description limit | D |
-| Claude Desktop custom skill upload | D — standalone upload not confirmed | D |
-| Claude Desktop plugin-bundled skill | C — official plugin docs | D |
-| Cursor standalone skill | C — official docs and user path | D |
-| Cursor local plugin | C — root single-skill plugin structure | D |
-| Qoder CLI and IDE | C — official paths and reload behavior | D |
-| Qoder app upload | C — official ZIP/`.skill`/`SKILL.md` route | D |
-| Qoder Cloud Agents package | C — official package route | D |
-| MiniMax Code through Skills CLI | C — target listed by `skills@1.9.0` | D |
-| ZCode | C — official path and refresh action | D |
-| Codex and pi through Skills CLI | C — targets listed by `skills@1.9.0` | D |
-| Mistral web skill editor and Vibe | D | D — not run for 2.6.0 |
-| Kimi web | D | D — authentication not verified |
-| Other agents | D — target- and host-dependent | D |
-| Claude Team/Enterprise GitHub sync | D — public repository is unsuitable | D |
+| ChatGPT web и ChatGPT desktop (Skills) | C — официальная справка OpenAI и маршрут загрузки; зависит от тарифа и настроек workspace | D |
+| Маркетплейс Claude Code | C — официальная документация и статические манифесты | D |
+| Личный скилл Claude Code в `~/.claude/skills/` | C — официальный путь | D |
+| ZIP пользовательского скилла claude.ai | C — официальная справка Claude, маршрут Plugins → Add → Upload plugin, структура ZIP | D |
+| Загрузка пользовательского скилла в Claude Desktop | D — автономная загрузка не подтверждена | D |
+| Скилл в составе плагина Claude Desktop | C — официальная документация плагинов | D |
+| Отдельный скилл Cursor | C — официальная документация, пути `~/.agents/skills/` и `~/.cursor/skills/` | D |
+| Локальный плагин Cursor | C — корневая структура плагина из одного скилла | D |
+| Codex CLI и IDE | C — официальная документация и пользовательский путь `~/.agents/skills/` | D |
+| GitHub Copilot | C — официальные пути `~/.copilot/skills/` и `.github/skills/` | D |
+| Gemini CLI | C — официальные пути `~/.gemini/skills/` и `.agents/skills/` | D |
+| OpenCode | C — официальные пути `~/.config/opencode/skills/` и `.agents/skills/` | D |
+| Qoder CLI и IDE | C — официальные пути и поведение перезагрузки | D |
+| Загрузка в Qoder app | C — официальный маршрут ZIP/`.skill`/`SKILL.md` | D |
+| Пакет Qoder Cloud Agents | C — официальный маршрут пакета | D |
+| ZCode | C — официальный путь и действие обновления | D |
+| Kimi Code CLI | C — официальные пути `~/.kimi-code/skills/` и `.agents/skills/` | D |
+| Mistral Vibe CLI | C — официальные пути `~/.vibe/skills/` и `.agents/skills/` | D |
+| MiniMax Code и другие цели Skills CLI | C — цели указаны в `skills@1.13.1`; см. [платформы и пути](platforms.md) | D |
+| Портативный пакет | B | D — smoke-тест пакета не оценивает вывод модели |
+| Универсальный клон в `~/.agents/skills/` | B — структура пакета | D |
+| Веб-редактор скиллов Mistral и Vibe | D | D — не запускалось для 2.6.0 |
+| Kimi web | D | D — аутентификация не проверена |
+| Другие агенты | D — зависит от цели и платформы | D |
+| Синхронизация Claude Team/Enterprise с GitHub | D — публичный репозиторий не подходит | D |
 
-## Current blockers
+## Текущие блокеры
 
-Live acceptance for 2.6.0 is not complete:
+Живая приёмка 2.6.0 не завершена:
 
-- **Mistral web:** the 2.6.0 payload has not been installed, saved, reloaded, or run through the fixture matrix. Earlier browser-transport failures do not grade the current version.
-- **Kimi web:** authentication and capacity were not verified, so the current payload was not submitted.
-- **Dynamic file mode:** F01/F02 require an OS-enforced sandbox with no network and writes restricted to scratch. That environment is unavailable, so those tests remain **BLOCKED**. The working repository and user files are not used as a test range.
-- **External scans and directory indexes:** the current revision has not been rescanned by Snyk or re-indexed by skills.sh. Publication of a pre-release does not prove that an external index or scan has refreshed.
+- **ChatGPT web:** маршрут загрузки Skills описан OpenAI, но установка и матрица фикстур 2.6.0 в рабочем пространстве ChatGPT не проверялись.
+- **Mistral web:** payload 2.6.0 не устанавливался, не сохранялся, не перезагружался и не прогонялся через матрицу фикстур. Более ранние сбои браузерного транспорта не оценивают текущую версию.
+- **Kimi web:** аутентификация и ёмкость не проверены, поэтому текущий payload не отправлялся.
+- **Динамический файловый режим:** F01/F02 требуют песочницы, принудительно ограниченной ОС: без сети и с записью только во временный scratch. Такой среды нет, поэтому эти тесты остаются в статусе **BLOCKED**. Рабочий репозиторий и пользовательские файлы не используются как полигон.
+- **Внешние сканы и каталоги:** текущая ревизия не пересканирована Snyk и не переиндексирована skills.sh. Публикация pre-release не доказывает, что внешний индекс или скан обновился.
 
-## What this matrix does not claim
+## Чего эта матрица не утверждает
 
-- It does not claim that every listed platform has been tested live.
-- It does not convert a documented CLI target into host compatibility.
-- It does not treat historical payloads as evidence for the current revision.
-- It does not treat offline evidence integrity as semantic review.
-- It does not authorize a stable release while live acceptance remains incomplete.
+- Она не утверждает, что каждая перечисленная платформа проверена вживую.
+- Она не превращает документированную цель CLI в совместимость с платформой.
+- Она не считает исторические payload доказательствами для текущей ревизии.
+- Она не считает офлайн-целостность доказательств семантической проверкой.
+- Она не разрешает стабильный релиз, пока живая приёмка не завершена.
 
-## Release status
+## Статус релиза
 
-Version 2.6.0 is in `main` but has not been tagged or released. The latest published pre-release is [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Generate the current install payload from a checkout with `python tests/harness.py export-payload --output nachisto-install.md`. See [tests/RESULTS.md](../tests/RESULTS.md) for the current validation journal and [tests/README.md](../tests/README.md) for acceptance criteria.
+Версия 2.6.0 находится в `main`, но не помечена тегом и не выпущена. Последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Сгенерируйте текущий установочный payload из checkout командой `python tests/harness.py export-payload --output nachisto-install.md`. Текущий журнал проверок — в [tests/RESULTS.md](../tests/RESULTS.md), критерии приёмки — в [tests/README.md](../tests/README.md).

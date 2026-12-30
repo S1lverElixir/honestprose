@@ -108,7 +108,7 @@ def validate(root, repo_checks=True, pin_oracle=True):
         all(isinstance(value, str) and value.strip() and "\n" not in value and "\r" not in value for value in descriptions)
         and len(set(descriptions)) == 1,
         "description-consistency",
-        "manifest descriptions must be non-empty, one-line, and identical (one bilingual text is allowed)",
+        "manifest descriptions must be non-empty, one-line, and identical",
     )
     keywords = [record.get("keywords") if isinstance(record, dict) else None for _, record in records]
     check(all(valid_keywords(value) for value in keywords), "keywords", "keywords must be non-empty unique string lists")

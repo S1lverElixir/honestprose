@@ -62,7 +62,7 @@ def update_skill(path, mutation):
     try:
         import yaml
     except ImportError as exc:
-        raise HarnessError("dependency: install PyYAML==6.0.3 from tests/requirements.txt") from exc
+        raise HarnessError("dependency: install PyYAML==6.0.5 from tests/requirements.txt") from exc
     raw = yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False, width=10000)
     write_text(path, f"---\n{raw}---\n{body}")
 
@@ -80,11 +80,13 @@ def copy_test_release(source, destination):
         "docs/compatibility.md",
         "docs/research.md",
         "docs/text-watermarks.md",
+        "docs/platforms.md",
         "CHANGELOG.md",
         ".gitattributes",
         ".gitignore",
         ".github/ISSUE_TEMPLATE/config.yml",
         ".github/ISSUE_TEMPLATE/stamp-report.yml",
+        ".github/ISSUE_TEMPLATE/installation.yml",
         ".github/workflows/ci.yml",
         "tests/fixtures.json",
         "tests/harness.py",

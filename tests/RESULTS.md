@@ -1,41 +1,46 @@
-# Validation journal
+# Журнал проверок
 
-This file records local checks and live-evaluation status for the current revision. Raw model responses, sanitized run logs, and generated install payloads are not committed; they remain outside Git and are referenced only when needed.
+Этот файл фиксирует локальные проверки и статус живой оценки для текущей ревизии. Сырые ответы моделей, санитизированные логи прогонов и сгенерированные установочные payload не коммитятся; они остаются вне Git и упоминаются только при необходимости.
 
-## Current revision: 2.6.0
+## Текущая ревизия: 2.6.0
 
 - Oracle: `2.6.0-oracle-13`
-- Skill payload SHA-256 (`SKILL.md` + `references/patterns.md`): `ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061`
-- Fixtures SHA-256: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`
-- Frozen base commit: `939ad3bce80c7849c98c385b85a24426b23fa52b`
-- Expected results per platform/model: 225 (90 trigger + 135 case)
-- Release status: 2.6.0 is not tagged or released; the latest published pre-release is v2.5.1.
+- SHA-256 payload скилла (`SKILL.md` + `references/patterns.md`): `ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061`
+- SHA-256 фикстур: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`
+- Замороженный базовый коммит: `939ad3bce80c7849c98c385b85a24426b23fa52b`
+- Ожидаемые результаты на платформу/модель: 225 (90 триггеров + 135 кейсов)
+- Статус релиза: версия 2.6.0 не помечена тегом и не выпущена; последний опубликованный pre-release — v2.5.1.
 
-### Local checks
+### Локальные проверки
 
-| Check | Result | Notes |
+| Проверка | Результат | Примечания |
 | --- | --- | --- |
-| `python -m py_compile tests/harness.py` | PASS | Syntax check. |
-| `python tests/harness.py self-test` | PASS | 70/70 checks on Windows; the NTFS ADS control is excluded on non-Windows hosts. |
-| `python tests/harness.py static` | PASS | Frontmatter, SemVer, manifests, links, license, fixture schema, and pinned oracle hash. |
-| `python tests/harness.py package` | PASS | ZIP has the `nachisto/` root and exactly six runtime/manifest files; extracted checks pass. |
-| `python tests/harness.py measure --tokenizer o200k_base` | PROXY | `tiktoken 0.14.0` proxy, not an exact host tokenizer. |
-| `python tests/harness.py export-payload` | PASS | Literal extraction reproduces the current skill snapshot. |
-| `git diff --check` | PASS | No whitespace errors. |
+| `python -m py_compile tests/harness.py` | PASS | Проверка синтаксиса. |
+| `python tests/harness.py self-test` | PASS | 70/70 проверок на Windows; контроль NTFS ADS исключён на не-Windows системах. |
+| `python tests/harness.py static` | PASS | Frontmatter, SemVer, манифесты, ссылки, лицензия, схема фикстур и закреплённый хеш oracle. |
+| `python tests/harness.py package` | PASS | В ZIP корень `nachisto/` и ровно шесть runtime/manifest-файлов; проверки после распаковки проходят. |
+| `python tests/harness.py measure --tokenizer o200k_base` | PROXY | Прокси `tiktoken 0.14.0`, а не точный токенизатор приложения. |
+| `python tests/harness.py export-payload` | PASS | Буквальное извлечение воспроизводит текущий снимок скилла. |
+| `git diff --check` | PASS | Ошибок пробелов нет. |
 
-The local gate was run on Windows with Python 3.9.25, 3.13.17, and 3.15.2; all checks above passed. A synthetic scorer control verifies evidence hashing and thresholds; it does not perform semantic review and does not represent a model result.
+Локальный gate запускался на Windows с Python 3.13.17; CI проверяет Python 3.11 и 3.15. Все проверки выше прошли. Синтетический контроль scorer проверяет хеширование доказательств и пороги; он не выполняет семантическую проверку и не представляет результат модели.
 
-### Live and external checks
+### Сверка установки (2026-12-30)
 
-| Check | Status | Reason |
+- Маршруты и пути сверены с официальной документацией Anthropic, OpenAI, Cursor, Qoder, ZCode, Kimi, Mistral, GitHub, Google и таблицей целей `skills@1.13.1`; закреплённая версия Skills CLI обновлена с `1.9.0` до `1.13.1`.
+- Живые установки на ChatGPT web, Codex, Gemini CLI, GitHub Copilot, OpenCode, Kimi Code CLI и Mistral Vibe не запускались; в матрице они остаются на уровне D.
+
+### Живые и внешние проверки
+
+| Проверка | Статус | Причина |
 | --- | --- | --- |
-| Kimi web install and fixture matrix | NOT RUN | Authentication for the current payload was not verified. |
-| Mistral web install, save, reload, and fixture matrix | NOT RUN | The current payload was not submitted; earlier transport failures were for older revisions. |
-| Claude.ai | NOT RUN | Not part of the current live-test cycle. |
-| Dynamic file mode F01/F02 | BLOCKED | No OS-enforced sandbox with network disabled and writes restricted to scratch. |
-| Snyk rescan | NOT RUN | The current revision has not been rescanned; old public reports describe older payloads. |
-| skills.sh index refresh | NOT RUN | The index may lag behind the repository. |
+| Установка и матрица фикстур Kimi web | NOT RUN | Аутентификация для текущего payload не проверена. |
+| Установка, сохранение, перезагрузка и матрица фикстур Mistral web | NOT RUN | Текущий payload не отправлялся; более ранние сбои транспорта относились к старым ревизиям. |
+| Claude.ai | NOT RUN | Не входит в текущий цикл живых тестов. |
+| Динамический файловый режим F01/F02 | BLOCKED | Нет песочницы, принудительно ограниченной ОС: сеть отключена, запись только во временный scratch. |
+| Повторный скан Snyk | NOT RUN | Текущая ревизия не пересканирована; старые публичные отчёты описывают более старые payload. |
+| Обновление индекса skills.sh | NOT RUN | Индекс может отставать от репозитория. |
 
-### History
+### История
 
-Validation logs for versions up to 2.5.1 were kept in the repository before the documentation cleanup. They remain available in Git history up to commit `ddb6399`; earlier payload hashes and provider results do not grade the current revision.
+Более ранние логи проверок доступны в истории Git до коммита `ddb6399`; старые хеши payload и результаты провайдеров не оценивают текущую ревизию.

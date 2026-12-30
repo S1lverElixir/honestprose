@@ -1,38 +1,38 @@
-name: New pattern
-description: A pattern the skill misses, or a false positive
+name: Новый паттерн
+description: Паттерн, который пропускает скилл, или ложное срабатывание
 labels: ["pattern"]
 body:
   - type: textarea
     id: example
     attributes:
-      label: Example text with the pattern
-      description: "A short fragment, 1–3 sentences, preferably from real AI-generated text. Do not include personal data, secrets, or confidential documents. Redact the example: remove names, addresses, phone numbers, tokens, keys, links to internal resources, and other confidential information."
+      label: Пример текста с паттерном
+      description: "Короткий фрагмент, 1–3 предложения, желательно из реального ИИ-текста. Не указывайте персональные данные, секреты или конфиденциальные документы. Обезличьте пример: уберите имена, адреса, телефоны, токены, ключи, ссылки на внутренние ресурсы и другую конфиденциальную информацию."
     validations:
       required: true
   - type: dropdown
     id: genre
     attributes:
-      label: Text genre
+      label: Жанр текста
       options:
-        - blog/personal prose
-        - documentation/help
-        - legal/regulatory
-        - academic
-        - fiction
-        - marketing
-        - conversation/chat
-        - mixed RU/EN
-        - tables
-        - other
+        - блог/личная проза
+        - документация/справка
+        - юридический/нормативный
+        - академический
+        - художественная литература
+        - маркетинг
+        - разговор/чат
+        - смешанный RU/EN
+        - таблицы
+        - другое
     validations:
       required: true
   - type: textarea
     id: expectation
     attributes:
-      label: What the edit should change
-      description: "How the rewrite of this fragment should read. Do not include personal data, secrets, confidential documents, or links to internal resources; redact the proposed rewrite as well."
+      label: Что должна изменить правка
+      description: "Как должен читаться перепис этого фрагмента. Не указывайте персональные данные, секреты, конфиденциальные документы и ссылки на внутренние ресурсы; обезличьте и предложенный перепис."
   - type: input
     id: source
     attributes:
-      label: Source
-      description: "Which model generated the text, or a link if available. Do not include personal data, secrets, confidential documents, or links to internal resources."
+      label: Источник
+      description: "Какая модель сгенерировала текст, или ссылка, если есть. Не указывайте персональные данные, секреты, конфиденциальные документы и ссылки на внутренние ресурсы."

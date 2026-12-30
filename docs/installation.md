@@ -1,128 +1,78 @@
-[Installation](installation.md) | [Back to README](../README.md)
+[Назад к README](../README.md)
 
-# Installation
+# Установка
 
-nachisto is a directory-based Agent Skill. Install the whole directory, not only `SKILL.md`, because the editing workflow reads `references/patterns.md`.
+nachisto — это Agent Skill в виде каталога. Устанавливайте весь каталог, а не только `SKILL.md`, потому что workflow редактирования читает `references/patterns.md`.
 
-The skill has no runtime dependencies. Git is required for clone and archive routes, Python 3.9 or later for the test harness (verified with 3.9, 3.13, and 3.15), and Node.js 22.20.0 or later for the pinned Skills CLI.
+У скилла нет runtime-зависимостей. Для клонирования и архивных маршрутов нужен Git, для тестового harness — Python 3.11 или новее (локально проверено на 3.13, CI проверяет 3.11 и 3.15), для зафиксированного Skills CLI — Node.js 22.20.0 или новее (требование CLI; подходят LTS 24/26).
 
-## Choose a route
+Команды ниже даны для POSIX-шелла (bash, zsh). В PowerShell замените `~` на `$HOME`, `mkdir -p` на `New-Item -ItemType Directory -Force`, а `cp -R` на `Copy-Item -Recurse`; пример для универсального маршрута приведён ниже.
 
-| Agent or surface | Recommended route | Evidence |
+## Выбор маршрута
+
+| Платформа или агент | Рекомендуемый маршрут | Доказательства |
 | --- | --- | --- |
-| Any Agent Skills host | Clone into its user skill directory | Portable structure; host behavior varies |
-| Claude Code | Marketplace plugin | Official plugin route; live 2.6.0 behavior not tested |
-| Qoder CLI or IDE | Clone into `~/.qoder/skills/nachisto` | Official path; live 2.6.0 behavior not tested |
-| Qoder app | Upload the six-file ZIP | Official upload route; live 2.6.0 behavior not tested |
-| Qoder Cloud Agents | Upload the six-file ZIP through the Skills API | Official API route; live 2.6.0 behavior not tested |
-| Cursor | Clone into `~/.cursor/skills/nachisto` | Official path; live 2.6.0 behavior not tested |
-| claude.ai | Upload the six-file ZIP | Official custom-skill route; live 2.6.0 behavior not tested |
-| MiniMax, Codex, pi, other CLI targets | Pinned `skills` CLI | Target documented by `skills@1.9.0`; host behavior not tested |
-| ZCode | Clone into `~/.zcode/skills/nachisto` and refresh | Official path; live 2.6.0 behavior not tested |
+| ChatGPT web и ChatGPT desktop | Загрузить ZIP из шести файлов через **Plugins → Skills → Add → Upload from your computer** | Официальный маршрут загрузки; зависит от тарифа и настроек workspace; живое поведение 2.6.0 не проверялось |
+| Claude Code | Плагин из маркетплейса или клон в `~/.claude/skills/nachisto` | Официальный маршрут плагина и официальный путь скилла; живое поведение 2.6.0 не проверялось |
+| claude.ai | Загрузить ZIP из шести файлов: **Plugins → Add → Upload plugin** | Официальный маршрут загрузки; живое поведение 2.6.0 не проверялось |
+| Claude Desktop | Плагин из маркетплейса или организации; standalone-загрузка не подтверждена | Официальная документация плагинов; живое поведение 2.6.0 не проверялось |
+| Cursor | Клонировать в `~/.agents/skills/nachisto` (общий путь для Cursor Agents Window и Terminal UI) или `~/.cursor/skills/nachisto` | Официальные пути Cursor; живое поведение 2.6.0 не проверялось |
+| Codex CLI и IDE | Клонировать в `~/.agents/skills/nachisto` или поставить через Skills CLI | Официальный пользовательский путь Codex; живое поведение 2.6.0 не проверялось |
+| GitHub Copilot | Клонировать в `~/.copilot/skills/nachisto` или `~/.agents/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Gemini CLI | Клонировать в `~/.gemini/skills/nachisto` или `~/.agents/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| OpenCode | Клонировать в `~/.config/opencode/skills/nachisto` или `~/.agents/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Qoder CLI или IDE | Клонировать в `~/.qoder/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Qoder app | Загрузить ZIP из шести файлов | Официальный маршрут загрузки; живое поведение 2.6.0 не проверялось |
+| Qoder Cloud Agents | Загрузить ZIP из шести файлов через Skills API | Официальный маршрут API; живое поведение 2.6.0 не проверялось |
+| ZCode | Клонировать в `~/.zcode/skills/nachisto` и обновить список | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Kimi Code CLI | Клонировать в `~/.kimi-code/skills/nachisto` или `~/.agents/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Mistral Vibe | Клонировать в `~/.vibe/skills/nachisto` или `~/.agents/skills/nachisto` | Официальный путь; живое поведение 2.6.0 не проверялось |
+| Другие агенты и CLI-цели | Зафиксированный `skills` CLI или ручной клон по [таблице платформ](platforms.md) | Цели задокументированы в `skills@1.13.1`; поведение платформ не проверялось |
 
-See the [compatibility matrix](compatibility.md) for the meaning of these evidence levels.
+Значение уровней доказательств объяснено в [матрице совместимости](compatibility.md).
 
-## Universal clone
+## ChatGPT web
 
-For agents that discover user skills in `~/.agents/skills/`:
+ChatGPT умеет работать с Agent Skills в веб-версии и приложении, но устанавливает их не через файловую систему, а через загрузку в интерфейсе. По [справке OpenAI](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) Skills доступны на подходящих тарифах (в справке указаны Business, Enterprise, Healthcare и Edu) и зависят от настроек рабочего пространства; если раздела Skills нет, значит тариф или администратор workspace его не включил.
 
-```bash
-mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
-```
+1. Соберите ZIP из шести файлов командой из [раздела claude.ai](#claudeai) — папка верхнего уровня должна называться `nachisto/`.
+2. В ChatGPT откройте боковую панель **Plugins**.
+3. В **Plugin Directory** выберите вкладку **Skills**.
+4. Нажмите **Add → Upload from your computer** и выберите `nachisto.zip`.
+5. Дождитесь проверки архива. Если скилл получил статус **Needs Review**, откройте его и подтвердите использование; статус **Blocked** означает, что загрузка отклонена.
+6. После установки просто попросите «Убери ИИ-штампы из текста ниже…» и вставьте текст: ChatGPT подключает установленный скилл автоматически, когда задача совпадает с его описанием.
 
-The resulting layout must contain:
+Если в вашем интерфейсе нет загрузки, доступны **Add → Create with chat** и **Create with editor**; набор пунктов зависит от тарифа и rollout. Для точной версии из репозитория используйте ZIP: он сохраняет `references/patterns.md` рядом с `SKILL.md`.
 
-```text
-~/.agents/skills/nachisto/
-├── SKILL.md
-├── references/
-│   └── patterns.md
-├── LICENSE
-├── .claude-plugin/
-│   ├── plugin.json
-│   └── marketplace.json
-└── .cursor-plugin/
-    └── plugin.json
-```
+Загруженный скилл проходит автоматическую проверку OpenAI; она не заменяет вашу проверку источника. Не загружайте в ChatGPT секретные документы и не указывайте персональные данные в примерах.
 
-Do not install into a directory that already contains unrelated files. For managed deployments, pin a reviewed release or commit instead of tracking a moving branch.
+Источники: [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), [Skills в документации OpenAI](https://learn.chatgpt.com/api/docs/guides/tools-skills).
 
 ## Claude Code
 
-Add this repository as a marketplace and install the plugin:
+Добавьте репозиторий как маркетплейс и установите плагин:
 
 ```text
 /plugin marketplace add S1lverElixir/nachisto
 /plugin install nachisto@nachisto
 ```
 
-The marketplace is defined in `.claude-plugin/marketplace.json`. The plugin manifest points to the repository root with `skills: ["./"]`.
+Маркетплейс описан в `.claude-plugin/marketplace.json`. Манифест плагина указывает на корень репозитория через `skills: ["./"]`.
 
-If `/plugin` is unavailable, update Claude Code and check the current [plugin documentation](https://code.claude.com/docs/en/plugins).
+Если команда `/plugin` недоступна, обновите Claude Code и проверьте актуальную [документацию плагинов](https://code.claude.com/docs/en/plugins). Если после установки плагин просит перезагрузку, выполните `/reload-plugins`.
 
-## Qoder
-
-### CLI and IDE
-
-Clone into Qoder's user skill directory:
+Можно обойтись без плагина и установить скилл как личный:
 
 ```bash
-mkdir -p ~/.qoder/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.qoder/skills/nachisto
+mkdir -p ~/.claude/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.claude/skills/nachisto
 ```
 
-Qoder CLI loads new skills at startup. In an existing session, run:
-
-```text
-/skills reload
-/skills
-```
-
-Qoder IDE requires a restart. Type `/` in the chat and look for `nachisto`.
-
-References: [Qoder CLI Skills](https://docs.qoder.com/cli/Skills), [Qoder IDE Skills](https://docs.qoder.com/extensions/skills).
-
-### Qoder app
-
-Build the ZIP described below, then open **Extensions → Skills → Add Skills → Upload Skill**. Upload one ZIP, `.skill`, or `SKILL.md` file at a time; folders cannot be uploaded directly. Use the ZIP so `references/patterns.md` is included.
-
-Qoder also discovers skills in `~/.agents/skills`. After installation, confirm that `nachisto` appears under **Installed**, then invoke it with `/` and run a small test.
-
-Reference: [Qoder Skills](https://docs.qoder.com/qoder/skills).
-
-### Qoder Cloud Agents
-
-Cloud Agents accepts a ZIP or multipart file tree with one top-level directory named `nachisto/`. Build the six-file archive described below, then upload it through the Cloud Agents Skills API:
-
-```bash
-curl -X POST https://api.qoder.com/api/v1/cloud/skills \
-  -H "Authorization: Bearer $QODER_ACCESS_TOKEN" \
-  -F "files=@nachisto.zip"
-```
-
-Bind the returned skill ID to an agent through the Cloud Agents API. Availability may require early access, and live 2.6.0 behavior has not been tested. The archive and uncompressed content must each be 50 MB or less.
-
-Reference: [Qoder Cloud Agents Skills](https://docs.qoder.com/cloud-agents/skills).
-
-## Cursor
-
-Clone into Cursor's user skill directory:
-
-```bash
-mkdir -p ~/.cursor/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.cursor/skills/nachisto
-```
-
-Cursor discovers skills at startup. Open **Customize → Skills** or type `/nachisto` in Agent chat. Project-level installs can use `.agents/skills/nachisto/` or `.cursor/skills/nachisto/`.
-
-The repository also contains `.cursor-plugin/plugin.json`. Cursor treats a root `SKILL.md` as a single-skill plugin when no `skills/` directory or manifest `skills` field exists. Local plugin behavior for 2.6.0 has not been live-tested.
-
-References: [Cursor Skills](https://cursor.com/docs/skills), [Cursor Plugins](https://cursor.com/docs/reference/plugins).
+Личный скилл доступен как `/nachisto`; плагин — как `/nachisto:nachisto`.
 
 ## claude.ai
 
-Create a ZIP with exactly one top-level `nachisto/` directory:
+Создайте ZIP ровно с одним каталогом верхнего уровня `nachisto/`:
 
 ```bash
 git clone https://github.com/S1lverElixir/nachisto nachisto
@@ -131,84 +81,265 @@ git -C nachisto archive --format=zip --prefix=nachisto/ -o ../nachisto.zip \
   .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json
 ```
 
-The archive must not contain the repository's documentation, tests, Git metadata, or a `nachisto-main/` wrapper. The folder name must match the skill name.
+В архиве не должно быть документации репозитория, тестов, метаданных Git или обёртки `nachisto-main/`. Имя папки должно совпадать с именем скилла.
 
-In claude.ai, upload the ZIP from **Customize → Skills → + → Create skill → Upload a skill**. Accounts on the unified rollout use **Plugins → +** instead; labels can vary. Skills/Plugins, code execution, and file creation must be enabled in account settings or through organization policy.
+В claude.ai откройте **Plugins → Add → Upload plugin** (или сразу `claude.ai/plugins`) и загрузите ZIP; скилл появится в разделе **Your plugins**. Если в боковой панели ещё виден **Customize**, можно загрузить через **Customize → Skills → + → Create skill → Upload a skill**. В Team/Enterprise владелец включает **Plugins and skills** и **Cloud code execution and file creation**; в личных планах нужно включить выполнение кода и создание файлов.
 
-Standalone ZIP upload in Claude Desktop is not confirmed. A separate plugin-bundled route is documented for Claude Desktop and claude.ai; its live 2.6.0 behavior has not been tested here.
+Claude Desktop: отдельная загрузка пользовательского ZIP официальной справкой не описана — используйте плагины (в том числе из маркетплейса организации) в чате/Claude Desktop. Актуальные шаги — в [справке Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
-References: [Use skills in claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
+Источники: [Use skills in claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills).
 
-## Skills CLI
+## Cursor
 
-The installer version is pinned so the command does not change silently:
-
-```bash
-npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent <agent>
-```
-
-Examples:
+Cursor (Agents Window) читает `~/.cursor/skills/` и `~/.agents/skills/`, а Terminal UI — `~/.grok/skills/` и `~/.agents/skills/`. Общий каталог для обеих поверхностей — `~/.agents/skills/`:
 
 ```bash
-npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent minimax-code
-npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent codex
-npx -y skills@1.9.0 add S1lverElixir/nachisto --global --agent pi
+mkdir -p ~/.agents/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
 ```
 
-The pinned target list is in [docs/agents.md](https://unpkg.com/skills@1.9.0/docs/agents.md). A documented CLI target proves an installation route, not live compatibility of nachisto with that host.
+Если нужен только Cursor Agents Window, можно использовать и `~/.cursor/skills/nachisto`; для проекта подойдут `.agents/skills/nachisto/` или `.cursor/skills/nachisto/`. Для Cloud Agents личные скиллы из `~/.agents/skills/` не копируются: положите скилл в проектный `.agents/skills/nachisto/` в репозитории.
 
-The CLI sends anonymous telemetry by default. Set `DISABLE_TELEMETRY=1` to opt out. See the [Skills CLI reference](https://www.skills.sh/docs/cli).
+Cursor находит скиллы при запуске. Откройте **Customize → Skills** или введите `/nachisto` в чате агента.
+
+В репозитории также есть `.cursor-plugin/plugin.json`. Cursor считает корневой `SKILL.md` плагином из одного скилла, если нет каталога `skills/` или поля `skills` в манифесте. Локальное поведение плагина для 2.6.0 вживую не проверялось.
+
+Источники: [Cursor Skills](https://cursor.com/docs/skills), [Cursor Plugins](https://cursor.com/docs/reference/plugins).
+
+## Codex CLI и IDE
+
+Codex ищет пользовательские скиллы в `~/.agents/skills/`, проектные — в `.agents/skills/` (от текущего каталога до корня репозитория), администраторские — в `/etc/codex/skills/`. Старый `$CODEX_HOME/skills/` (обычно `~/.codex/skills/`) остаётся legacy-совместимостью.
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
+```
+
+Или установите через Skills CLI целью `codex` — скилл тоже окажется в `~/.agents/skills/nachisto`:
+
+```bash
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent codex --skill nachisto --yes
+```
+
+Если в вашей сборке Codex доступен встроенный `$skill-installer`, он может поставить скилл в `$CODEX_HOME/skills/` (legacy-путь); предпочтительнее `~/.agents/skills/`. После установки начните новый ход или перезапустите сессию, чтобы Codex увидел скилл.
+
+Источники: [Skills в Codex](https://developers.openai.com/codex/skills), [пример skill-installer](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-installer/SKILL.md).
+
+## GitHub Copilot
+
+GitHub Copilot ищет личные скиллы в `~/.copilot/skills/` и `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.copilot/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.copilot/skills/nachisto
+```
+
+Для конкретного репозитория положите скилл в `.github/skills/nachisto/`, `.claude/skills/nachisto/` или `.agents/skills/nachisto/`. Набор доступных поверхностей зависит от клиента: Copilot CLI, cloud agent, code review и IDE могут читать разные каталоги.
+
+Если в вашем GitHub CLI доступна команда `gh skill`, ей можно искать, устанавливать и обновлять скиллы; синтаксис смотрите в документации GitHub CLI. Альтернатива — цель `github-copilot` в Skills CLI.
+
+Источник: [Добавление agent skills для GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), [Agent skills в GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills).
+
+## Gemini CLI
+
+Gemini CLI читает пользовательские скиллы из `~/.gemini/skills/` и `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.gemini/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.gemini/skills/nachisto
+```
+
+Для проекта используйте `.gemini/skills/nachisto/` или `.agents/skills/nachisto/`. При активации скилла Gemini CLI показывает запрос подтверждения (consent prompt).
+
+Источник: [Agent Skills в Gemini CLI](https://geminicli.com/docs/cli/skills/).
+
+## OpenCode
+
+OpenCode читает пользовательские скиллы из `~/.config/opencode/skills/` и совместимого `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.config/opencode/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.config/opencode/skills/nachisto
+```
+
+Для проекта используйте `.opencode/skills/nachisto/` или `.agents/skills/nachisto/`. OpenCode также ищет совместимые скиллы в `~/.claude/skills/` и `.claude/skills/`.
+
+Источник: [Skills в OpenCode](https://opencode.ai/docs/skills/).
+
+## Qoder
+
+### CLI и IDE
+
+Клонируйте в пользовательский каталог скиллов Qoder:
+
+```bash
+mkdir -p ~/.qoder/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.qoder/skills/nachisto
+```
+
+Qoder CLI загружает новые скиллы при запуске. В уже открытой сессии выполните:
+
+```text
+/skills reload
+/skills
+```
+
+Qoder IDE требует перезапуска. Введите `/` в чате и найдите `nachisto`.
+
+Источники: [Qoder CLI Skills](https://docs.qoder.com/cli/Skills), [Qoder IDE Skills](https://docs.qoder.com/extensions/skills).
+
+### Qoder app
+
+Соберите ZIP, описанный в [разделе claude.ai](#claudeai), затем откройте **Extensions → Skills → Add Skills → Upload Skill**. Загружайте по одному файлу ZIP, `.skill` или `SKILL.md` за раз; каталоги загрузить напрямую нельзя. Используйте ZIP, чтобы в архив попал `references/patterns.md`.
+
+Qoder также находит скиллы в `~/.agents/skills`. После установки убедитесь, что `nachisto` появился в разделе **Installed**, затем вызовите его через `/` и запустите небольшую проверку.
+
+Источник: [Qoder Skills](https://docs.qoder.com/qoder/skills).
+
+### Qoder Cloud Agents
+
+Cloud Agents принимает ZIP или multipart-дерево файлов с одним каталогом верхнего уровня `nachisto/`. Соберите архив из шести файлов, описанный в [разделе claude.ai](#claudeai), затем загрузите его через Cloud Agents Skills API:
+
+```bash
+curl -X POST https://api.qoder.com/api/v1/cloud/skills \
+  -H "Authorization: Bearer $QODER_ACCESS_TOKEN" \
+  -F "files=@nachisto.zip"
+```
+
+Привяжите полученный ID скилла к агенту через Cloud Agents API. Доступ может требовать раннего доступа; живое поведение 2.6.0 не проверялось. Архив и распакованное содержимое должны быть не больше 50 МБ каждый.
+
+Источник: [Qoder Cloud Agents Skills](https://docs.qoder.com/cloud-agents/skills).
 
 ## ZCode
 
-Clone into ZCode's user skill directory:
+Клонируйте в пользовательский каталог скиллов ZCode:
 
 ```bash
 mkdir -p ~/.zcode/skills
 git clone https://github.com/S1lverElixir/nachisto ~/.zcode/skills/nachisto
 ```
 
-Open **Settings → Skills**, click **Refresh**, and confirm that the skill is enabled. ZCode documents `~/.zcode/skills/` and project-level `.zcode/skills/`; it also supports `.agents/skills`, but the global `~/.agents/skills/` route is not separately confirmed.
+Откройте **Settings → Skills**, нажмите **Refresh** и убедитесь, что скилл включён. ZCode документирует `~/.zcode/skills/` и проектный `.zcode/skills/`; он также поддерживает `.agents/skills`, но глобальный маршрут `~/.agents/skills/` отдельно не подтверждён.
 
-Reference: [ZCode Skills](https://zcode.z.ai/en/docs/skill).
+Источник: [ZCode Skills](https://zcode.z.ai/en/docs/skill).
 
-## Manual copy
+## Kimi Code CLI
 
-Copy the entire repository directory into the agent's user skill directory:
+Kimi Code CLI ищет пользовательские скиллы в `$KIMI_CODE_HOME/skills/` (по умолчанию `~/.kimi-code/skills/`) и `~/.agents/skills/`:
 
 ```bash
+mkdir -p ~/.kimi-code/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.kimi-code/skills/nachisto
+```
+
+Для проекта используйте `.kimi-code/skills/nachisto/` или `.agents/skills/nachisto/`.
+
+Источник: [Agent Skills в Kimi Code](https://kimi.com/code/docs/en/kimi-code-cli/customization/skills.html).
+
+## Mistral Vibe
+
+Vibe читает пользовательские скиллы из `~/.vibe/skills/` и `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.vibe/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.vibe/skills/nachisto
+```
+
+Для проекта пути `.vibe/skills/nachisto/` и `.agents/skills/nachisto/` подхватываются только в доверенном рабочем каталоге. Если Vibe уже запущен, выполните `/reload`, чтобы увидеть новый скилл.
+
+Источник: [Skills в Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills).
+
+## Универсальное клонирование
+
+Для агентов, которые ищут пользовательские скиллы в `~/.agents/skills/`:
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
+```
+
+В PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+git clone https://github.com/S1lverElixir/nachisto "$HOME\.agents\skills\nachisto"
+```
+
+Итоговая структура должна содержать:
+
+- `SKILL.md`
+- `references/patterns.md`
+- `LICENSE`
+- `.claude-plugin/plugin.json`
+- `.claude-plugin/marketplace.json`
+- `.cursor-plugin/plugin.json`
+
+Не устанавливайте в каталог, где уже лежат посторонние файлы. Для управляемых развёртываний фиксируйте проверенный релиз или коммит вместо отслеживания движущейся ветки.
+
+## Skills CLI
+
+Версия установщика зафиксирована, чтобы команда не менялась молча:
+
+```bash
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill nachisto --yes
+```
+
+Примеры:
+
+```bash
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent claude-code --skill nachisto --yes
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent codex --skill nachisto --yes
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent github-copilot --skill nachisto --yes
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent opencode --skill nachisto --yes
+```
+
+CLI по умолчанию отправляет анонимную телеметрию использования; при необходимости её можно отключить переменной `DISABLE_TELEMETRY=1` или `DO_NOT_TRACK=1`.
+
+Краткая сводка маршрутов — в [поддерживаемых платформах](platforms.md), полный список целей и путей — в исходной документации [`skills@1.13.1`](https://unpkg.com/skills@1.13.1/docs/agents.md). Документированная цель CLI доказывает наличие маршрута установки, а не живую совместимость nachisto с этим агентом или платформой.
+
+Справка CLI: [skills.sh/docs/cli](https://www.skills.sh/docs/cli).
+
+## Другие агенты и платформы
+
+Если вашего агента нет в разделах выше, проверьте [таблицу популярных платформ](platforms.md) и полный список целей `skills@1.13.1` по ссылке из неё. Если приложение читает `~/.agents/skills/`, подойдёт универсальный маршрут из начала страницы.
+
+## Ручное копирование
+
+Скопируйте весь каталог репозитория в пользовательский каталог скиллов агента:
+
+```bash
+git clone https://github.com/S1lverElixir/nachisto nachisto
 mkdir -p ~/.agents/skills
 cp -R ./nachisto ~/.agents/skills/nachisto
 ```
 
-Use this route only when the host documents that directory. Keep all runtime files together and do not overwrite unrelated content.
+Используйте этот маршрут только если приложение документирует этот каталог. Держите все runtime-файлы вместе и не перезаписывайте постороннее содержимое.
 
-## Verify the installation
+## Проверка установки
 
-1. Confirm that the host lists `nachisto` and its description.
-2. Use the host's manual invocation: `/nachisto` for standalone skills, `/nachisto:nachisto` for the Claude Code plugin, or `$nachisto` for ZCode.
-3. Run a low-risk paste edit and check that the response includes the final block.
-4. Confirm that a request to generate or translate text does not activate the humanizer workflow.
-5. For file mode, confirm that the agent asks for separate write approval after showing a diff.
+1. Убедитесь, что агент или приложение показывает `nachisto` и его описание.
+2. Используйте ручной вызов в агенте: `/nachisto` для отдельных скиллов, `/nachisto:nachisto` для плагина Claude Code или `$nachisto` для ZCode (в ChatGPT и Claude Code с плагином вызов зависит от поверхности).
+3. Вставьте короткий текст с явной просьбой, например «Убери ИИ-штампы из текста ниже…», и проверьте, что в ответе есть итоговый блок.
+4. Убедитесь, что просьба сгенерировать или перевести текст не активирует хуманайзер.
 
-Do not treat successful discovery as proof of semantic quality. Live acceptance requires the frozen fixture matrix on the installed payload.
+Успешное обнаружение скилла не доказывает семантическое качество. Для живой приёмки нужна замороженная матрица фикстур на установленном payload; см. [tests/README.md](../tests/README.md).
 
-## Update
+## Обновление
 
-For a clone installation:
+Для установки клонированием:
 
 ```bash
 git -C ~/.agents/skills/nachisto pull --ff-only
 ```
 
-Replace the path for Qoder, Cursor, or ZCode. Marketplace and CLI installations are updated by the host or by reinstalling the skill. The pinned CLI also provides `skills check` and `skills update`; check its current command reference before using them in automation.
+Замените путь на нужный (`~/.claude/skills/nachisto`, `~/.cursor/skills/nachisto`, `~/.qoder/skills/nachisto`, `~/.zcode/skills/nachisto`, `~/.config/opencode/skills/nachisto` и т. д.; универсальный путь — `~/.agents/skills/nachisto`). Установки из маркетплейса и CLI обновляются приложением или переустановкой скилла. Зафиксированный CLI также предоставляет `skills check`, `skills update` и `skills install`; сверяйтесь с актуальной справкой команд, прежде чем использовать их в автоматизации.
 
-Always verify the version in `SKILL.md` and the plugin manifests after an update. Automatic background updates are not promised.
+Всегда проверяйте версию в `SKILL.md` и манифестах плагинов после обновления. Автоматические фоновые обновления не обещаются.
 
-## Managed deployment and Team/Enterprise
+## Управляемое развёртывание и Team/Enterprise
 
-This is a public repository. It is not suitable for Claude Team/Enterprise **Sync from GitHub**, which requires a private or internal repository on github.com. Automatic sync also requires Cowork and Skills to be enabled, the Claude GitHub App to be installed, repository-admin access, an organization role of Owner/Primary Owner or an Enterprise custom role with library-management permission, and approved **Webhooks (Read & Write)** permission. When automatic sync is enabled, a pull request with a version bump that merges to the default branch triggers it; manual **Re-sync** is separate.
+Это публичный репозиторий. Он не подходит для **Sync from GitHub** в Claude Team/Enterprise, который требует приватного или внутреннего репозитория на github.com. Для plugin marketplaces должны быть включены **Plugins and skills** (ранее Skills), а для плагинов в чате — **Cloud code execution and file creation**; Cowork включать не обязательно. Также нужны установленное приложение Claude GitHub App, доступ администратора репозитория, роль организации Owner/Primary Owner или пользовательская роль Enterprise с правом управления библиотекой и одобренное разрешение **Webhooks (Read & Write)**. Автоматическая синхронизация запускается при вливании pull request в ветку по умолчанию (с повышением версии или без него) и при прямом push в неё после настройки webhook; изменения в других ветках её не запускают. Ручная **Re-sync** — отдельное действие.
 
-For managed distribution, use a reviewed internal copy, a pinned commit, or a release archive approved by the organization. Do not assume that every push updates every installed agent.
+Для управляемого распространения используйте проверенную внутреннюю копию, зафиксированный коммит или одобренный организацией релизный архив. Не считайте, что каждый push обновляет каждого установленного агента.
 
-Reference: [Manage plugins for an organization](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization).
+Источник: [Manage plugins for an organization](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization).

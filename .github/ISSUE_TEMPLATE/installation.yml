@@ -1,0 +1,30 @@
+name: Проблема установки или поведения
+description: Скилл не установился, не найден агентом или приложением, либо ведёт себя не так, как описано
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что произошло
+      description: "Опишите шаг установки или работы скилла и что пошло не так. Не указывайте персональные данные, секреты или конфиденциальные документы; удалите токены, ключи и приватные ссылки."
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Агент, приложение и версия
+      placeholder: "Например: Claude Code 2.1.x, Windows 11"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      description: "Короткая последовательность шагов или текст запроса. Обезличьте данные и не вставляйте конфиденциальные документы."
+  - type: input
+    id: version
+    attributes:
+      label: Версия nachisto
+      description: "Версия из SKILL.md или хеш payload, если известен."
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Санитизированный лог или ответ
+      description: "Что показал агент или приложение. Удалите персональные данные, секреты, токены, ключи и приватные ссылки."
