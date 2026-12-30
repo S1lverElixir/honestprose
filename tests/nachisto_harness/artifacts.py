@@ -34,11 +34,21 @@ def skill_content_hash(root):
     return skill_payload_hash(skill_snapshot(root))
 
 
+def has_installation_markers(skill, catalog):
+    return any(
+        marker in text
+        for marker in (SKILL_FILE_MARKER, CATALOG_FILE_MARKER)
+        for text in (skill, catalog)
+    )
+
+
 def install_payload(root, skill_items=None):
     if skill_items is None:
         skill_items = skill_snapshot(root)
     skill = skill_items[0][1].decode("utf-8")
     catalog = skill_items[1][1].decode("utf-8")
+    if has_installation_markers(skill, catalog):
+        raise HarnessError("current-payload: skill content must not contain installation markers")
     digest = skill_payload_hash(skill_items)
     return (
         f"# Payload nachisto {VERSION} — {digest}\n\n"
@@ -67,7 +77,7 @@ def payload_errors(root, skill_items):
     try:
         skill = skill_items[0][1].decode("utf-8")
         catalog = skill_items[1][1].decode("utf-8")
-        if SKILL_FILE_MARKER in skill or SKILL_FILE_MARKER in catalog or CATALOG_FILE_MARKER in skill or CATALOG_FILE_MARKER in catalog:
+        if has_installation_markers(skill, catalog):
             return [issue("current-payload", "skill content must not contain installation markers")]
         exported = install_payload(root, skill_items).encode("utf-8")
         extracted = extract_install_payload(exported)
