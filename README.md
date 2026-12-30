@@ -167,7 +167,7 @@ python tests/harness.py export-payload --output honestprose-install.md
 
 ## Статус проекта
 
-Версия 2.6.0 — текущая версия в разработке на `main`. Она не помечена тегом и не выпущена; последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/honestprose/releases/tag/v2.5.1). Локальные проверки проходят, но живая семантическая приёмка 2.6.0 и внешнее сканирование безопасности не завершены. Стабильный релиз не объявлен.
+Версия 2.6.0 — опубликованный релиз: [v2.6.0](https://github.com/S1lverElixir/honestprose/releases/tag/v2.6.0) (2026-12-30). Локальные проверки harness пройдены; живая семантическая приёмка на моделях и внешнее сканирование безопасности не проводились. Предыдущий pre-release — [v2.5.1](https://github.com/S1lverElixir/honestprose/releases/tag/v2.5.1).
 
 Подробности — в [матрице совместимости](docs/compatibility.md) и [журнале проверок](tests/RESULTS.md).
 

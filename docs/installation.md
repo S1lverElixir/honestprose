@@ -1,5 +1,3 @@
-[Назад к README](../README.md)
-
 # Установка
 
 HonestProse — это Agent Skill в виде каталога. Устанавливайте весь каталог, а не только `SKILL.md`, потому что workflow редактирования читает `references/patterns.md`.
