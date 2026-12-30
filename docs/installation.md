@@ -2,7 +2,7 @@
 
 # Установка
 
-honestprose — это Agent Skill в виде каталога. Устанавливайте весь каталог, а не только `SKILL.md`, потому что workflow редактирования читает `references/patterns.md`.
+HonestProse — это Agent Skill в виде каталога. Устанавливайте весь каталог, а не только `SKILL.md`, потому что workflow редактирования читает `references/patterns.md`.
 
 У скилла нет runtime-зависимостей. Для клонирования и архивных маршрутов нужен Git, для тестового harness — Python 3.11 или новее (локально проверено на 3.13, CI проверяет 3.11 и 3.15), для зафиксированного Skills CLI — Node.js 22.20.0 или новее (требование CLI; подходят LTS 24/26).
 
@@ -53,7 +53,7 @@ ChatGPT умеет работать с Agent Skills в веб-версии и п
 Добавьте репозиторий как маркетплейс и установите плагин:
 
 ```text
-/plugin marketplace add S1lverElixir/nachisto
+/plugin marketplace add S1lverElixir/honestprose
 /plugin install honestprose@honestprose
 ```
 
@@ -65,7 +65,7 @@ ChatGPT умеет работать с Agent Skills в веб-версии и п
 
 ```bash
 mkdir -p ~/.claude/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.claude/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.claude/skills/honestprose
 ```
 
 Личный скилл доступен как `/honestprose`; плагин — как `/honestprose:honestprose`.
@@ -75,7 +75,7 @@ git clone https://github.com/S1lverElixir/nachisto ~/.claude/skills/honestprose
 Создайте ZIP ровно с одним каталогом верхнего уровня `honestprose/`:
 
 ```bash
-git clone https://github.com/S1lverElixir/nachisto honestprose
+git clone https://github.com/S1lverElixir/honestprose honestprose
 git -C honestprose archive --format=zip --prefix=honestprose/ -o ../honestprose.zip \
   HEAD SKILL.md LICENSE references/patterns.md \
   .claude-plugin/plugin.json .claude-plugin/marketplace.json .cursor-plugin/plugin.json
@@ -95,7 +95,7 @@ Cursor (Agents Window) читает `~/.cursor/skills/` и `~/.agents/skills/`, 
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 Если нужен только Cursor Agents Window, можно использовать и `~/.cursor/skills/honestprose`; для проекта подойдут `.agents/skills/honestprose/` или `.cursor/skills/honestprose/`. Для Cloud Agents личные скиллы из `~/.agents/skills/` не копируются: положите скилл в проектный `.agents/skills/honestprose/` в репозитории.
@@ -112,13 +112,13 @@ Codex ищет пользовательские скиллы в `~/.agents/skill
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 Или установите через Skills CLI целью `codex` — скилл тоже окажется в `~/.agents/skills/honestprose`:
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent codex --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent codex --skill honestprose --yes
 ```
 
 Если в вашей сборке Codex доступен встроенный `$skill-installer`, он может поставить скилл в `$CODEX_HOME/skills/` (legacy-путь); предпочтительнее `~/.agents/skills/`. После установки начните новый ход или перезапустите сессию, чтобы Codex увидел скилл.
@@ -131,7 +131,7 @@ GitHub Copilot ищет личные скиллы в `~/.copilot/skills/` и `~/
 
 ```bash
 mkdir -p ~/.copilot/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.copilot/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.copilot/skills/honestprose
 ```
 
 Для конкретного репозитория положите скилл в `.github/skills/honestprose/`, `.claude/skills/honestprose/` или `.agents/skills/honestprose/`. Набор доступных поверхностей зависит от клиента: Copilot CLI, cloud agent, code review и IDE могут читать разные каталоги.
@@ -146,7 +146,7 @@ Gemini CLI читает пользовательские скиллы из `~/.g
 
 ```bash
 mkdir -p ~/.gemini/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.gemini/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.gemini/skills/honestprose
 ```
 
 Для проекта используйте `.gemini/skills/honestprose/` или `.agents/skills/honestprose/`. При активации скилла Gemini CLI показывает запрос подтверждения (consent prompt).
@@ -159,7 +159,7 @@ OpenCode читает пользовательские скиллы из `~/.con
 
 ```bash
 mkdir -p ~/.config/opencode/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.config/opencode/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.config/opencode/skills/honestprose
 ```
 
 Для проекта используйте `.opencode/skills/honestprose/` или `.agents/skills/honestprose/`. OpenCode также ищет совместимые скиллы в `~/.claude/skills/` и `.claude/skills/`.
@@ -174,7 +174,7 @@ git clone https://github.com/S1lverElixir/nachisto ~/.config/opencode/skills/hon
 
 ```bash
 mkdir -p ~/.qoder/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.qoder/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.qoder/skills/honestprose
 ```
 
 Qoder CLI загружает новые скиллы при запуске. В уже открытой сессии выполните:
@@ -216,7 +216,7 @@ curl -X POST https://api.qoder.com/api/v1/cloud/skills \
 
 ```bash
 mkdir -p ~/.zcode/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.zcode/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.zcode/skills/honestprose
 ```
 
 Откройте **Settings → Skills**, нажмите **Refresh** и убедитесь, что скилл включён. ZCode документирует `~/.zcode/skills/` и проектный `.zcode/skills/`; он также поддерживает `.agents/skills`, но глобальный маршрут `~/.agents/skills/` отдельно не подтверждён.
@@ -229,7 +229,7 @@ Kimi Code CLI ищет пользовательские скиллы в `$KIMI_C
 
 ```bash
 mkdir -p ~/.kimi-code/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.kimi-code/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.kimi-code/skills/honestprose
 ```
 
 Для проекта используйте `.kimi-code/skills/honestprose/` или `.agents/skills/honestprose/`.
@@ -242,7 +242,7 @@ Vibe читает пользовательские скиллы из `~/.vibe/sk
 
 ```bash
 mkdir -p ~/.vibe/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.vibe/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.vibe/skills/honestprose
 ```
 
 Для проекта пути `.vibe/skills/honestprose/` и `.agents/skills/honestprose/` подхватываются только в доверенном рабочем каталоге. Если Vibe уже запущен, выполните `/reload`, чтобы увидеть новый скилл.
@@ -255,14 +255,14 @@ git clone https://github.com/S1lverElixir/nachisto ~/.vibe/skills/honestprose
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 В PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-git clone https://github.com/S1lverElixir/nachisto "$HOME\.agents\skills\honestprose"
+git clone https://github.com/S1lverElixir/honestprose "$HOME\.agents\skills\honestprose"
 ```
 
 Итоговая структура должна содержать:
@@ -281,21 +281,21 @@ git clone https://github.com/S1lverElixir/nachisto "$HOME\.agents\skills\honestp
 Версия установщика зафиксирована, чтобы команда не менялась молча:
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent <agent> --skill honestprose --yes
 ```
 
 Примеры:
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent claude-code --skill honestprose --yes
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent codex --skill honestprose --yes
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent github-copilot --skill honestprose --yes
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent opencode --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent claude-code --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent codex --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent github-copilot --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent opencode --skill honestprose --yes
 ```
 
 CLI по умолчанию отправляет анонимную телеметрию использования; при необходимости её можно отключить переменной `DISABLE_TELEMETRY=1` или `DO_NOT_TRACK=1`.
 
-Краткая сводка маршрутов — в [поддерживаемых платформах](platforms.md), полный список целей и путей — в исходной документации [`skills@1.13.1`](https://unpkg.com/skills@1.13.1/docs/agents.md). Документированная цель CLI доказывает наличие маршрута установки, а не живую совместимость honestprose с этим агентом или платформой.
+Краткая сводка маршрутов — в [поддерживаемых платформах](platforms.md), полный список целей и путей — в исходной документации [`skills@1.13.1`](https://unpkg.com/skills@1.13.1/docs/agents.md). Документированная цель CLI доказывает наличие маршрута установки, а не живую совместимость HonestProse с этим агентом или платформой.
 
 Справка CLI: [skills.sh/docs/cli](https://www.skills.sh/docs/cli).
 
@@ -308,7 +308,7 @@ CLI по умолчанию отправляет анонимную телеме
 Скопируйте весь каталог репозитория в пользовательский каталог скиллов агента:
 
 ```bash
-git clone https://github.com/S1lverElixir/nachisto honestprose
+git clone https://github.com/S1lverElixir/honestprose honestprose
 mkdir -p ~/.agents/skills
 cp -R ./honestprose ~/.agents/skills/honestprose
 ```

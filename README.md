@@ -1,12 +1,12 @@
-[![Release](https://img.shields.io/github/v/release/S1lverElixir/nachisto?include_prereleases)](https://github.com/S1lverElixir/nachisto/releases)
-[![CI](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml/badge.svg)](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/S1lverElixir/honestprose?include_prereleases)](https://github.com/S1lverElixir/honestprose/releases)
+[![CI](https://github.com/S1lverElixir/honestprose/actions/workflows/ci.yml/badge.svg)](https://github.com/S1lverElixir/honestprose/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-# honestprose
+# HonestProse
 
 **Русский хуманайзер для ИИ-агентов, работающий только с исходным текстом (source-only).**
 
-honestprose переписывает готовый русский текст так, чтобы он звучал естественно. Он убирает шаблонные формулировки, пустые вступления, повторяющийся ритм и следы чата, сохраняя смысл, факты, модальность, атрибуцию и голос автора.
+HonestProse переписывает готовый русский текст так, чтобы он звучал естественно. Он убирает шаблонные формулировки, пустые вступления, повторяющийся ритм и следы чата, сохраняя смысл, факты, модальность, атрибуцию и голос автора.
 
 Он также удаляет символьные текстовые водяные знаки (невидимые, форматные и служебные символы, пробельные двойники и гомоглифы букв) и ослабляет признаки, из-за которых текст выглядит машинным. Скилл не гарантирует вердикт конкретного детектора и не придумывает факты из знаний модели: если исходник не подтверждает утверждение, он спрашивает автора.
 
@@ -31,7 +31,7 @@ honestprose переписывает готовый русский текст т
 Скопируйте промпт и отправьте агенту, который умеет читать GitHub и устанавливать Agent Skills (ChatGPT, Claude Code, Cursor, Codex и другие):
 
 ```text
-Установи Agent Skill honestprose из https://github.com/S1lverElixir/nachisto в мой агент и прочитай его SKILL.md.
+Установи Agent Skill HonestProse из https://github.com/S1lverElixir/honestprose в мой агент и прочитай его SKILL.md.
 ```
 
 ### ChatGPT web
@@ -43,7 +43,7 @@ honestprose переписывает готовый русский текст т
 Добавьте маркетплейс и установите плагин:
 
 ```text
-/plugin marketplace add S1lverElixir/nachisto
+/plugin marketplace add S1lverElixir/honestprose
 /plugin install honestprose@honestprose
 ```
 
@@ -55,7 +55,7 @@ honestprose переписывает готовый русский текст т
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 `~/.agents/skills` читают и Cursor Agents Window, и Terminal UI; для Cursor Agents Window также работает `~/.cursor/skills/honestprose`.
@@ -64,7 +64,7 @@ git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 ### Другие агенты
@@ -73,13 +73,13 @@ git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
+git clone https://github.com/S1lverElixir/honestprose ~/.agents/skills/honestprose
 ```
 
 Через Skills CLI можно поставить скилл в любой поддерживаемый агент (популярные маршруты — на [странице платформ](docs/platforms.md), полный список — в документации Skills CLI):
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent <agent> --skill honestprose --yes
 ```
 
 Инструкции для ChatGPT, Claude Code, claude.ai, Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode, Qoder, ZCode, Kimi Code, Mistral Vibe, ручной установки, обновления и управляемого развёртывания — в [руководстве по установке](docs/installation.md).
@@ -169,7 +169,7 @@ python tests/harness.py export-payload --output honestprose-install.md
 
 ## Статус проекта
 
-Версия 2.6.0 — текущая версия в разработке на `main`. Она не помечена тегом и не выпущена; последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Локальные проверки проходят, но живая семантическая приёмка 2.6.0 и внешнее сканирование безопасности не завершены. Стабильный релиз не объявлен.
+Версия 2.6.0 — текущая версия в разработке на `main`. Она не помечена тегом и не выпущена; последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/honestprose/releases/tag/v2.5.1). Локальные проверки проходят, но живая семантическая приёмка 2.6.0 и внешнее сканирование безопасности не завершены. Стабильный релиз не объявлен.
 
 Подробности — в [матрице совместимости](docs/compatibility.md) и [журнале проверок](tests/RESULTS.md).
 
@@ -188,12 +188,12 @@ python tests/harness.py export-payload --output honestprose-install.md
 
 ## Помощь и обратная связь
 
-Нашли пропущенный паттерн, ложное срабатывание или неверное жанровое правило? Откройте [issue «Новый паттерн»](https://github.com/S1lverElixir/nachisto/issues/new?template=stamp-report.yml) с коротким примером, жанром и ожидаемой правкой. Если скилл не установился или ведёт себя не так, как описано, используйте [шаблон «Проблема установки или поведения»](https://github.com/S1lverElixir/nachisto/issues/new?template=installation.yml).
+Нашли пропущенный паттерн, ложное срабатывание или неверное жанровое правило? Откройте [issue «Новый паттерн»](https://github.com/S1lverElixir/honestprose/issues/new?template=stamp-report.yml) с коротким примером, жанром и ожидаемой правкой. Если скилл не установился или ведёт себя не так, как описано, используйте [шаблон «Проблема установки или поведения»](https://github.com/S1lverElixir/honestprose/issues/new?template=installation.yml).
 
 Не указывайте секреты, персональные данные или конфиденциальные документы. Обезличьте и пример исходника, и предложенный перепис.
 
 ## Благодарности и лицензия
 
-honestprose — русскоязычная адаптация [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Структурные рекомендации также опираются на статью Википедии [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) и связанные русскоязычные проекты. Эти источники объясняют происхождение проекта; они не являются сравнительными бенчмарками или гарантией качества.
+HonestProse — русскоязычная адаптация [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Структурные рекомендации также опираются на статью Википедии [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) и связанные русскоязычные проекты. Эти источники объясняют происхождение проекта; они не являются сравнительными бенчмарками или гарантией качества.
 
 Лицензия — [MIT](LICENSE). Оба уведомления об авторских правах сохранены.

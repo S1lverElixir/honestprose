@@ -5,7 +5,7 @@
 ## Текущая ревизия: 2.6.0
 
 - Oracle: `2.6.0-oracle-13`
-- SHA-256 payload скилла (`SKILL.md` + `references/patterns.md`): `31598f425a38d461f7e1f9452669e1db68a8a4635e5743e4763ff7718beb8baf`
+- SHA-256 payload скилла (`SKILL.md` + `references/patterns.md`): `2cfd7b0713475e4ed87264890a1e1459b1dee67321bbf2c8733cc3c67b4a45c9`
 - SHA-256 фикстур: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`
 - Замороженный базовый коммит: `939ad3bce80c7849c98c385b85a24426b23fa52b`
 - Ожидаемые результаты на платформу/модель: 225 (90 триггеров + 135 кейсов)

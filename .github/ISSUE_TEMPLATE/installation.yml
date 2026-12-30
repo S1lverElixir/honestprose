@@ -21,7 +21,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Версия honestprose
+      label: Версия HonestProse
       description: "Версия из SKILL.md или хеш payload, если известен."
   - type: textarea
     id: evidence

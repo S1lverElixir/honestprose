@@ -2,7 +2,7 @@
 
 # Поддерживаемые платформы и пути установки
 
-Пути и цели сверены 2026-12-30 с официальной документацией платформ и таблицей целей [`skills@1.13.1`](https://unpkg.com/skills@1.13.1/docs/agents.md). Наличие пути означает, что платформа документирует загрузку Agent Skills из этого каталога; живое поведение honestprose 2.6.0 на большинстве платформ не проверялось (см. [матрицу совместимости](compatibility.md)).
+Пути и цели сверены 2026-12-30 с официальной документацией платформ и таблицей целей [`skills@1.13.1`](https://unpkg.com/skills@1.13.1/docs/agents.md). Наличие пути означает, что платформа документирует загрузку Agent Skills из этого каталога; живое поведение HonestProse 2.6.0 на большинстве платформ не проверялось (см. [матрицу совместимости](compatibility.md)).
 
 ## Популярные маршруты
 
@@ -27,7 +27,7 @@
 Большинство остальных целей Skills CLI читают общий каталог `~/.agents/skills/` (в проекте — `.agents/skills/`) и не требуют отдельного маршрута: Amp, Cline, Windsurf, Roo Code, Kilo Code, Qwen Code, OpenHands, Pi, Warp, Zed, Goose, MiniMax Code и другие. Для них достаточно универсального клонирования или команды:
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill honestprose --yes
+npx -y skills@1.13.1 add S1lverElixir/honestprose --global --agent <agent> --skill honestprose --yes
 ```
 
 Нишевые и региональные оболочки (AiderDesk, AstrBot, IBM Bob, CodeArts Agent, CodeBuddy, Codemaker, Cortex Code, Eve, Hermes Agent, Trae, Neovate и другие) не получают отдельных разделов и вживую не проверялись. Их пути и идентификаторы `--agent` не дублируются здесь: авторитетный список из 78 целей — в [`skills@1.13.1/docs/agents.md`](https://unpkg.com/skills@1.13.1/docs/agents.md), который обновляется вместе с CLI.
