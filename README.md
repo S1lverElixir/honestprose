@@ -2,11 +2,11 @@
 [![CI](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml/badge.svg)](https://github.com/S1lverElixir/nachisto/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-# nachisto
+# honestprose
 
 **Русский хуманайзер для ИИ-агентов, работающий только с исходным текстом (source-only).**
 
-nachisto переписывает готовый русский текст так, чтобы он звучал естественно. Он убирает шаблонные формулировки, пустые вступления, повторяющийся ритм и следы чата, сохраняя смысл, факты, модальность, атрибуцию и голос автора.
+honestprose переписывает готовый русский текст так, чтобы он звучал естественно. Он убирает шаблонные формулировки, пустые вступления, повторяющийся ритм и следы чата, сохраняя смысл, факты, модальность, атрибуцию и голос автора.
 
 Он также удаляет символьные текстовые водяные знаки (невидимые, форматные и служебные символы, пробельные двойники и гомоглифы букв) и ослабляет признаки, из-за которых текст выглядит машинным. Скилл не гарантирует вердикт конкретного детектора и не придумывает факты из знаний модели: если исходник не подтверждает утверждение, он спрашивает автора.
 
@@ -31,7 +31,7 @@ nachisto переписывает готовый русский текст та�
 Скопируйте промпт и отправьте агенту, который умеет читать GitHub и устанавливать Agent Skills (ChatGPT, Claude Code, Cursor, Codex и другие):
 
 ```text
-Установи Agent Skill nachisto из https://github.com/S1lverElixir/nachisto в мой агент и прочитай его SKILL.md.
+Установи Agent Skill honestprose из https://github.com/S1lverElixir/nachisto в мой агент и прочитай его SKILL.md.
 ```
 
 ### ChatGPT web
@@ -44,7 +44,7 @@ nachisto переписывает готовый русский текст та�
 
 ```text
 /plugin marketplace add S1lverElixir/nachisto
-/plugin install nachisto@nachisto
+/plugin install honestprose@honestprose
 ```
 
 ### claude.ai
@@ -55,16 +55,16 @@ nachisto переписывает готовый русский текст та�
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
 ```
 
-`~/.agents/skills` читают и Cursor Agents Window, и Terminal UI; для Cursor Agents Window также работает `~/.cursor/skills/nachisto`.
+`~/.agents/skills` читают и Cursor Agents Window, и Terminal UI; для Cursor Agents Window также работает `~/.cursor/skills/honestprose`.
 
 ### Codex CLI и IDE
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
 ```
 
 ### Другие агенты
@@ -73,13 +73,13 @@ git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
 
 ```bash
 mkdir -p ~/.agents/skills
-git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/nachisto
+git clone https://github.com/S1lverElixir/nachisto ~/.agents/skills/honestprose
 ```
 
 Через Skills CLI можно поставить скилл в любой поддерживаемый агент (популярные маршруты — на [странице платформ](docs/platforms.md), полный список — в документации Skills CLI):
 
 ```bash
-npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill nachisto --yes
+npx -y skills@1.13.1 add S1lverElixir/nachisto --global --agent <agent> --skill honestprose --yes
 ```
 
 Инструкции для ChatGPT, Claude Code, claude.ai, Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode, Qoder, ZCode, Kimi Code, Mistral Vibe, ручной установки, обновления и управляемого развёртывания — в [руководстве по установке](docs/installation.md).
@@ -158,7 +158,7 @@ python tests/harness.py self-test
 python tests/harness.py static
 python tests/harness.py package
 python tests/harness.py measure --tokenizer o200k_base
-python tests/harness.py export-payload --output nachisto-install.md
+python tests/harness.py export-payload --output honestprose-install.md
 ```
 
 `export-payload` записывает самодостаточный установочный payload для приложений, которые принимают два размеченных файла; не коммитьте сгенерированный файл.
@@ -194,6 +194,6 @@ python tests/harness.py export-payload --output nachisto-install.md
 
 ## Благодарности и лицензия
 
-nachisto — русскоязычная адаптация [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Структурные рекомендации также опираются на статью Википедии [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) и связанные русскоязычные проекты. Эти источники объясняют происхождение проекта; они не являются сравнительными бенчмарками или гарантией качества.
+honestprose — русскоязычная адаптация [blader/humanizer](https://github.com/blader/humanizer) v4.0.0. Структурные рекомендации также опираются на статью Википедии [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) и связанные русскоязычные проекты. Эти источники объясняют происхождение проекта; они не являются сравнительными бенчмарками или гарантией качества.
 
 Лицензия — [MIT](LICENSE). Оба уведомления об авторских правах сохранены.

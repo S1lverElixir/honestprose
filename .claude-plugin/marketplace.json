@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "nachisto",
+  "name": "honestprose",
   "owner": {
     "name": "S1lverElixir",
     "url": "https://github.com/S1lverElixir"
   },
   "plugins": [
     {
-      "name": "nachisto",
+      "name": "honestprose",
       "source": "./",
       "description": "Русский хуманайзер Agent Skill: убирает ИИ-штампы и текстовые водяные знаки (невидимые символы, пробельные и буквенные гомоглифы) из готового русского текста и ослабляет признаки машинной генерации, сохраняя смысл, факты и голос автора",
       "license": "MIT",

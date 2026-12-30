@@ -22,7 +22,7 @@ def run_git(root, *arguments, check=True, text=False):
     """Run Git with inherited config, grafts, templates and hooks isolated."""
     if shutil.which("git") is None:
         raise HarnessError("source-commit: git is required for evidence verification")
-    with tempfile.TemporaryDirectory(prefix="nachisto-git-env-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="honestprose-git-env-") as temporary:
         controls = Path(temporary)
         empty_graft = controls / "empty-grafts"
         empty_graft.write_bytes(b"")

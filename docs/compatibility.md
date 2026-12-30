@@ -2,7 +2,7 @@
 
 # Совместимость и доказательства
 
-Документированный маршрут установки — не то же самое, что проверенное поведение runtime. В этой матрице записано, что проверено для nachisto 2.6.0.
+Документированный маршрут установки — не то же самое, что проверенное поведение runtime. В этой матрице записано, что проверено для honestprose 2.6.0.
 
 ## Уровни доказательств
 
@@ -65,4 +65,4 @@
 
 ## Статус релиза
 
-Версия 2.6.0 находится в `main`, но не помечена тегом и не выпущена. Последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Сгенерируйте текущий установочный payload из checkout командой `python tests/harness.py export-payload --output nachisto-install.md`. Текущий журнал проверок — в [tests/RESULTS.md](../tests/RESULTS.md), критерии приёмки — в [tests/README.md](../tests/README.md).
+Версия 2.6.0 находится в `main`, но не помечена тегом и не выпущена. Последний опубликованный pre-release — [v2.5.1](https://github.com/S1lverElixir/nachisto/releases/tag/v2.5.1). Сгенерируйте текущий установочный payload из checkout командой `python tests/harness.py export-payload --output honestprose-install.md`. Текущий журнал проверок — в [tests/RESULTS.md](../tests/RESULTS.md), критерии приёмки — в [tests/README.md](../tests/README.md).

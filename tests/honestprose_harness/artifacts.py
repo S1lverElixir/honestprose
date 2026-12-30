@@ -51,8 +51,8 @@ def install_payload(root, skill_items=None):
         raise HarnessError("current-payload: skill content must not contain installation markers")
     digest = skill_payload_hash(skill_items)
     return (
-        f"# Payload nachisto {VERSION} — {digest}\n\n"
-        "Create or update skill named nachisto. Extract the exact bytes between each file marker "
+        f"# Payload honestprose {VERSION} — {digest}\n\n"
+        "Create or update skill named honestprose. Extract the exact bytes between each file marker "
         "and the next marker as the named file; preserve both files and enable the skill.\n\n"
         f"{SKILL_FILE_MARKER}\n{skill}{CATALOG_FILE_MARKER}\n{catalog}"
     )

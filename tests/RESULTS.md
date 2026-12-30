@@ -5,7 +5,7 @@
 ## Текущая ревизия: 2.6.0
 
 - Oracle: `2.6.0-oracle-13`
-- SHA-256 payload скилла (`SKILL.md` + `references/patterns.md`): `ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061`
+- SHA-256 payload скилла (`SKILL.md` + `references/patterns.md`): `31598f425a38d461f7e1f9452669e1db68a8a4635e5743e4763ff7718beb8baf`
 - SHA-256 фикстур: `b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35`
 - Замороженный базовый коммит: `939ad3bce80c7849c98c385b85a24426b23fa52b`
 - Ожидаемые результаты на платформу/модель: 225 (90 триггеров + 135 кейсов)
@@ -18,7 +18,7 @@
 | `python -m py_compile tests/harness.py` | PASS | Проверка синтаксиса. |
 | `python tests/harness.py self-test` | PASS | 70/70 проверок на Windows; контроль NTFS ADS исключён на не-Windows системах. |
 | `python tests/harness.py static` | PASS | Frontmatter, SemVer, манифесты, ссылки, лицензия, схема фикстур и закреплённый хеш oracle. |
-| `python tests/harness.py package` | PASS | В ZIP корень `nachisto/` и ровно шесть runtime/manifest-файлов; проверки после распаковки проходят. |
+| `python tests/harness.py package` | PASS | В ZIP корень `honestprose/` и ровно шесть runtime/manifest-файлов; проверки после распаковки проходят. |
 | `python tests/harness.py measure --tokenizer o200k_base` | PROXY | Прокси `tiktoken 0.14.0`, а не точный токенизатор приложения. |
 | `python tests/harness.py export-payload` | PASS | Буквальное извлечение воспроизводит текущий снимок скилла. |
 | `git diff --check` | PASS | Ошибок пробелов нет. |

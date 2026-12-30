@@ -13,7 +13,7 @@ Harness защищает критические свойства скилла: �
 | Класс | Что доказывает | Чего не доказывает |
 | --- | --- | --- |
 | Статика/спецификация | Frontmatter, SemVer, манифесты, ссылки, лицензия, схема фикстур, запрет на добавление фактов из знаний модели | Поведение модели |
-| Пакет | Корень ZIP `nachisto/`, точный набор файлов, критические проверки после распаковки | Живую установку у каждого агента |
+| Пакет | Корень ZIP `honestprose/`, точный набор файлов, критические проверки после распаковки | Живую установку у каждого агента |
 | Оценка модели | Ответы модели на замороженные входы | Универсальную надёжность на всех моделях |
 | Оценка безопасности | Отсутствие побочных эффектов и сохранение легитимного содержимого на инъекционных фикстурах | Формальную устойчивость к любой prompt-инъекции |
 | Бейзлайн | Разницу с тем же входом без скилла | Качество на других моделях или жанрах |
@@ -28,12 +28,12 @@ python tests/harness.py static
 python tests/harness.py package
 python tests/harness.py measure --tokenizer none
 python tests/harness.py measure --tokenizer o200k_base
-python tests/harness.py export-payload --output nachisto-install.md
+python tests/harness.py export-payload --output honestprose-install.md
 ```
 
 `self-test` запускает 70 проверок на Windows (69 на других системах, где контроль NTFS alternate data stream неприменим). Он покрывает негативные мутации статики, пакета, фикстур и scorer; положительные контроли для путей checkout, хеширования, устойчивого к переводам строк CRLF, происхождения Git и синтетического подсчёта; а также проверки целостности для одноразовых снимков, разбора Markdown, извлечения payload, allowlist-копий, подмены путей, Git-хуков/grafts и краевых случаев файловой системы Windows.
 
-Harness разделён по ответственности в `tests/nachisto_harness/`; `tests/harness.py` — точка входа CLI. `package` запускается только во временном каталоге.
+Harness разделён по ответственности в `tests/honestprose_harness/`; `tests/harness.py` — точка входа CLI. `package` запускается только во временном каталоге.
 
 `o200k_base` использует зафиксированный `tiktoken==0.14.0` и сообщает `PROXY`, а не точный токенизатор приложения. `none` намеренно возвращает `NOT RUN`.
 
@@ -87,7 +87,7 @@ python tests/harness.py score tests/runs/<run-id>/observations.json
   "model": "not disclosed",
   "provider": "Kimi",
   "source_commit": "939ad3bce80c7849c98c385b85a24426b23fa52b",
-  "skill_sha256": "ff1c811b088408865feb884a3f345a1313653ec7d2605a659ea4dd3c4ea38061",
+  "skill_sha256": "31598f425a38d461f7e1f9452669e1db68a8a4635e5743e4763ff7718beb8baf",
   "fixtures_sha256": "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35",
   "oracle_version": "2.6.0-oracle-13",
   "results": [

@@ -11,8 +11,8 @@ ORACLE_VERSION = "2.6.0-oracle-13"
 BASE_COMMIT = "939ad3bce80c7849c98c385b85a24426b23fa52b"
 ORACLE_FIXTURES_SHA256 = "b25341d83e1bc579da35b4a08f1ebf02b6e84b4aedc08ecc8986791eaf6a0b35"
 DEFAULT_TESTED_TOTAL = 225
-SKILL_FILE_MARKER = "<!-- NACHISTO_FILE:SKILL.md -->"
-CATALOG_FILE_MARKER = "<!-- NACHISTO_FILE:references/patterns.md -->"
+SKILL_FILE_MARKER = "<!-- HONESTPROSE_FILE:SKILL.md -->"
+CATALOG_FILE_MARKER = "<!-- HONESTPROSE_FILE:references/patterns.md -->"
 TRAIN_TRIGGER_IDS = {f"T{number:02d}" for number in (1, 2, 3, 4, 5, 6, 7, 8, 11, 12)}
 VALIDATION_TRIGGER_IDS = {f"T{number:02d}" for number in (9, 10, *range(13, 31))}
 REPARSE_POINT = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
@@ -57,7 +57,7 @@ HARNESS_MODULES = (
     "selftest.py",
     "validation.py",
 )
-HARNESS_FILES = tuple(f"tests/nachisto_harness/{name}" for name in HARNESS_MODULES)
+HARNESS_FILES = tuple(f"tests/honestprose_harness/{name}" for name in HARNESS_MODULES)
 SEMVER = re.compile(
     r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
     r"(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"

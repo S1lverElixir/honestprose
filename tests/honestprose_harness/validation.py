@@ -46,7 +46,7 @@ def validate(root, repo_checks=True, pin_oracle=True):
         body = None
     if frontmatter is not None:
         check(set(frontmatter) == FM_KEYS, "frontmatter-key", f"expected exactly {sorted(FM_KEYS)}")
-        check(frontmatter.get("name") == "nachisto", "name", "frontmatter name must be nachisto")
+        check(frontmatter.get("name") == "honestprose", "name", "frontmatter name must be honestprose")
         description = frontmatter.get("description")
         check(
             isinstance(description, str)
@@ -91,17 +91,17 @@ def validate(root, repo_checks=True, pin_oracle=True):
             check(is_semver(manifest.get("version")), "manifest-semver", f"{label} version is not full SemVer")
             check(manifest.get("version") == version, "manifest-version", f"{label} version must equal SKILL.md ({version})")
     plugins = marketplace.get("plugins") if isinstance(marketplace, dict) else None
-    named = [item for item in plugins if isinstance(item, dict) and item.get("name") == "nachisto"] if isinstance(plugins, list) else []
-    check(len(named) == 1, "marketplace-plugin", "marketplace must contain one nachisto plugin")
+    named = [item for item in plugins if isinstance(item, dict) and item.get("name") == "honestprose"] if isinstance(plugins, list) else []
+    check(len(named) == 1, "marketplace-plugin", "marketplace must contain one honestprose plugin")
     market_plugin = named[0] if len(named) == 1 else {}
-    check(isinstance(marketplace, dict) and marketplace.get("name") == "nachisto", "marketplace-name", "marketplace name must be nachisto")
+    check(isinstance(marketplace, dict) and marketplace.get("name") == "honestprose", "marketplace-name", "marketplace name must be honestprose")
     check(market_plugin.get("source") == "./", "marketplace-source", "marketplace source must be ./")
     check(claude.get("skills") == ["./"] if isinstance(claude, dict) else False, "claude-skills", 'Claude skills must be ["./"]')
 
     records = [("claude", claude), ("cursor", cursor), ("marketplace", market_plugin)]
     for label, record in records:
         if isinstance(record, dict):
-            check(record.get("name") == "nachisto", "manifest-name", f"{label} name differs")
+            check(record.get("name") == "honestprose", "manifest-name", f"{label} name differs")
             check(record.get("license") == "MIT", "manifest-license", f"{label} license differs")
     descriptions = [record.get("description") if isinstance(record, dict) else None for _, record in records]
     check(

@@ -32,24 +32,24 @@ def inspect_zip(path, destination):
             if pure.is_absolute() or ".." in pure.parts or "\\" in name:
                 errors.append(issue("zip-path", f"unsafe ZIP path: {name!r}"))
                 continue
-            if not pure.parts or pure.parts[0] != "nachisto":
-                errors.append(issue("zip-root", f"ZIP root must be nachisto/: {name!r}"))
-            if "nachisto-main" in pure.parts or (len(pure.parts) > 1 and pure.parts[1] == "nachisto"):
+            if not pure.parts or pure.parts[0] != "honestprose":
+                errors.append(issue("zip-root", f"ZIP root must be honestprose/: {name!r}"))
+            if "honestprose-main" in pure.parts or (len(pure.parts) > 1 and pure.parts[1] == "honestprose"):
                 errors.append(issue("zip-root", f"nested repository directory in ZIP: {name!r}"))
-        expected = {f"nachisto/{relative}" for relative in PACKAGE_FILES}
+        expected = {f"honestprose/{relative}" for relative in PACKAGE_FILES}
         if check_names != expected:
             errors.append(issue("zip-contents", f"expected exactly {sorted(expected)}"))
         if errors:
             return errors
         archive.extractall(destination)
-    extracted = destination / "nachisto"
+    extracted = destination / "honestprose"
     if not extracted.is_dir():
-        return [issue("zip-root", "extracted nachisto/ directory is missing")]
+        return [issue("zip-root", "extracted honestprose/ directory is missing")]
     return validate(extracted, repo_checks=False)
 
 
-def package(root, archive_root="nachisto"):
-    with tempfile.TemporaryDirectory(prefix="nachisto-package-") as temporary:
+def package(root, archive_root="honestprose"):
+    with tempfile.TemporaryDirectory(prefix="honestprose-package-") as temporary:
         work = Path(temporary)
         staging = work / "staging"
         staging.mkdir()
@@ -59,6 +59,6 @@ def package(root, archive_root="nachisto"):
             payload = read_secure_relative(root, relative, "package source")
             with target.open("xb") as stream:
                 stream.write(payload)
-        archive = work / "nachisto.zip"
+        archive = work / "honestprose.zip"
         zip_tree(staging, archive, archive_root)
         return inspect_zip(archive, work / "unpacked")

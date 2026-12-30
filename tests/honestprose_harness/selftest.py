@@ -704,9 +704,9 @@ def self_test(root):
         "academic conclusion drift", "system label drift", "citation question drift",
     )
     outcomes = []
-    with tempfile.TemporaryDirectory(prefix="nachisto-self-test-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="honestprose-self-test-") as temporary:
         work = Path(temporary)
-        baseline = work / "baseline" / "nachisto"
+        baseline = work / "baseline" / "honestprose"
         copy_test_release(root, baseline)
         normalize_test_release(baseline)
         try:
@@ -720,7 +720,7 @@ def self_test(root):
             return 1
         for name in tests:
             case_parent = work / "runs" if name == "ancestor runs directory" else work / "cases"
-            case = case_parent / name.replace(" ", "-") / "nachisto"
+            case = case_parent / name.replace(" ", "-") / "honestprose"
             shutil.copytree(baseline, case)
             expected_code = {
                 "version drift": "manifest-version",
@@ -761,7 +761,7 @@ def self_test(root):
                     update_skill(case / "SKILL.md", lambda fm: fm.update(description="x" * 1025))
                 elif name == "duplicate frontmatter key":
                     path = case / "SKILL.md"
-                    write_text(path, "---\nname: nachisto\n" + read_text(path)[4:])
+                    write_text(path, "---\nname: honestprose\n" + read_text(path)[4:])
                 elif name == "unknown key":
                     path = case / "SKILL.md"
                     write_text(path, "---\nwhen_to_use: test\n" + read_text(path)[4:])
@@ -775,7 +775,7 @@ def self_test(root):
                 elif name == "missing reference":
                     (case / "references/patterns.md").unlink()
                 elif name == "wrong ZIP root":
-                    failures = package(case, archive_root="nachisto-main")
+                    failures = package(case, archive_root="honestprose-main")
                     if not has_code(failures, expected_code):
                         raise HarnessError("mutation was not detected")
                     outcomes.append((name, True, next(f for f in failures if has_code([f], expected_code))))
@@ -899,7 +899,7 @@ def self_test(root):
             not arbitrary_errors,
             "static validation accepts an unchanged checkout with an arbitrary directory name" if not arbitrary_errors else str(arbitrary_errors),
         ))
-        crlf_root = work / "crlf" / "nachisto"
+        crlf_root = work / "crlf" / "honestprose"
         shutil.copytree(baseline, crlf_root)
         fixture_path = crlf_root / "tests/fixtures.json"
         fixture_path.write_bytes(read_bytes(fixture_path).replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))

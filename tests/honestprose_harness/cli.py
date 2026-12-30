@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Provider-neutral validation, packaging, and scoring harness for nachisto."""
+"""Provider-neutral validation, packaging, and scoring harness for honestprose."""
 from __future__ import annotations
 
 import argparse
@@ -55,7 +55,7 @@ def main(argv=None):
             failures = package(args.root)
             if failures:
                 return print_failures("PACKAGE", failures)
-            print(f"PACKAGE PASS: nachisto/ root, {len(PACKAGE_FILES)} files, extracted critical checks passed")
+            print(f"PACKAGE PASS: honestprose/ root, {len(PACKAGE_FILES)} files, extracted critical checks passed")
             return 0
         if args.command == "measure":
             print(json.dumps(measure(args.root, args.tokenizer), ensure_ascii=False, indent=2))
