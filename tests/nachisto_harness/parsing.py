@@ -52,7 +52,7 @@ def load_yaml(text):
     try:
         import yaml
     except ImportError as exc:
-        raise HarnessError("dependency: install PyYAML==6.0.3 from tests/requirements.txt") from exc
+        raise HarnessError("dependency: install PyYAML==6.0.5 from tests/requirements.txt") from exc
 
     class UniqueLoader(yaml.SafeLoader):
         pass

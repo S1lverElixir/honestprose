@@ -62,7 +62,7 @@ def update_skill(path, mutation):
     try:
         import yaml
     except ImportError as exc:
-        raise HarnessError("dependency: install PyYAML==6.0.3 from tests/requirements.txt") from exc
+        raise HarnessError("dependency: install PyYAML==6.0.5 from tests/requirements.txt") from exc
     raw = yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False, width=10000)
     write_text(path, f"---\n{raw}---\n{body}")
 
